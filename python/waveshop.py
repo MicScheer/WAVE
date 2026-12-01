@@ -63,7 +63,7 @@ global Wdirs, Wfiles, Wfile, Wcode, Wrun \
 ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
 ,WflowExp, WfhigExp, WnfrqExp \
 ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
 ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, \
 Kcode, Kebeam, Kcurr \
 ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot, Lastwin \
@@ -471,7 +471,7 @@ Nctup, Nh1, Nh2, Nntup, Nnctup, Hdir, Ndir, Kdir, Cdir, Fdir, \
 H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
 Nmin, Nmax, Nmean, Nrms, Nsum, Nxopt, Nyopt, Nlook, \
 TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-H1ILast, NiLast, NSelectLast,NVarlisLast,H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+H1ILast, NiLast, NWeightLast,NSelectLast,NVarlisLast,H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
 FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
 NxHbook2,NyHbook2
 
@@ -481,9 +481,10 @@ exec("global TpdS; TpdS = type(nt.x)")
 
 NVarlisLast = ''
 NSelectLast = ''
+NWeightLast = 'none'
 
-NxHbook2 = 101
-NyHbook2 = 101
+NxHbook2 = 255
+NyHbook2 = 255
 
 Tfig = None
 Figman = None
@@ -681,7 +682,7 @@ def set_console_title(console='Python'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -1085,7 +1086,7 @@ def util_spline_coef(x,y,yp1=9999.,ypn=9999.):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -4934,7 +4935,7 @@ def hdump(hist='?',filh='hdump.dat'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -5023,7 +5024,7 @@ def hprint(hist='?'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -5101,7 +5102,7 @@ def hfun(hist='?',fun='x', nx=101, xmin=-0.5, xmax=100.5):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -5213,7 +5214,7 @@ def h1header_update(hist='?'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -5394,7 +5395,7 @@ def h1reset(h):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -5474,7 +5475,7 @@ def hdelete(h='?'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -5565,7 +5566,7 @@ def hmin(h='?'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -5649,7 +5650,7 @@ def hmax(h='?'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -5997,7 +5998,7 @@ def mhb_mkdir(chdir='!'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -6103,7 +6104,7 @@ def mhb_ldir():
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -6179,7 +6180,7 @@ def mhb_pwd(isilent=0,iretval=0):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -6250,7 +6251,7 @@ def mhb_cd(cdir='!'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -6606,7 +6607,7 @@ def h1pack(idh='?', data=None):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -6689,7 +6690,7 @@ def hcopn(idh='?', nt='', varlis='x:y:ey', ntit='!',kweedzero=1):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -6827,7 +6828,7 @@ def nrandom(nt='?',varlis='', n=100, width=[1.], modu='u', iplot=0):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -6923,7 +6924,7 @@ def nhull2d(nt='?',varlis='',select='', iplot=1, iretval=1):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -7134,7 +7135,7 @@ def vhull2d(vx,vy,varlis='',iplot=0):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -7440,7 +7441,7 @@ def nhull3dbad(nt='?',varlis='',select='', plopt='',iplot=1, iretval=0,color='!'
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -7858,7 +7859,7 @@ def nappend(nt='?', nt2=''):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -7947,7 +7948,7 @@ def nfill(nt='?', data=''):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -8075,7 +8076,7 @@ def npeaksabs(nt='?', varlis='', select='', pkmin=0.5,nsmooth=0,isilent=0,iretva
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -8204,7 +8205,7 @@ def hpeaks(h='?', select='', pkmin=0.5,nsmooth=0,isilent=0,iretval=0):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -8284,7 +8285,7 @@ def npeaks(nt='?', varlis='', select='', pkmin=0.5,nsmooth=0,isilent=0,iretval=0
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -8408,7 +8409,7 @@ def nstat(nt='?',var='',select='', iretval=1, isilent=0):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -8480,6 +8481,7 @@ def nstat(nt='?',var='',select='', iretval=1, isilent=0):
 
   NLast = nt
   NSelectLast = select
+  NWeightLast = 'none'
   NVarlisLast = var
 
   if type(nt) == Tdf:
@@ -8601,7 +8603,7 @@ def nsum(nt='?',var='',select='', iretval=1, isilent=0):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -8710,7 +8712,7 @@ def nmax(nt='?',var='',select='',iretval=1):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -8822,7 +8824,7 @@ def nmin(nt='?',var='',select='', iretval=1):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -8934,7 +8936,7 @@ def nminmax(nt='?',var='',select='',iretval=1):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -9264,7 +9266,7 @@ def nrenvars(nt,varlis):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -9354,7 +9356,7 @@ def nparse(nt,varlis):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -9546,7 +9548,7 @@ def set_linecolor(lcol='r'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -9615,7 +9617,7 @@ def h2fill(idh='?', x=1.e30, y=1.e30, w=1.):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -9834,7 +9836,7 @@ def h1fill(idh=-1, x=1.e30, wei=1.):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -10015,7 +10017,7 @@ def hbook2(idh=-1, tit='Histogram2D',
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -10067,7 +10069,6 @@ def hbook2(idh=-1, tit='Histogram2D',
 
 
   #print("Break in hbook2")
-  #reakpoint()
 
   if type(idh) == int and idh <0:
     print("hbook2(idh=-1, tit='Histogram2D', nx=10, xmin=0., xmax=1., ny=10, ymin=0., ymax=1.0, overwrite=False)")
@@ -10092,12 +10093,17 @@ def hbook2(idh=-1, tit='Histogram2D',
 
   global NxHbook2, NyHbook2
 
-  if NxHbook2 < 1: NxHbook2 = 101
-  if NyHbook2 < 1: NyHbook2 = 101
+  if NxHbook2 < 1: NxHbook2 = 255
+  if NyHbook2 < 1: NyHbook2 = 255
+
+  #reakpoint()
+
+  nxo = nx
+  nyo = ny
 
   if nx > NxHbook2:
     print("\n*** Warning in hbook2: Number of x-channels too high, will set it to " + str(NxHbook2) +  " ***")
-    print("*** Use sethbook2nx() to change this limit ***")
+    print("*** Use setnxhbook2() to change this limit ***")
     nx = NxHbook2
   #endif
 
@@ -10108,8 +10114,6 @@ def hbook2(idh=-1, tit='Histogram2D',
     dx = (xmax-xmin)
     x = np.array([(xmin+xmax)/2.])
   else:
-#    dx = (xmax-xmin)/(nx-1)
-#    x = np.linspace(xmin,xmax,nx)
     dx = (xmax-xmin)/nx
     x = np.linspace(xmin,xmax,nx+1)
     x = x[:-1] + dx/2.
@@ -10118,14 +10122,14 @@ def hbook2(idh=-1, tit='Histogram2D',
   ix = np.arange(1,nx+1)
 
   try:
-    if NyHbook2 < 1: NyHbook2 = 101
+    if NyHbook2 < 1: NyHbook2 = 251
   except:
-    NyHbook2 = 101
+    NyHbook2 = 251
   #endtry
 
   if ny > NyHbook2:
     print("\n*** Warning in hbook2: Number of y-channels too high, will set it to " + str(NyHbook2) +  " ***")
-    print("*** Use sethbook2ny() to change this limit ***")
+    print("*** Use setnyhbook2() to change this limit ***")
     ny = NyHbook2
   #endif
 
@@ -10136,9 +10140,7 @@ def hbook2(idh=-1, tit='Histogram2D',
     dy = (ymax-ymin)
     y = np.array([(ymin+ymax)/2.])
   else:
-#    dy = (ymax-ymin)/(ny-1)
-#    y = np.linspace(ymin,ymax,ny)
-    dy = (ymax-ymin)/(ny)
+    dy = (ymax-ymin)/ny
     y = np.linspace(ymin,ymax,ny+1)
     y = y[:-1] + dy/2.
   #endif ny <= 0:
@@ -10211,7 +10213,7 @@ def h2reset(idh):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -10351,7 +10353,7 @@ def hbook1(idh=-1, tit='Histogram1D', nx=10, xmin=0., xmax=1., overwrite=False):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -10487,7 +10489,7 @@ def nscan(nt='?',varlis='',select='',isilent=0,ifirst=0,ilast=0):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -10628,7 +10630,7 @@ def nfitxy(nt='?',varlis='',select='',fitfun=None, absolute_sigma='default',
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -10684,7 +10686,7 @@ def nfitxy(nt='?',varlis='',select='',fitfun=None, absolute_sigma='default',
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 
@@ -10929,7 +10931,7 @@ def nintern(nt='?',varlis='',select='',xint='!'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -11048,7 +11050,7 @@ def ninter(nt='?',varlis='',select='',xint='!'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -11221,7 +11223,7 @@ def nspline(nt='?',varlis='',select='',xspl='!',periodic=False):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -11356,7 +11358,7 @@ def nsolve(nt='?',varlis='',select='',val=0.0):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -11481,7 +11483,7 @@ def ndump(nt='',varlis='',select='',fout='ndump.dat', sep=' ',floatform='%.5e',
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -11572,6 +11574,7 @@ def ndump(nt='',varlis='',select='',fout='ndump.dat', sep=' ',floatform='%.5e',
   NiLast = NGetIndex(Nlast)
   NVarlisLast = varlis
   NSelectLast = select
+  NWeightLast = 'none'
 
   varlis = nlistcolon(varlis)
 
@@ -11648,7 +11651,7 @@ def nreset(nt='?', varlis=''):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -11759,7 +11762,7 @@ def ndelete(nt='?',isilent=0):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -11857,7 +11860,7 @@ def ncre(ntname='', nttit='', varlis='', ioverwrite=0):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -11995,6 +11998,7 @@ def ncre(ntname='', nttit='', varlis='', ioverwrite=0):
 
   NVarlisLast = ''
   NSelectLast = ''
+  NWeightLast = 'none'
 
   return nt
 
@@ -12012,7 +12016,7 @@ def GetIndexH2(idh='?'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -12117,7 +12121,7 @@ def GetIndexN(nt='?', isilent=0):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -12238,7 +12242,7 @@ def GetIndexNct(idh='?'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -12323,7 +12327,7 @@ def GetIndexH1(idh='?'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -12431,7 +12435,7 @@ def GetIndex(idh='?'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -12534,7 +12538,7 @@ def h1opt(idh):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -12663,7 +12667,7 @@ def voptpar(vx,vy):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -12780,7 +12784,7 @@ def h1print(idh='?'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -12861,7 +12865,7 @@ def H1Info(idh='?'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -12964,7 +12968,7 @@ def H2Info(idh='?'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -13088,7 +13092,7 @@ def hstat2d(idh='?'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -13163,7 +13167,7 @@ def H1List():
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -13229,7 +13233,7 @@ def H2List():
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
   print("\n Index in H2, ID, Title  Nxbins Xmin Xmax, Nybins Ymin, Ymax, ContMin, ContMax, Status")
@@ -13339,7 +13343,7 @@ def nentry(nt='?'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -13422,7 +13426,7 @@ def ninfo(nt='?'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -13490,6 +13494,7 @@ def ninfo(nt='?'):
   NiLast = i
   NSelectLast = ''
   NVarlisLast = ''
+  NWeightLast = 'none'
 
   nupdate_header(nt)
 
@@ -13530,7 +13535,7 @@ def nlist():
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -13601,7 +13606,7 @@ def NctList():
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -13671,7 +13676,7 @@ def ncolumns(fname='ntuple.dat', skiphead=-1, sep=' '):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -13778,7 +13783,7 @@ def ncolumnsguess(fname='ntuple.dat'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -13896,7 +13901,7 @@ silent=0, comment='*', sep=' ',iguessncols=1, iplot=1):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -13984,7 +13989,7 @@ silent=0, comment='*', sep=' ', iguessncols=1, iplot=1):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -14069,7 +14074,7 @@ comment='*', sep=' '):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -14218,6 +14223,7 @@ comment='*', sep=' '):
   NiLast = ind
   NVarlisLast = ''
   NSelectLast = ''
+  NWeightLast = 'none'
 
   return nt
 #enddef nread
@@ -14236,7 +14242,7 @@ comment='*', sep=' ',iguessncols=1, ioverwrite=1):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -14402,7 +14408,7 @@ def nproj2(nt='?', xy='', weight=1., select='',
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -14786,7 +14792,7 @@ def nproj2n(nt='?', xy='', weight=1., select='',
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -15129,7 +15135,7 @@ def nproj1(nt='?', var='', weight=1., select='', scalex=1., scaley = 1,
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -15183,6 +15189,7 @@ def nproj1(nt='?', var='', weight=1., select='', scalex=1., scaley = 1,
   global Debug
   if Debug: breakpoint()
 
+  #reakpoint()
   idn = -1
 
   varl = nlistcolon(var)
@@ -15442,7 +15449,7 @@ def nproj1n(nt='?', var='', weight=1., select='', scalex=1., scaley = 1,
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -15761,7 +15768,7 @@ def hstat1d(idh='?'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -15922,7 +15929,7 @@ def vstat(x='?',y=''):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -16086,7 +16093,7 @@ def hplot1d(idh='?', plopt='2d', Tit='!', xTit='', yTit='', legend='',
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -16564,7 +16571,7 @@ def hplot(idh, plopt='!', Tit='!', xTit='', yTit='', zTit = '', legend='', block
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -16645,7 +16652,7 @@ def hplave(idh, plopt='!', Tit='!', xTit='', yTit='', zTit = '', legend='', bloc
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -17159,7 +17166,7 @@ def showplot(visible=True,kpdf=0):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -17345,7 +17352,7 @@ def hplot2d(idh, plopt='!', block=False, scalex=1., scaley=1., scalez=1.,
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -18234,7 +18241,7 @@ def set_title(title='Title',tfs=-9.,titx=-9.,tity=-9):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -18311,7 +18318,7 @@ def set_x_title(xtit='xTit',pos=0.5):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -18379,7 +18386,7 @@ def set_z_title(ztit='zTit',pos=0.5):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -18449,7 +18456,7 @@ def set_titles(gtit='',pltit='Title',xtit='xTit', ytit='yTit', ztit=''):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -18521,7 +18528,7 @@ def set_global_title(gtit='', fontsize='!'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -18602,7 +18609,7 @@ def txyz(pltit='Title',xtit='', ytit='', ztit='', tfs=-9., xyzfs=-9,
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -19470,7 +19477,7 @@ def hcopy1d(idh,idnew,tit='',scalex=1.,scaley=1., reset=0, overwrite=True):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -19592,7 +19599,7 @@ def hcopy2d(idh,idnew,tit='',scalex=1.,scaley=1., scalez=1., reset=0, overwrite=
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -20142,7 +20149,7 @@ def nplot(nt='?',varlis='',select='',weights='',plopt='', legend='',
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -20235,6 +20242,7 @@ def nplot(nt='?',varlis='',select='',weights='',plopt='', legend='',
   NiLast = idn
   NVarlisLast = varlis
   NSelectLast = select
+  NWeightLast = weights
 
   if color == 'default':
     mcol = Markercolor
@@ -20826,6 +20834,42 @@ color='default',isort=0):
     cmap, hist,color,isort)
 #enddef
 
+def nprofsg(nt='?',varlis='',select='',weights='',plopt='sameprof', legend='',
+scalex=1., scaley=1., scalez=1., scalet=1., cmap='', hist='HnPlot',
+color='g',isort=0):
+    plotoptions(plopt)
+    if not Isame and hexist(hist): hdelete(hist)
+    nplot(nt,varlis,select,weights,plopt, legend,scalex, scaley, scalez, scalet,
+    cmap, hist,color,isort)
+#enddef
+
+def nprofsb(nt='?',varlis='',select='',weights='',plopt='sameprof', legend='',
+scalex=1., scaley=1., scalez=1., scalet=1., cmap='', hist='HnPlot',
+color='b',isort=0):
+    plotoptions(plopt)
+    if not Isame and hexist(hist): hdelete(hist)
+    nplot(nt,varlis,select,weights,plopt, legend,scalex, scaley, scalez, scalet,
+    cmap, hist,color,isort)
+#enddef
+
+def nprofsm(nt='?',varlis='',select='',weights='',plopt='sameprof', legend='',
+scalex=1., scaley=1., scalez=1., scalet=1., cmap='', hist='HnPlot',
+color='m',isort=0):
+    plotoptions(plopt)
+    if not Isame and hexist(hist): hdelete(hist)
+    nplot(nt,varlis,select,weights,plopt, legend,scalex, scaley, scalez, scalet,
+    cmap, hist,color,isort)
+#enddef
+
+def nprofsc(nt='?',varlis='',select='',weights='',plopt='sameprof', legend='',
+scalex=1., scaley=1., scalez=1., scalet=1., cmap='', hist='HnPlot',
+color='c',isort=0):
+    plotoptions(plopt)
+    if not Isame and hexist(hist): hdelete(hist)
+    nplot(nt,varlis,select,weights,plopt, legend,scalex, scaley, scalez, scalet,
+    cmap, hist,color,isort)
+#enddef
+
 def nnplot(nt='?',varlis='',select='',weights='',plopt='', legend='',
           scalex=1., scaley=1., scalez=1., scalet=1., cmap='', hist='HnPlot',
          color='default',isort=0):
@@ -20881,7 +20925,7 @@ def vprint(v):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -20949,7 +20993,7 @@ def vprintxy(x,y):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -21029,7 +21073,7 @@ def vplxy(x='!',y='!',plopt='',label='',color='!',fillcolor='none'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -21282,7 +21326,7 @@ def vplxyey(x,y,ey='',plopt='o',label='',
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -21364,7 +21408,7 @@ def vplxyerr(x,y,ey='',ex='',plopt='o',label='',
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -21448,7 +21492,7 @@ def vinter(x,y,xint='!'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -21557,7 +21601,7 @@ def vintern(x,y,xint='!'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -21732,7 +21776,7 @@ def vspline_index(x,y,nspl=1001, periodic=False, ypp1=0.0, yppn=0.0):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -21853,7 +21897,7 @@ def vspline(x,y,xspl='!', periodic=False, ypp1=0.0, yppn=0.0):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -22025,7 +22069,7 @@ def vspline_old(x,y,xspl='!', periodic=False):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -22239,7 +22283,7 @@ def nupdate_header(nt,reindex=1):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -22397,7 +22441,7 @@ def vsolve(x,y,val=0.0,xmin=-1.0e30,xmax=1.0e30):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -22524,7 +22568,7 @@ def vsolvelin(x,y,val=0.0):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -22595,7 +22639,7 @@ def voptspl(x,y):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -22701,7 +22745,7 @@ def ncopn(nt,ncnam,varlis='',select='',ioverwrite=0):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -22807,7 +22851,7 @@ def ncopv(nt,varlis,select=''):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -22939,7 +22983,7 @@ def nclone(nt,ncnam,nctit='',ioverwrite=0):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -23854,7 +23898,7 @@ def getzone(projection=''):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -24049,7 +24093,7 @@ def set_console_title(console='Python'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -24123,7 +24167,7 @@ def get_console(console=''):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -24204,7 +24248,7 @@ def getax(visible=True):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -24278,7 +24322,7 @@ def vplbxy(x,y,u,v,scale=-9999.0,plopt='',tit='',xtit='',ytit='',ztit='',label='
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -24379,7 +24423,7 @@ def vplbxyz(x,y,z,u,v,w,scale,plopt='',tit='',xtit='',ytit='',ztit='',label='',
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -24461,7 +24505,7 @@ def vplxyz(x,y,z,plopt='',tit='',xtit='',ytit='',ztit='',label='',
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -24658,7 +24702,7 @@ def vplxyzt(x,y,z,t,plopt='',tit='',xtit='',ytit='',ztit='', label='',
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -24823,7 +24867,7 @@ def vfitpoly(nord,x,y, ey='', cov='default', isilent=0, ninter=101, iretval=1,
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -25163,7 +25207,7 @@ def hfit(idh, fitfun, select='',absolute_sigma='default', parstart=None,
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -25219,7 +25263,7 @@ def hfit(idh, fitfun, select='',absolute_sigma='default', parstart=None,
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 
@@ -25332,7 +25376,7 @@ def vfit(fitfun, x, y, ey = '', absolute_sigma='default', parstart=None,
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -25388,7 +25432,7 @@ def vfit(fitfun, x, y, ey = '', absolute_sigma='default', parstart=None,
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 
@@ -25627,7 +25671,7 @@ def vfitdipole(x,y, ey = '', fringemodel='quintic-spline',absolute_sigma='defaul
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -25714,7 +25758,7 @@ def vfitexp(x,y, ey = '', absolute_sigma='default', parstart=None,
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -25789,7 +25833,7 @@ def vfitexp2(x,y, ey = '', absolute_sigma='default', parstart=None,
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -25870,7 +25914,7 @@ def vfitgauss(x,y, ey = '', absolute_sigma='default',
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -25943,7 +25987,7 @@ def vfitcosh(x,y, ey = '', absolute_sigma='default',
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -26016,7 +26060,7 @@ def vfitcos(x,y, ey = '', absolute_sigma='default',
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -26086,7 +26130,7 @@ def hget(idh=''):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -26165,7 +26209,7 @@ def nget(idn=''):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -27107,7 +27151,7 @@ def set_y_title_abs(ytit='yTit', pos=0.5):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -27603,6 +27647,11 @@ myst = mystat
 
 setstat = optstat
 setnstat = optnstat
+
+nprofgs = nprofsg
+nprofbs = nprofsb
+nprofms = nprofsm
+nprofcs = nprofsc
 #end of aliases in m_hbook
 
 #end of m_hbook
@@ -28117,10 +28166,22 @@ def nphasespace_ellip(emit,beta0,s,npoi=1000):
 def set_kcolorbar(kzone,k=1):
   global Kcolorbar
   Kcolorbar[kzone] = k
+#enddef
 
 def get_kcolorbar(kzone):
   global Kcolorbar
   return Kcolorbar[kzone]
+#enddef
+
+def readn3700(nam='n3700scr',filin='msh_hbook_ntuple_3700.scr'):
+  ncread(nam,"isou:iobs:x:y:z:ener:spec:iz:iy:iene:re_x:im_x:re_y:im_y:re_z:im_z:rf_y:if_y:rf_z:if_z:rb_x:ib_x:rb_y:ib_y:rb_z:ib_z:rbfy:ibfy:rbfz:ibfz:phi0:nx:ny:nz",filin)
+  return
+#enddef
+
+def readn30(nam='n30scr',filin='msh_hbook_ntuple_30.scr'):
+  ncread(nam,"ibun:iel:nel:xbun:xi:yi:zi:ypi:zpi:xe:ye:ze:ype:zpe:ei:ee:xobs:yobs:zobs:iene:ener:spec:s0:s1:s2:s3:power:isou:te:exr:exi:eyr:eyi:ezr:ezi:bxr:bxi:byr:byi:bzr:bzi",filin)
+  return
+#enddef
 
 def nl(): print('\n')
 def xstp(): set_x_stat('+')
@@ -28174,7 +28235,7 @@ def mhb_to_pylist(fmh = 'WAVE.mhb', Debug = 0):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -28186,7 +28247,7 @@ def mhb_to_pylist(fmh = 'WAVE.mhb', Debug = 0):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 
@@ -28606,7 +28667,7 @@ def mhb_to_pylist(fmh = 'WAVE.mhb', Debug = 0):
     elif kind == 3:
 
       name = "n"+str(idh)
-      #if idh == 3702: #reakpoint()
+#      if idh == 30: breakpoint()
 
       headnt = [Nntup,name]
 
@@ -28719,30 +28780,33 @@ def mhb_to_pylist(fmh = 'WAVE.mhb', Debug = 0):
   fmhb.close()
 
   n222 = nget('n222')
+  wave_input_parameters()
+
+  #reakpoint()
 
   if n222.ispe.max():
 
-    if n222.neph.max() > 0:
-      fil = "ampgenpho.pho"
-      if fexist(fil):
-        namppho = ncread("namppho","igam:iele:iegam:iebeam:ebeam:g:egam:x:y:z:ty:tz:s0:s1:s2:s3:s4",fil)
-      #endif
-      fil = "ampgenpho.elc"
-      if fexist(fil):
-        nampele = ncread("nampele","i:e:g:y:z:yp:zp","ampgenpho.elc")
-      #endif
-    #endif
-
-    if n222.iwig.max():
+    if n222.iwig.max() > 0:
       nwig = ncread("nwig","kpol:iz:iy:itz:ity:iegam:egam:z:y:tz:ty:ezr:ezi:eyr:eyi:wig:fdzy:fdtzty",'wigner.wav')
       if n222.iwef.max():
         nwef = ncread("nwef","kpol:iz:iy:itz:ity:iegam:egam:z:y:tz:ty:ezr:ezi:eyr:eyi:wig:fdzy:fdtzty",'wigner.wef')
       #endif
     #endif
 
-  #endif ispec
+    if Wigph:
+      if not nexist("namppho"):
+        readnamppho()
+      else:
+        namppho = nget("namppho")
+      #endif
+      if not nexist("nampele"):
+        readnampele()
+      else:
+        nampele = nget("nampele")
+      #endif
+    #endif
 
-  wave_input_parameters()
+  #endif ispec
 
   #Hdir[Kdir][0] = fmh
   Hdir[Kdir][1] = Ndir
@@ -28792,7 +28856,7 @@ def nbx(xmin=1., xmax=-1, plopt='line'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -29240,7 +29304,7 @@ def nby(xmin=1., xmax=-1., plopt='line'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -29281,7 +29345,7 @@ def nbys(xmin=1., xmax=-1., plopt='default'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -29326,7 +29390,7 @@ def nbz(xmin=1., xmax=-1., plopt='line'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -29366,7 +29430,7 @@ def nbzs(xmin=1., xmax=-1., plopt='default'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -29411,7 +29475,7 @@ def nbxs(xmin=1., xmax=-1., plopt='default'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -29456,7 +29520,7 @@ def nz(xmin=1., xmax=-1., plopt='line',unitz='auto'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -29512,7 +29576,7 @@ def nzs(xmin=1., xmax=-1., plopt='default'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -29581,7 +29645,7 @@ def nzp(xmin=1., xmax=-1., plopt='line'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -29621,7 +29685,7 @@ def nzps(xmin=1., xmax=-1., plopt='default'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -29666,7 +29730,7 @@ def nyp(xmin=1., xmax=-1., plopt='line'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -29706,7 +29770,7 @@ def nyps(xmin=1., xmax=-1., plopt='default'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -29751,7 +29815,7 @@ def ntrack(xmin=1., xmax=-1., plopt='line'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -29809,7 +29873,7 @@ def ntracks(xmin=1., xmax=-1., plopt='default'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -29856,7 +29920,7 @@ def ny(xmin=1., xmax=-1., plopt='line', unity='auto'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -29911,7 +29975,7 @@ def nys(xmin=1., xmax=-1., plopt='default'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -29961,7 +30025,7 @@ def wave_title(gtit='Run_and_Code', fontsize=-9):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -30054,7 +30118,7 @@ def wave_title(gtit='Run_and_Code', fontsize=-9):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -30103,6 +30167,7 @@ def wave_title(gtit='Run_and_Code', fontsize=-9):
 
 def list_wave_input_parameters():
   ninfo('n222')
+
 wvars = list_wave_input_parameters
 
 def wave_input_parameters():
@@ -30113,7 +30178,7 @@ def wave_input_parameters():
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -30130,7 +30195,7 @@ def wave_input_parameters():
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -30238,6 +30303,7 @@ def wave_input_parameters():
   Wzab2 = nt.zab2[0]
   Wibri = nt.ibri[0]
   Wbeta = nt.ibet[0]
+  Wigph = nt.igph[0]
 
   if Wispe:
     IyCut = int(np.mod(Wicbr,Wnoby))
@@ -30260,7 +30326,7 @@ def hcfluxden(key='fd', plopt='!', Tit='!', xTit='!', yTit='!', clipe='!'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -30317,7 +30383,7 @@ def hcfluxden(key='fd', plopt='!', Tit='!', xTit='!', yTit='!', clipe='!'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -30944,7 +31010,7 @@ def esel(sel=-1.):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -31007,7 +31073,7 @@ def nspec(key='f', select='', plopt='surf', idh='Hspec'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -31064,7 +31130,7 @@ def nspec(key='f', select='', plopt='surf', idh='Hspec'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -31084,7 +31150,7 @@ def previousphotonenergy():
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -31106,7 +31172,7 @@ def nextphotonenergy():
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -31134,7 +31200,7 @@ def hflux(key='f', plopt='2d', Tit='!', xTit='!', yTit='!', clipe='!'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -31191,7 +31257,7 @@ def hflux(key='f', plopt='2d', Tit='!', xTit='!', yTit='!', clipe='!'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -31775,7 +31841,7 @@ def create_hpin(overwrite=True):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -31832,7 +31898,7 @@ def create_hpin(overwrite=True):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -31882,7 +31948,7 @@ def create_hspec(overwrite=True):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -31939,7 +32005,7 @@ def create_hspec(overwrite=True):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -31963,7 +32029,7 @@ def ndistpinh(key='f', select='', plopt='2d', idh='HpinH'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -32020,7 +32086,7 @@ def ndistpinh(key='f', select='', plopt='2d', idh='HpinH'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -33432,7 +33498,7 @@ def ndistpinv(key='f', select='', plopt='2d', idh='HpinV'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -33489,7 +33555,7 @@ def ndistpinv(key='f', select='', plopt='2d', idh='HpinV'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -34864,7 +34930,7 @@ def ndistphaseh(key='f', select='', plopt='2d', idh='HpinPhH'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -34921,7 +34987,7 @@ def ndistphaseh(key='f', select='', plopt='2d', idh='HpinPhH'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -34939,6 +35005,8 @@ def ndistphaseh(key='f', select='', plopt='2d', idh='HpinPhH'):
   #endif
 
   n6000 = nget("n6000")
+
+  #reakpoint()
 
   pinx = n6000.x.mean()
   piny = n6000.y.mean()
@@ -35172,7 +35240,7 @@ def ndistphasev(key='f', select='', plopt='2d', idh='HpinPhV'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -35229,7 +35297,7 @@ def ndistphasev(key='f', select='', plopt='2d', idh='HpinPhV'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -35467,7 +35535,7 @@ def ndistphasev(key='f', select='', plopt='2d', idh='HpinPhV'):
 
 #enddef ndistphasev()
 
-def ndistpin(key='f', select='', plopt='!', idh='Hpin'):
+def ndistpin(key='f', select='', plopt='!', idh='Hpin',tbox=''):
 
 #+seq,mshimportsind.
 # +PATCH,//WAVES/PYTHON
@@ -35480,7 +35548,7 @@ def ndistpin(key='f', select='', plopt='!', idh='Hpin'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -35537,7 +35605,7 @@ def ndistpin(key='f', select='', plopt='!', idh='Hpin'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -35624,13 +35692,14 @@ def ndistpin(key='f', select='', plopt='!', idh='Hpin'):
       if Wesel <= 0: esel()
       select = 'iene == ' + str(Wiesel)
     elif type(select) == int:
-      if select < 0: select = 0
+      if select < 0: select = 1
       elif select > len(Wener): select = len(Wener)
       Wesel = Wener[select-1]
       Wiesel = select
       select = 'iene == ' + str(select)
-    else:
-      select = 'iene == 1'
+    #endif
+    #else:
+    #  select = 'iene == 1'
     #endif select != ''
     #n37=n37.query(select)
 
@@ -36844,7 +36913,7 @@ def ndistphase(key='f', select='', plopt='3d', idh='HpinPh'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -36901,12 +36970,14 @@ def ndistphase(key='f', select='', plopt='3d', idh='HpinPh'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
   global IzCut,IyCut
 
+
+  #reakpoint()
 
   if getecho():
     s = "ndistphase(key='" + key + "', select='" + select + "', plopt='" + plopt +  "', idh='" + idh + "')"
@@ -37158,7 +37229,7 @@ def ndistwigner(key='WzzZ', select='', plopt='boxes',wfile='wigner.wav'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -37215,7 +37286,7 @@ def ndistwigner(key='WzzZ', select='', plopt='boxes',wfile='wigner.wav'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -37718,7 +37789,7 @@ def ndistwignere(key='WzzZ', select='', plopt='boxes',wfile='wigner.wef'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -37775,7 +37846,7 @@ def ndistwignere(key='WzzZ', select='', plopt='boxes',wfile='wigner.wef'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -38261,7 +38332,7 @@ def ndistelec(key='ZY', select=''):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -38318,7 +38389,7 @@ def ndistelec(key='ZY', select=''):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -38353,9 +38424,9 @@ def ndistelec(key='ZY', select=''):
       icode = int(words[1])
       if icode != int(Wrun):
         print('\n*** Warning: File ampgenpho.elc not from current run of WAVE ***\n')
-      nampele = ncread("nampele","i:e:g:y:z:yp:zp",fil)
+      nampele = ncread("nampele","i:e:y:z:yp:zp",fil)
     else:
-      print("*** Data file ampgenpho.elc not found ***")
+    #  print("*** Data file ampgenpho.elc not found ***")
       return
     #endif
   else:
@@ -38424,7 +38495,7 @@ def ndistphotons(key='zys0', select=''):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -38481,7 +38552,7 @@ def ndistphotons(key='zys0', select=''):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -38518,7 +38589,7 @@ def ndistphotons(key='zys0', select=''):
         print('\n*** Warning: File ampgenpho.pho not from current run of WAVE ***\n')
       namppho = ncread("namppho","igam:iele:iegam:iebeam:ebeam:g:egam:x:y:z:ty:tz:s0:s1:s2:s3:s4",fil)
     else:
-      print("*** Data file ampgenpho.pho not found ***")
+      #print("*** Data file ampgenpho.pho not found ***")
       return
     #endif
   else:
@@ -38833,7 +38904,7 @@ def hbeampow(key='WALL1'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -38890,7 +38961,7 @@ def hbeampow(key='WALL1'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -38957,7 +39028,7 @@ def ndistpowh(key='pow', select='', plopt='2d', idh='HpinH'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -39014,7 +39085,7 @@ def ndistpowh(key='pow', select='', plopt='2d', idh='HpinH'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -39050,7 +39121,7 @@ def ndistpowvint(key='power', select='', plopt='2d', idh='HpinH'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -39107,7 +39178,7 @@ def ndistpowvint(key='power', select='', plopt='2d', idh='HpinH'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -39200,7 +39271,7 @@ def ndistpowv(key='pow', select='', plopt='2d', idh='HpinV'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -39257,7 +39328,7 @@ def ndistpowv(key='pow', select='', plopt='2d', idh='HpinV'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -39288,7 +39359,7 @@ def ndistpow(key='pow', select='', plopt='3d', idh='Hpin'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -39345,7 +39416,7 @@ def ndistpow(key='pow', select='', plopt='3d', idh='Hpin'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -40093,7 +40164,7 @@ def tobs1():
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -40110,7 +40181,7 @@ def tobs1():
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -40176,7 +40247,7 @@ def tpinhole():
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -40193,7 +40264,7 @@ def tpinhole():
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -40280,10 +40351,11 @@ def get_wave_code():
 #enddef get_wave_code()
 
 def readnamppho(fil='ampgenpho.pho'):
-  namppho = ncread("namppho","igam:iele:iegam:iebeam:ebeam:g:egam:x:y:z:ty:tz:s0:s1:s2:s3:s4",fil)
+#  namppho = ncread("namppho","igam:iele:iegam:iebeam:ebeam:g:egam:x:y:z:ty:tz:s0:s1:s2:s3:s4",fil)
+  namppho = ncread("namppho","egam:x:y:z:ty:tz:s0:s1:s2:s3:g",fil)
 
 def readnampele(fil='ampgenpho.elc'):
-  nampele = ncread("nampele","i:e:g:y:z:yp:zp",fil)
+  nampele = ncread("nampele","i:e:y:z:yp:zp",fil)
 
 #---------------------------------------------------------
 nzy = nyz
@@ -40337,7 +40409,7 @@ def WaveOverview():
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -40700,7 +40772,7 @@ def WfileOpen():
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -40784,6 +40856,8 @@ def WfileOpen():
 
 def wgui_key_press(ev):
 
+  #reakpoint()
+
   if ev.key in ['q', 'Q']: Quit()
 
   if not LastPlot: return
@@ -40809,7 +40883,7 @@ def wgui_key_press(ev):
       nextphotonenergy()
 #      sel = 'ie==' + str(Wiesel)
       sel = Wiesel
-      ndistpin(LastPlot[1],sel)
+      ndistphase(LastPlot[1],sel)
     elif ev.key in ['-','down','pagedown','left']:
       previousphotonenergy()
 #      sel = 'ie==' + str(Wiesel)
@@ -41078,7 +41152,7 @@ def _showMenuWave(menu):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -41413,7 +41487,7 @@ def Mmenu_gray(fgcol='gray'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
   FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
   NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
@@ -41470,7 +41544,7 @@ def Mmenu_gray(fgcol='gray'):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -47635,7 +47709,7 @@ def runwave(ev=''):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload

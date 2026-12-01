@@ -1,4 +1,5 @@
-*CMZ :          22/11/2025  18.04.22  by  Michael Scheer
+*CMZ :          30/11/2026  14.25.36  by  Michael Scheer
+*CMZ :  4.02/01 19/08/2026  09.19.24  by  Michael Scheer
 *CMZ :  4.02/00 19/09/2025  11.03.15  by  Michael Scheer
 *CMZ :  4.01/07 20/08/2024  17.20.56  by  Michael Scheer
 *CMZ :  4.01/05 11/03/2024  18.40.00  by  Michael Scheer
@@ -39,7 +40,7 @@
 *CMZ :  1.03/06 29/09/98  14.43.55  by  Michael Scheer
 *-- Author :    Michael Scheer   18/09/98
       SUBROUTINE PHASE_omp
-*KEEP,gplhint.
+*KEEP,GPLHINT.
 !******************************************************************************
 !
 !      Copyright 2013 Helmholtz-Zentrum Berlin (HZB)
@@ -101,6 +102,8 @@
       use ompmod
       use omp_lib
       use wobsvmod
+      use uradphasemod
+      use spectf90
 
 * ROUTINE TO PROPAGATE COMPLEXE AMPLITUDE FROM PINHOLE BACK TO (PHCENX,PHCENY,PHCENZ)
 
@@ -151,10 +154,10 @@
       integer :: idebug=1
 
       INTEGER ICYCLE,NTUP_P,IOBS,IPHZ,iy,iz,iy1,iz1,IPHY,ifrq,IEPS,I,NGEO_P,ISOUR,itz,ity
-      INTEGER NIDGEO1,ISTAT,NIDGEO2,NBEAM_P,J,IELEM,NSIZE_P
-      INTEGER IOBSY,IOBSZ,K,ix,is,mthreadso,lunwig,kpola
+      INTEGER NIDGEO1,ISTAT,NIDGEO2,NBEAM_P,J,IELEM,NSIZE_P,iyp,izp
+      INTEGER IOBSY,IOBSZ,K,ix,is,mthreadso,lunwig,kpola,nedgez,nedgey,lunoph,kfreq
 
-      complex*16 efc(3),bfc(3),expsh,rea(5)
+      complex*16 efc(3),bfc(3),expsh,rea(8),a(3)
 
       integer
      &  mphasey_omp,mphasez_omp,nphasey_omp,nphasez_omp,iphfold_omp,ifold_omp,
@@ -239,6 +242,8 @@
      &  specwz,specwy,specfwz,specfwy,phws1,phws2,phcoef,phws3,phws4
 
       double precision phgsigz,phgsigy,wlen,sigrp,sigr,rn,rnx,rny,rnz,dtz,dty
+      complex*16 apoll,apolr,apol45,apolh
+      real*8 stok1,stok2,stok3,stok4
 
       integer is0
 
@@ -263,12 +268,15 @@
 
       DATA EPSBEAM/0.001D0/
 
-      call zeit(lungfo)
-      write(lungfo,*)"     Performing field propagation"
+      if (icluster_u.ne.21.and.icluster_u.ne.3) then
 
-      call zeit(6)
-      write(6,*)"     Performing field propagation"
+        call zeit(lungfo)
+        write(lungfo,*)"     Performing field propagation"
 
+        call zeit(6)
+        write(6,*)"     Performing field propagation"
+
+      endif
 c      print*,"************** kein OMP ************"
 c      print*,"*** Vorzeichen von Imag(B) noch korrekt??"
 
@@ -276,6 +284,11 @@ c      print*,"*** Vorzeichen von Imag(B) noch korrekt??"
       mthreads=max(1,mthreads)
 c      mthreads=1
 c      print*,"*** MTHREADS!!!"
+
+      SPECNOR_SI= !merke/synchrotron_radiation.txt
+     &  dmycur ! Strom
+     &  /echarge1/hbar1*clight1/PI1*EPS01
+     &  *banwid !BW
 
       if (mhbookp.eq.0) then
         chphase='//PHASE'
@@ -397,6 +410,26 @@ c      print*,"*** MTHREADS!!!"
       mphasez=(mphasez/2)*2+1
       mphasey=(mphasey/2)*2+1
 
+      if (icluster_u.eq.21.or.icluster_u.eq.3) then
+
+        open(newunit=lunoph,file='wave_phase.dat')
+
+        read(lunoph,*) iz
+        read(lunoph,*) phcenx,phceny,phcenz
+        read(lunoph,*) phwid,phhig
+        read(lunoph,*) mphasez,mphasey,nfreq
+
+        nphasez=mphasez
+        nphasey=mphasey
+
+      endif
+
+      npinzprop_u=nphasez
+      npinyprop_u=nphasey
+      nobsvprop_u=npinzprop_u*npinyprop_u
+      pinwprop_u=phwid
+      pinhprop_u=phhig
+
       ALLOCATE(WSUM(NSOURCE*NFREQ))
       ALLOCATE(PHMEANZ(NSOURCE*NFREQ))
       ALLOCATE(PHMEANY(NSOURCE*NFREQ))
@@ -431,6 +464,33 @@ c      print*,"*** MTHREADS!!!"
       phspec3=0.0d0
       phspec3f=0.0d0
       phspec3fy=0.0d0
+
+      if (icluster_u.eq.21.or.icluster_u.eq.3) then
+
+        do ifrq=1,nfreq
+          do iy=1,mphasey
+            do iz=1,mphasez
+
+              iobfr=iobs+nobsvprop_u*(ifrq-1)
+
+              read(lunoph,*) stok1,stok2,stok3,stok4
+              read(lunoph,*) a
+
+              ampli(1:3,iz,iy,ifrq)=a
+
+            enddo
+          enddo
+        enddo
+
+        close(lunoph)
+
+      endif
+
+c      if (icluster_u.eq.21) then
+c        CALL hbookm(NIDPHASE,'PHASE',NTUP_P,chphase(1:lenchphase),
+c     &    mphasez*mphasey*nfreq,CHTAGS)
+c        goto 21
+c      endif
 
       if (mhbookp.eq.0 .and. iroottrees.ge.0) then
         CALL hcdirm(OLDDIR,'R')
@@ -476,9 +536,9 @@ c      print*,"*** MTHREADS!!!"
           if (phgshift.eq.-9999.0d0) expsh=expsh*cdexp(dcmplx(0.0d0,-pi1/2.0d0))
           DO iobs=1,nobsv
             iobfr=iobs+nobsv*(ifrq-1)
-            rea=dcmplx(reaima(1:5,1,iobfr),reaima(1:5,2,iobfr))/expsh
-            reaima(1:5,1,iobfr)=dreal(rea)
-            reaima(1:5,2,iobfr)=dimag(rea)
+            rea=dcmplx(reaima(1:8,1,iobfr),reaima(1:8,2,iobfr))/expsh
+            reaima(1:8,1,iobfr)=dreal(rea)
+            reaima(1:8,2,iobfr)=dimag(rea)
           enddo
         enddo
       else if (phgshift.ne.0.0d0) then
@@ -486,17 +546,12 @@ c      print*,"*** MTHREADS!!!"
         do ifrq=1,nfreq
           DO iobs=1,nobsv
             iobfr=iobs+nobsv*(ifrq-1)
-            rea=dcmplx(reaima(1:5,1,iobfr),reaima(1:5,2,iobfr))/expsh
-            reaima(1:5,1,iobfr)=dreal(rea)
-            reaima(1:5,2,iobfr)=dimag(rea)
+            rea=dcmplx(reaima(1:8,1,iobfr),reaima(1:8,2,iobfr))/expsh
+            reaima(1:8,1,iobfr)=dreal(rea)
+            reaima(1:8,2,iobfr)=dimag(rea)
           enddo
         enddo
       endif
-
-      SPECNOR_SI= !merke/synchrotron_radiation.txt
-     &  dmycur ! Strom
-     &  /echarge1/hbar1*clight1/PI1*EPS01
-     &  *banwid !BW
 
 c      reanor=sqrt(smax/reanor/specnor_si)
 
@@ -552,7 +607,7 @@ c          rnz=ef(1)*bf(2)-ef(2)*bf(1)
           TUP(26)=reanor*reaima(4,2,iobfr)
           TUP(27)=reanor*reaima(5,1,iobfr)
           TUP(28)=reanor*reaima(5,2,iobfr)
-          CALL hfm(NIDPHASE+1,TUP)
+          call hfm(NIDPHASE+1,TUP)
         ENDDO !iobs
       enddo !nfreq
 
@@ -608,6 +663,10 @@ c          rnz=ef(1)*bf(2)-ef(2)*bf(1)
 
       dgsigy_omp=dgsigy(1)
       dgsigz_omp=dgsigz(1)
+
+      if (icluster_u.eq.21.or.icluster_u.eq.3) then
+        goto 21 !i.e. skip calculation
+      endif
 
 !$OMP PARALLEL NUM_THREADS(mthreads) DEFAULT(PRIVATE)
 !$OMp& SHARED(mphasey_omp,mphasez_omp,nphasey_omp,nphasez_omp,iphfold_omp,ifold_omp)
@@ -1033,6 +1092,8 @@ c+seq,dummy.
 
 !$OMP END PARALLEL
 
+21    continue
+
       do iphz=1,mphasez
         zphw(iphz)=-(mphasez-1)*dmeshz/2.0+(iphz-1)*dmeshz
         if (abs(zphw(iphz)).le.1.0d-12) zphw(iphz)=0.0d0
@@ -1206,7 +1267,7 @@ c            rnz=ef(1)*bf(2)-ef(2)*bf(1)
               TUP(27)=DIMAG(ampli(8,iphz,iphy,ifrq))
               TUP(28)=DREAL(ampli(8,iphz,iphy,ifrq))
             endif
-            CALL hfm(NIDPHASE,TUP)
+            call hfm(NIDPHASE,TUP)
           ENDDO   !mPHASez_omp
         ENDDO  !MPHASey_omp
       enddo !nfreq
@@ -1484,7 +1545,7 @@ C--- GET FOCUSSING
               TGEO(14)=YOBS
               TGEO(15)=ZOBS
               TGEO(16)=SPEC(ILIOBFR)
-              CALL hfm(NIDGEO,TGEO)
+              call hfm(NIDGEO,TGEO)
 
               PHGEOSUM(ifrq)=PHGEOSUM(ifrq)+SPEC(ILIOBFR)*DA
             ENDDO !ifrq=1,NFREQ
@@ -1531,7 +1592,7 @@ C--- GET FOCUSSING
                 TGEO(14)=YOBS
                 TGEO(15)=ZOBS
                 TGEO(16)=SPEC(ILIOBFR)
-                CALL hfm(NIDGEO1,TGEO)
+                call hfm(NIDGEO1,TGEO)
 
                 PHGEOSEL(ifrq)=PHGEOSEL(ifrq)+SPEC(ILIOBFR)*DA
                 ILIFR=ISOUR+NSOURCE*(ifrq-1)
@@ -1639,7 +1700,7 @@ C--- APPLY MATRICES OF BEAMLINE
                 TBEAM(14)=YOBS
                 TBEAM(15)=ZOBS
                 TBEAM(16)=SPEC(ILIOBFR)
-                CALL hfm(NIDGEO2,TBEAM)
+                call hfm(NIDGEO2,TBEAM)
                 PHBEAM(ifrq)=PHBEAM(ifrq)+SPEC(ILIOBFR)*DA
               ENDDO   !ifrq
 
@@ -1772,7 +1833,7 @@ C--- APPLY MATRICES OF BEAMLINE
             TSIZ(2)=ISOUR
             TSIZ(3)=PHSIGZ(ILIFR)
             TSIZ(4)=PHSIGY(ILIFR)
-            CALL hfm(NIDGEO+3,TSIZ)
+            call hfm(NIDGEO+3,TSIZ)
           ENDDO
         ENDDO
         CALL MHROUT(NIDGEO+3,ICYCLE,' ')
@@ -2045,6 +2106,155 @@ C--- APPLY MATRICES OF BEAMLINE
         CALL hrendm('PHASE')
         CLOSE(LUNPH)
         CALL hcdirm(OLDDIR,' ')
+      endif
+
+      if (igenpho.ne.0.or.modusspect.ne.0) then
+
+        npinzprop_u=nphasez
+        npinyprop_u=nphasey
+        nobsvprop_u=npinzprop_u*npinyprop_u
+        pinwprop_u=phwid
+        pinhprop_u=phhig
+
+        allocate(obsvprop_u(3,nobsvprop_u),stokesprop_u(4,nobsvprop_u*nfreq))
+        allocate(obsvyprop_u(npinyprop_u),obsvzprop_u(npinzprop_u))
+
+        iobs=0
+        iyp=0
+        do iy=1,mphasey
+
+          yph=phlowy+dble(iy-1)*dmeshy
+          if (abs(yph-phceny).gt.phhig/2.0d0+dmeshy/2.0d0) cycle
+          iyp=iyp+1
+          obsvyprop_u(iyp)=yph
+
+          izp=0
+          do iz=1,mphasez
+
+            zph=phlowz+dble(iz-1)*dmeshz
+            if (abs(zph-phcenz).gt.phwid/2.0d0+dmeshz/2.0d0) cycle
+
+            izp=izp+1
+            obsvzprop_u(izp)=zph
+
+            iobs=iobs+1
+
+            obsvprop_u(1,iobs)=phcenx
+            obsvprop_u(2,iobs)=yph
+            obsvprop_u(3,iobs)=zph
+
+            do ifrq=1,nfreq
+
+              iobfr=iobs+nobsvprop_u*(ifrq-1)
+              a=ampli(1:3,iz,iy,ifrq)
+
+              APOLH=
+     &          a(1)*CONJG(VSTOKES(1,1))
+     &          +a(2)*CONJG(VSTOKES(1,2))
+     &          +a(3)*CONJG(VSTOKES(1,3))
+
+              APOLR=
+     &          a(1)*CONJG(VSTOKES(2,1))
+     &          +a(2)*CONJG(VSTOKES(2,2))
+     &          +a(3)*CONJG(VSTOKES(2,3))
+
+              APOLL=
+     &          a(1)*CONJG(VSTOKES(3,1))
+     &          +a(2)*CONJG(VSTOKES(3,2))
+     &          +a(3)*CONJG(VSTOKES(3,3))
+
+              APOL45=
+     &          a(1)*CONJG(VSTOKES(4,1))
+     &          +a(2)*CONJG(VSTOKES(4,2))
+     &          +a(3)*CONJG(VSTOKES(4,3))
+
+              STOK1=
+     &          APOLR*CONJG(APOLR)+
+     &          APOLL*CONJG(APOLL)
+
+              STOK2=-STOK1+
+     &          2.0d0*APOLH*CONJG(APOLH)
+
+              STOK3=
+     &          2.0d0*APOL45*CONJG(APOL45)-
+     &          STOK1
+
+              STOK4=
+     &          APOLR*CONJG(APOLR)-
+     &          APOLL*CONJG(APOLL)
+
+              stokesprop_u(1,iobfr)=stok1*specnor_si
+              stokesprop_u(2,iobfr)=stok2*specnor_si
+              stokesprop_u(3,iobfr)=stok3*specnor_si
+              stokesprop_u(4,iobfr)=stok4*specnor_si
+
+            enddo
+          enddo
+        enddo
+
+      endif !(igenpho.ne.0) then
+
+      if (icluster_u.ne.21.and.icluster_u.ne.3) then
+
+        open(newunit=lunoph,file='wave_phase.dat')
+
+        write(lunoph,*) icode
+        write(lunoph,*)phcenx,phceny,phcenz
+        write(lunoph,*)phwid,phhig
+        write(lunoph,*)mphasez,mphasey,nfreq
+
+        do ifrq=1,nfreq
+          do iy=1,mphasey
+            do iz=1,mphasez
+
+              iobfr=iobs+nobsvprop_u*(ifrq-1)
+              a=ampli(1:3,iz,iy,ifrq)
+
+              APOLH=
+     &          a(1)*CONJG(VSTOKES(1,1))
+     &          +a(2)*CONJG(VSTOKES(1,2))
+     &          +a(3)*CONJG(VSTOKES(1,3))
+
+              APOLR=
+     &          a(1)*CONJG(VSTOKES(2,1))
+     &          +a(2)*CONJG(VSTOKES(2,2))
+     &          +a(3)*CONJG(VSTOKES(2,3))
+
+              APOLL=
+     &          a(1)*CONJG(VSTOKES(3,1))
+     &          +a(2)*CONJG(VSTOKES(3,2))
+     &          +a(3)*CONJG(VSTOKES(3,3))
+
+              APOL45=
+     &          a(1)*CONJG(VSTOKES(4,1))
+     &          +a(2)*CONJG(VSTOKES(4,2))
+     &          +a(3)*CONJG(VSTOKES(4,3))
+
+              STOK1=
+     &          APOLR*CONJG(APOLR)+
+     &          APOLL*CONJG(APOLL)
+
+              STOK2=-STOK1+
+     &          2.0d0*APOLH*CONJG(APOLH)
+
+              STOK3=
+     &          2.0d0*APOL45*CONJG(APOL45)-
+     &          STOK1
+
+              STOK4=
+     &          APOLR*CONJG(APOLR)-
+     &          APOLL*CONJG(APOLL)
+
+              write(lunoph,*) stok1*specnor_si,stok2*specnor_si,stok3*specnor_si,stok4*specnor_si
+              write(lunoph,*) a
+
+            enddo
+          enddo
+        enddo
+
+        flush(lunoph)
+        close(lunoph)
+
       endif
 
       DEALLOCATE(WSUM)

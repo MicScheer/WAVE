@@ -1,4 +1,5 @@
-*CMZ :          25/11/2025  12.59.06  by  Michael Scheer
+*CMZ :          28/11/2026  14.16.38  by  Michael Scheer
+*CMZ :  4.02/01 25/11/2025  12.59.06  by  Michael Scheer
 *CMZ :  4.02/00 12/08/2025  12.50.49  by  Michael Scheer
 *CMZ :  4.01/07 29/10/2024  16.01.45  by  Michael Scheer
 *CMZ :  4.01/05 11/03/2024  13.30.35  by  Michael Scheer
@@ -83,7 +84,7 @@
 *CMZ : 00.00/00 28/04/94  16.12.39  by  Michael Scheer
 *-- Author :  Michael Scheer
       SUBROUTINE HFREQ
-*KEEP,gplhint.
+*KEEP,GPLHINT.
 !******************************************************************************
 !
 !      Copyright 2013 Helmholtz-Zentrum Berlin (HZB)
@@ -135,6 +136,7 @@
 *KEND.
 
       use clustermod
+      use mhbook_mod
 
 C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
 
@@ -264,8 +266,8 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
        endif
 
       if (ipin.eq.3) then
+        if(ibunch.ne.0.and.icluster.gt.0.and.igenpho.eq.0) call wpampntup
         call hfreq3
-        if(ibunch.ne.0.and.icluster.gt.0) call wpampntup
         return
       endif
 
@@ -338,21 +340,21 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
             CALL MHROUT(ID,ICYCLE,' ')
             CALL hdeletm(ID)
 
-          IF (IFOLD.EQ.2) THEN
+            IF (IFOLD.EQ.2) THEN
               ID=ICFREQ+1000+IOBSV
               MFREQ=NINT((FHIG-FLOW)/DF)
               call hbook1m(ID,'PHOTON FLUX DENSITY x 1.E-6 (FOLDED)',
-     &        MFREQ,FLOW,FHIG,VMX)
+     &          MFREQ,FLOW,FHIG,VMX)
 
               DO ifrq=1,NFREQ,IHFREQ
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,
-     &          SPECTOTF(IOBSV+NOBSV*(ifrq-1))*1.0d-6)
+     &            SPECTOTF(IOBSV+NOBSV*(ifrq-1))*1.0d-6)
               ENDDO   !NFREQ
 
               CALL MHROUT(ID,ICYCLE,' ')
               CALL hdeletm(ID)
 
-          ENDIF !IFOLDE.EQ.2
+            ENDIF !IFOLDE.EQ.2
 
           ENDDO !IOBSV
 
@@ -367,7 +369,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
             ENDDO   !NFREQ
 
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRS1
             call hbook1m(ID,'S1 (sel. obs. point) x 1.E-6 '
@@ -378,7 +380,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
             ENDDO   !NFREQ
 
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRS2
             call hbook1m(ID,'S2 (sel. obs. point) x 1.E-6 '
@@ -389,7 +391,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
             ENDDO   !NFREQ
 
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRS3
             call hbook1m(ID,'S3 (sel. obs. point) x 1.E-6 '
@@ -400,7 +402,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
             ENDDO   !NFREQ
 
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRP
             call hbook1m(ID,'P (sel. obs. point)'
@@ -412,15 +414,15 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &          WEIGHT=SQRT
      &          ((STOKES(2,IOBFR)/STOKES(1,IOBFR))**2
      &          +(STOKES(3,IOBFR)/STOKES(1,IOBFR))**2
-     &         +(STOKES(4,IOBFR)/STOKES(1,IOBFR))**2)
+     &          +(STOKES(4,IOBFR)/STOKES(1,IOBFR))**2)
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,WEIGHT)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRP1
             call hbook1m(ID,'P1 (sel. obs. point)'
-     &                    ,NFREQ,FLOW,FHIG,VMX)
+     &        ,NFREQ,FLOW,FHIG,VMX)
             DO ifrq=1,NFREQ,IHFREQ
               WEIGHT=0.0
               IOBFR=1+NOBSV*(ifrq-1)
@@ -429,11 +431,11 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,WEIGHT)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRP2
             call hbook1m(ID,'P2 (sel. obs. point)'
-     &                    ,NFREQ,FLOW,FHIG,VMX)
+     &        ,NFREQ,FLOW,FHIG,VMX)
             DO ifrq=1,NFREQ,IHFREQ
               WEIGHT=0.0
               IOBFR=1+NOBSV*(ifrq-1)
@@ -442,7 +444,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,WEIGHT)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRP3
             call hbook1m(ID,'P3 (sel. obs. point)'
@@ -455,7 +457,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,WEIGHT)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRP23
             call hbook1m(ID,'P23 (sel. obs. point)'
@@ -469,11 +471,11 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRG3
             call hbook1m(ID,'G3 (sel. obs. point) x 1.E-6 '
-     &                    ,NFREQ,FLOW,FHIG,VMX)
+     &        ,NFREQ,FLOW,FHIG,VMX)
             DO ifrq=1,NFREQ,IHFREQ
               WEIGHT=0.0
               IOBFR=1+NOBSV*(ifrq-1)
@@ -482,7 +484,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight*1.0d-6)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRG23
             call hbook1m(ID,'G23 (sel. obs. point) x 1.E-6 '
@@ -496,7 +498,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight*1.0d-6)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             IF (IEFOLD.NE.0) THEN
 
@@ -508,7 +510,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(WSTOKESE(1,ifrq)*1.0d-6))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRS1E
               call hbook1m(ID,'S1_E (sel. obs. point) x 1.E-6 '
@@ -518,7 +520,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(wstokESE(2,ifrq)*1.0d-6))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRS2E
               call hbook1m(ID,'S2_E (sel. obs. point) x 1.E-6 '
@@ -528,7 +530,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(wstokESE(3,ifrq)*1.0d-6))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRS3E
               call hbook1m(ID,'S3_E (sel. obs. point) x 1.E-6 '
@@ -538,7 +540,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(wstokESE(4,ifrq)*1.0d-6))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRPE
               call hbook1m(ID,'P_E (sel. obs. point)'
@@ -553,7 +555,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRP1E
               call hbook1m(ID,'P1_E (sel. obs. point)'
@@ -565,7 +567,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRP2E
               call hbook1m(ID,'P2_E (sel. obs. point)'
@@ -577,7 +579,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRP3E
               call hbook1m(ID,'P3_E (sel. obs. point)'
@@ -589,7 +591,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRP23E
               call hbook1m(ID,'P23_E (sel. obs. point)'
@@ -603,7 +605,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRG3E
               call hbook1m(ID,'G3_E (sel. obs. point) x 1.E-6 '
@@ -615,7 +617,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight*1.0d-6)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRG23E
               call hbook1m(ID,'G23_E (sel. obs. point) x 1.E-6 '
@@ -628,7 +630,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight*1.0d-6)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
             ENDIF !IEFOLD
 
@@ -642,7 +644,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(brillC(1,ifrq)*1.0d-12))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRB1
               call hbook1m(ID,'SELECTED B1 x 1.E-12'
@@ -652,7 +654,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(brillC(2,ifrq)*1.0d-12))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRB2
               call hbook1m(ID,'SELECTED B2 x 1.E-12'
@@ -662,7 +664,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(brillC(3,ifrq)*1.0d-12))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRB3
               call hbook1m(ID,'SELECTED B3 x 1.E-12'
@@ -672,7 +674,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(brillC(4,ifrq)*1.0d-12))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+              call hdeletm(ID)
 
               IF (IEFOLD.NE.0) THEN
 
@@ -684,7 +686,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(brillCE(1,ifrq)*1.0d-12))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=ICFRB1E
                 call hbook1m(ID,'SELECTED B1_E x 1.E-12'
@@ -694,7 +696,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(brillCE(2,ifrq)*1.0d-12))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=ICFRB2E
                 call hbook1m(ID,'SELECTED B2_E x 1.E-12'
@@ -704,7 +706,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(brillCE(3,ifrq)*1.0d-12))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=ICFRB3E
                 call hbook1m(ID,'SELECTED B3_E x 1.E-12'
@@ -714,7 +716,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(brillCE(4,ifrq)*1.0d-12))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+                call hdeletm(ID)
 
               ENDIF !IEFOLD
 
@@ -728,7 +730,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(brillCF(1,ifrq)*1.0d-12))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=ICFRB1F
                 call hbook1m(ID,'SELECTED B1 x 1.E-12 (FOLDED)'
@@ -738,7 +740,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(brillCF(2,ifrq)*1.0d-12))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=ICFRB2F
                 call hbook1m(ID,'SELECTED B2 x 1.E-12 (FOLDED)'
@@ -748,7 +750,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(brillCF(3,ifrq)*1.0d-12))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=ICFRB3F
                 call hbook1m(ID,'SELECTED B3 x 1.E-12 (FOLDED)'
@@ -758,7 +760,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(brillCF(4,ifrq)*1.0d-12))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+                call hdeletm(ID)
 
                 IF (IEFOLD.NE.0) THEN
 
@@ -770,7 +772,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &                dble(brillCEF(1,ifrq)*1.0d-12))
                   ENDDO   !NFREQ
                   CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+                  call hdeletm(ID)
 
                   ID=ICFRB1EF
                   call hbook1m(ID,'SELECTED B1_E x 1.E-12 (FOLDED)'
@@ -780,7 +782,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &                dble(brillCEF(2,ifrq)*1.0d-12))
                   ENDDO   !NFREQ
                   CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+                  call hdeletm(ID)
 
                   ID=ICFRB2EF
                   call hbook1m(ID,'SELECTED B2_E x 1.E-12 (FOLDED)'
@@ -790,7 +792,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &                dble(brillCEF(3,ifrq)*1.0d-12))
                   ENDDO   !NFREQ
                   CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+                  call hdeletm(ID)
 
                   ID=ICFRB3EF
                   call hbook1m(ID,'SELECTED B3_E x 1.E-12 (FOLDED)'
@@ -800,7 +802,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &                dble(brillCEF(4,ifrq)*1.0d-12))
                   ENDDO   !NFREQ
                   CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+                  call hdeletm(ID)
 
                 ENDIF !IEFOLD
               ENDIF !IFOLD.NE.2
@@ -903,7 +905,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
             ENDDO   !NFREQ
 
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRS1
             call hbook1m(ID,'S1 (sel. obs. point) x 1.E-6 '
@@ -914,7 +916,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
             ENDDO   !NFREQ
 
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRS2
             call hbook1m(ID,'S2 (sel. obs. point) x 1.E-6 '
@@ -925,7 +927,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
             ENDDO   !NFREQ
 
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRS3
             call hbook1m(ID,'S3 (sel. obs. point) x 1.E-6 '
@@ -936,7 +938,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
             ENDDO   !NFREQ
 
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRP
             call hbook1m(ID,'P (sel. obs. point)'
@@ -952,7 +954,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRP1
             call hbook1m(ID,'P1 (sel. obs. point)'
@@ -965,7 +967,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRP2
             call hbook1m(ID,'P2 (sel. obs. point)'
@@ -978,7 +980,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRP3
             call hbook1m(ID,'P3 (sel. obs. point)'
@@ -991,7 +993,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRP23
             call hbook1m(ID,'P23 (sel. obs. point)'
@@ -1005,7 +1007,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRG3
             call hbook1m(ID,'G3 (sel. obs. point) x 1.E-6 '
@@ -1018,7 +1020,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight*1.0d-6)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=ICFRG23
             call hbook1m(ID,'G23 (sel. obs. point) x 1.E-6 '
@@ -1032,7 +1034,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight*1.0d-6)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             IF (IEFOLD.NE.0) THEN
 
@@ -1044,7 +1046,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(WSTOKESE(1,ifrq)*1.0d-6))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRS1E
               call hbook1m(ID,'S1_E (sel. obs. point) x 1.E-6 '
@@ -1054,7 +1056,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(wstokESE(2,ifrq)*1.0d-6))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRS2E
               call hbook1m(ID,'S2_E (sel. obs. point) x 1.E-6 '
@@ -1074,7 +1076,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(wstokESE(4,ifrq)*1.0d-6))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRPE
               call hbook1m(ID,'P_E (sel. obs. point)'
@@ -1089,7 +1091,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRP1E
               call hbook1m(ID,'P1_E (sel. obs. point)'
@@ -1101,7 +1103,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRP2E
               call hbook1m(ID,'P2_E (sel. obs. point)'
@@ -1113,7 +1115,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRP3E
               call hbook1m(ID,'P3_E (sel. obs. point)'
@@ -1125,7 +1127,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRP23E
               call hbook1m(ID,'P23_E (sel. obs. point)'
@@ -1139,7 +1141,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRG3E
               call hbook1m(ID,'G3_E (sel. obs. point) x 1.E-6 '
@@ -1151,7 +1153,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight*1.0d-6)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRG23E
               call hbook1m(ID,'G23_E (sel. obs. point) x 1.E-6 '
@@ -1164,7 +1166,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight*1.0d-6)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
             ENDIF !IEFOLD
 
@@ -1178,7 +1180,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(brillC(1,ifrq)*1.0d-12))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRB1
               call hbook1m(ID,'SELECTED B1 x 1.E-12'
@@ -1188,7 +1190,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(brillC(2,ifrq)*1.0d-12))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRB2
               call hbook1m(ID,'SELECTED B2 x 1.E-12'
@@ -1198,7 +1200,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(brillC(3,ifrq)*1.0d-12))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=ICFRB3
               call hbook1m(ID,'SELECTED B3 x 1.E-12'
@@ -1208,7 +1210,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(brillC(4,ifrq)*1.0d-12))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+              call hdeletm(ID)
 
               IF (IEFOLD.NE.0) THEN
 
@@ -1220,7 +1222,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(brillCE(1,ifrq)*1.0d-12))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=ICFRB1E
                 call hbook1m(ID,'SELECTED B1_E x 1.E-12'
@@ -1230,7 +1232,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(brillCE(2,ifrq)*1.0d-12))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=ICFRB2E
                 call hbook1m(ID,'SELECTED B2_E x 1.E-12'
@@ -1240,7 +1242,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(BRILLCE(3,ifrq)*1.0d-12))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=ICFRB3E
                 call hbook1m(ID,'SELECTED B3_E x 1.E-12'
@@ -1250,7 +1252,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(BRILLCE(4,ifrq)*1.0d-12))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+                call hdeletm(ID)
 
               ENDIF !IEFOLD
 
@@ -1264,7 +1266,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(BRILLCF(1,ifrq)*1.0d-12))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=ICFRB1F
                 call hbook1m(ID,'SELECTED B1 x 1.E-12 (FOLDED)'
@@ -1274,7 +1276,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(BRILLCF(2,ifrq)*1.0d-12))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=ICFRB2F
                 call hbook1m(ID,'SELECTED B2 x 1.E-12 (FOLDED)'
@@ -1284,7 +1286,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(BRILLCF(3,ifrq)*1.0d-12))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=ICFRB3F
                 call hbook1m(ID,'SELECTED B3 x 1.E-12 (FOLDED)'
@@ -1294,7 +1296,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(BRILLCF(4,ifrq)*1.0d-12))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+                call hdeletm(ID)
 
                 IF (IEFOLD.NE.0) THEN
 
@@ -1306,7 +1308,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &                dble(BRILLCEF(1,ifrq)*1.0d-12))
                   ENDDO   !NFREQ
                   CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+                  call hdeletm(ID)
 
                   ID=ICFRB1EF
                   call hbook1m(ID,'SELECTED B1_E x 1.E-12 (FOLDED)'
@@ -1316,7 +1318,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &                dble(BRILLCEF(2,ifrq)*1.0d-12))
                   ENDDO   !NFREQ
                   CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+                  call hdeletm(ID)
 
                   ID=ICFRB2EF
                   call hbook1m(ID,'SELECTED B2_E x 1.E-12 (FOLDED)'
@@ -1326,7 +1328,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &                dble(BRILLCEF(3,ifrq)*1.0d-12))
                   ENDDO   !NFREQ
                   CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+                  call hdeletm(ID)
 
                   ID=ICFRB3EF
                   call hbook1m(ID,'SELECTED B3_E x 1.E-12 (FOLDED)'
@@ -1336,7 +1338,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &                dble(BRILLCEF(4,ifrq)*1.0d-12))
                   ENDDO   !NFREQ
                   CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+                  call hdeletm(ID)
 
                 ENDIF !IEFOLD
               ENDIF !IFOLD.NE.2
@@ -1353,7 +1355,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
             CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,WFLUXT(ifrq))
           ENDDO   !NFREQ
           CALL MHROUT(ID,ICYCLE,' ')
-         call hdeletm(ID)
+          call hdeletm(ID)
 
           IF (IFOLD.NE.0) THEN
             ID=IDFREQF
@@ -1363,7 +1365,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,WFLUXTF(ifrq))
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
           ENDIF   !IFOLD
 
           IF (NSOURCE.GT.10) THEN
@@ -1389,7 +1391,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &          WFLUX( ISOUR+NSOURCE*(ifrq-1)))
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-         call hdeletm(ID)
+            call hdeletm(ID)
 
             IF (IFOLD.NE.0) THEN
               ID=IDFREQF+200000+ISOUR
@@ -1400,7 +1402,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            WFLUXF(ISOUR+NSOURCE*(ifrq-1)))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+              call hdeletm(ID)
             ENDIF   !IFOLD
 
           ENDDO !ISOURCE
@@ -1414,7 +1416,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &          dble(WSTOKES(1,ifrq)))
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=IDFRS1
             call hbook1m(ID,'S1 (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1432,7 +1434,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &          dble(WSTOKES(3,ifrq)))
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=IDFRS3
             call hbook1m(ID,'S3 (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1441,7 +1443,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &          dble(WSTOKES(4,ifrq)))
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=IDFRP
             call hbook1m(ID,'P (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1455,7 +1457,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=IDFRP1
             call hbook1m(ID,'P1 (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1466,7 +1468,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=IDFRP2
             call hbook1m(ID,'P2 (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1477,7 +1479,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=IDFRP3
             call hbook1m(ID,'P3 (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1488,7 +1490,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=IDFRP23
             call hbook1m(ID,'P23 (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1501,7 +1503,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=IDFRG3
             call hbook1m(ID,'G3 (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1512,7 +1514,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             ID=IDFRG23
             call hbook1m(ID,'G23 (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1525,7 +1527,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
               CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
             ENDDO   !NFREQ
             CALL MHROUT(ID,ICYCLE,' ')
-             call hdeletm(ID)
+            call hdeletm(ID)
 
             IF (IFOLD.NE.0) THEN
 
@@ -1537,7 +1539,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(WSTOKESF(1,ifrq)))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRS1F
               call hbook1m(ID,'S1  (pinhole, folded)'
@@ -1547,7 +1549,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(WSTOKESF(2,ifrq)))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRS2F
               call hbook1m(ID,'S2 (pinhole, folded)'
@@ -1557,7 +1559,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(WSTOKESF(3,ifrq)))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRS3F
               call hbook1m(ID,'S3 (pinhole, folded)'
@@ -1567,7 +1569,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(WSTOKESF(4,ifrq)))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRPF
               call hbook1m(ID,'P (pinhole, folded)'
@@ -1582,7 +1584,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRP1F
               call hbook1m(ID,'P1 (pinhole, folded)'
@@ -1594,7 +1596,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRP2F
               call hbook1m(ID,'P2 (pinhole, folded)'
@@ -1606,7 +1608,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRP3F
               call hbook1m(ID,'P3 (pinhole, folded)'
@@ -1618,7 +1620,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRP23F
               call hbook1m(ID,'P23 (pinhole, folded)'
@@ -1632,7 +1634,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRG3F
               call hbook1m(ID,'G3 (pinhole, folded)'
@@ -1644,7 +1646,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRG23F
               call hbook1m(ID,'G23 (pinhole, folded)'
@@ -1657,7 +1659,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
             ENDIF   !IFOLD
 
@@ -1670,7 +1672,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(WSTOKESE(1,ifrq)))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRS1E
               call hbook1m(ID,'S1_E (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1679,7 +1681,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(WSTOKESE(2,ifrq)))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRS2E
               call hbook1m(ID,'S2_E (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1688,7 +1690,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(WSTOKESE(3,ifrq)))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRS3E
               call hbook1m(ID,'S3_E (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1697,7 +1699,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &            dble(WSTOKESE(4,ifrq)))
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRPE
               call hbook1m(ID,'P_E (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1711,7 +1713,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRP1E
               call hbook1m(ID,'P1_E (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1722,7 +1724,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRP2E
               call hbook1m(ID,'P2_E (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1733,7 +1735,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRP3E
               call hbook1m(ID,'P3_E (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1744,7 +1746,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRP23E
               call hbook1m(ID,'P23_E (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1757,7 +1759,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRG3E
               call hbook1m(ID,'G3_E (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1768,7 +1770,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               ID=IDFRG23E
               call hbook1m(ID,'G23_E (pinhole)',NFREQ,FLOW,FHIG,VMX)
@@ -1781,7 +1783,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                 CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
               ENDDO   !NFREQ
               CALL MHROUT(ID,ICYCLE,' ')
-               call hdeletm(ID)
+              call hdeletm(ID)
 
               IF (IFOLD.NE.0) THEN
 
@@ -1793,7 +1795,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(WSTOKESEF(1,ifrq)))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-                 call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=IDFRS1EF
                 call hbook1m(ID,'S1_E  (pinhole, folded)'
@@ -1803,7 +1805,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(WSTOKESEF(2,ifrq)))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-                 call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=IDFRS2EF
                 call hbook1m(ID,'S2_E (pinhole, folded)'
@@ -1813,7 +1815,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(WSTOKESEF(3,ifrq)))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-                 call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=IDFRS3EF
                 call hbook1m(ID,'S3_E (pinhole, folded)'
@@ -1823,7 +1825,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
      &              dble(WSTOKESEF(4,ifrq)))
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-                 call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=IDFRPEF
                 call hbook1m(ID,'P_E (pinhole, folded)'
@@ -1838,7 +1840,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                   CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-                 call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=IDFRP1EF
                 call hbook1m(ID,'P1_E (pinhole, folded)'
@@ -1850,8 +1852,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                   CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-                 call hdeletm(ID)
-
+                call hdeletm(ID)
 
                 ID=IDFRP2EF
                 call hbook1m(ID,'P2_E (pinhole, folded)'
@@ -1863,7 +1864,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                   CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-                 call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=IDFRP3EF
                 call hbook1m(ID,'P3_E (pinhole, folded)'
@@ -1875,7 +1876,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                   CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-                 call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=IDFRP23EF
                 call hbook1m(ID,'P23_E (pinhole, folded)'
@@ -1889,7 +1890,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                   CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-                 call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=IDFRG3EF
                 call hbook1m(ID,'G3_E (pinhole, folded)'
@@ -1901,7 +1902,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                   CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-                 call hdeletm(ID)
+                call hdeletm(ID)
 
                 ID=IDFRG23EF
                 call hbook1m(ID,'G23_E (pinhole, folded)'
@@ -1914,7 +1915,7 @@ C--- HISTOGRAMS FOR SPECTRA OF SINGLE OBSERVATION POINTS OR PINHOLE
                   CALL hfillm(ID,SNGL(FREQ(ifrq)),0.,weight)
                 ENDDO   !NFREQ
                 CALL MHROUT(ID,ICYCLE,' ')
-                 call hdeletm(ID)
+                call hdeletm(ID)
 
               ENDIF   !IFOLD
 

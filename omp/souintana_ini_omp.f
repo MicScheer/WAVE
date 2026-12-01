@@ -1,10 +1,11 @@
+*CMZ :          05/11/2026  11.34.48  by  Michael Scheer
 *CMZ :  3.06/00 26/02/2019  11.09.34  by  Michael Scheer
 *CMZ :  3.05/04 27/06/2018  13.53.00  by  Michael Scheer
 *CMZ :  3.05/02 15/05/2018  09.37.03  by  Michael Scheer
 *-- Author : Michael Scheer
       SUBROUTINE souintana_ini_omp(ISOUR,IOBSV,INSIDE)
 
-*KEEP,gplhint.
+*KEEP,GPLHINT.
 !******************************************************************************
 !
 !      Copyright 2013 Helmholtz-Zentrum Berlin (HZB)
@@ -84,9 +85,10 @@
      &  ,'spec','reax','imax','reay','imay','reaz','imaz','dom1',
      &  'betx','bety','betz','betxp','betyp','betzp','nx','ny','nz'/
 
-      WRITE(LUNGFO,*)
-      WRITE(LUNGFO,*)'       SUBROUTINE souintana_ini_omp:'
-      WRITE(LUNGFO,*)
+
+c      WRITE(LUNGFO,*)
+c      WRITE(LUNGFO,*)'       SUBROUTINE souintana_ini_omp:'
+c      WRITE(LUNGFO,*)
 
       IF (NFREQ.GT.NDFREQ) THEN
         WRITE(LUNGFO,*)

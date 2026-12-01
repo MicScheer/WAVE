@@ -1,4 +1,5 @@
-*CMZ :          21/09/2026  20.33.28  by  Michael Scheer
+*CMZ :          29/10/2026  14.38.30  by  Michael Scheer
+*CMZ :  4.03/00 21/09/2026  20.33.28  by  Michael Scheer
 *CMZ :  4.02/01 21/08/2026  10.17.11  by  Michael Scheer
 *CMZ :  4.02/00 19/09/2025  13.23.19  by  Michael Scheer
 *CMZ :  4.01/03 12/06/2023  11.06.51  by  Michael Scheer
@@ -563,26 +564,6 @@ c        print*,trim(cline)
           close(lunrun)
 
         endif !iwigner
-
-        if (igenpho.ne.0) then
-          callutil_break
-          open(newunit=lunrun,file=trim(cstage)//chpathsep//"ampgenpho.pho",status='old')
-          do while (.true.)
-            read(lunrun,*,iostat=istat) igam,iele,iegam,iebeam,ee,gg,egam,x,y,z,yp,zp,s0,s1,s2,s3,s4
-            write(lunpho,*) igam,iele,iegam,iwigefold,ee,sngl(g(iwigefold)),egam,x,y,z,yp,zp,s0,s1,s2,s3,s4
-            if (istat.ne.0) exit
-          enddo
-          close(lunrun)
-
-          open(newunit=lunrun,file=trim(cstage)//chpathsep//"ampgenpho.elc",status='old')
-          do while (.true.)
-            read(lunrun,*,iostat=istat) iele,ee,gg,egam,y,z,yp,zp
-            write(lunelc,*) iele,ee,sngl(g(iwigefold)),y,z,yp,zp
-            if (istat.ne.0) exit
-          enddo
-          close(lunrun)
-
-        endif !igenpho
 
         ebeam=ebeam+debeam
 

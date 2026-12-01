@@ -1,3 +1,4 @@
+*CMZ :          30/11/2026  14.38.16  by  Michael Scheer
 *CMZ :  4.03/00 22/09/2026  15.48.58  by  Michael Scheer
 *CMZ :  4.02/01 19/08/2026  07.48.42  by  Michael Scheer
 *CMZ :  4.02/00 19/09/2025  09.46.32  by  Michael Scheer
@@ -247,7 +248,7 @@
 *-- Author : Michael Scheer
       SUBROUTINE GFINIT(BETX0,BETY0,BETZ0,BETXF0,BETYF0,BETZF0,
      &                     DTIM,BSHIFT,GAMMA)
-*KEEP,gplhint.
+*KEEP,GPLHINT.
 !******************************************************************************
 !
 !      Copyright 2013 Helmholtz-Zentrum Berlin (HZB)
@@ -673,7 +674,7 @@ c     WRITE(6,*)'READING NAMELIST BGRIDN'
       READ(LUNGFI, BGRIDN )
 c     WRITE(6,*)'READING NAMELIST SPECDIPN'
       READ(LUNGFI, SPECDIPN )
-      READ(LUNGFI, GENPHON )
+c      READ(LUNGFI, GENPHON )
 
 C--- READ AND WRITE CURRENT NUMBER
 
@@ -693,7 +694,12 @@ C          IF(IGFLOAT.NE.0) ICODE=-ICODE
 
 C--- OPEN OUTPUT-FILE
 
-      IF (NELECGENPHO.EQ.0.OR.NPHO.EQ.0) IGENPHO=0
+c      IF (NELECGENPHO.EQ.0.OR.NPHO.EQ.0) IGENPHO=0
+
+      if (igenpho.gt.1) then
+        nelecgenpho=igenpho
+        igenpho=1
+      endif
 
       call util_file_delete(trim(filegfo),istat)
       OPEN (UNIT=LUNGFO,FILE=FILEGFO)
@@ -782,7 +788,7 @@ c     WRITE(6,*)'READING NAMELIST BFORCN'
       IF (MPINZ.LE.0) MPINZ=1
       IF (MPINY.LE.0) MPINY=1
 
-      callutil_break
+      !allutil_break
       IF (IPIN.EQ.3) THEN
         MPINY=MAX(MPINY,3)
         MPINZ=MAX(MPINZ,3)
@@ -798,6 +804,17 @@ c     WRITE(6,*)'READING NAMELIST BFORCN'
         write(LUNGFO,*)
         write(6,*)
         write(6,*)'--- Information: IPHASE set due to IWIGNER in namelist PHASEN  ---'
+        write(6,*)
+
+        iphase=1
+      endif
+
+      if (igenpho.ne.0.and.iphase.eq.0) then
+        write(LUNGFO,*)
+        write(LUNGFO,*)'--- Information: IPHASE set due to IGENPHO in namelist PHASEN  ---'
+        write(LUNGFO,*)
+        write(6,*)
+        write(6,*)'--- Information: IPHASE set due to IGENPHO in namelist PHASEN  ---'
         write(6,*)
 
         iphase=1
@@ -1077,6 +1094,14 @@ C{--- CONVERT B-FIELD TO MAP
         goto 9999
       ENDIF
 C}--- CONVERT B-FIELD TO MAP
+
+      if (ifreq2p.lt.0.and.ifreq2p.ne.-1) then
+        write(6,*)"*** Error in gfinit: Bad value of IFREQ2P ***"
+        write(6,*)"*** Will set IFREQ2P=3 ***"
+        write(lungfo,*)"*** Error in gfinit: Bad value of IFREQ2P ***"
+        write(lungfo,*)"*** Will set IFREQ2P=3 ***"
+        ifreq2p=3
+      endif
 
       if (iundulator.eq.2) then
         ispec=1
@@ -1567,6 +1592,22 @@ c          xstop=xstart+xlellip
 
       endif !kampli
 
+c      if (ibunch.eq.0 .and. igenpho.ne.0) then
+c        write(6,*)"*** Warning in gfinit: Both Ibunch and IGenPho are zero ***"
+c        write(6,*)"*** IGenPho set zero ***"
+c        write(lungfo,*)"*** Warning in gfinit: Both Ibunch and IGenPho are zero ***"
+c        write(lungfo,*)"*** IGenPho set zero ***"
+c        igenpho=0
+c      endif
+
+c      if (igenpho.ne.0 .and. ipin.ne.3) then
+c        write(LUNGFO,*)"*** Warning in gfinit: IGenPho requires IPIN=3 ***"
+c        write(LUNGFO,*)"*** Setting IPIN=3 ***"
+c        write(6,*)"*** Warning in gfinit: IGenPho requires IPIN=3 ***"
+c        write(6,*)"*** Setting IPIN=3 ***"
+c        ipin=3
+c      endif
+
       IF (IUNDULATOR.NE.0) THEN
 
         IEXPERT=0
@@ -1654,7 +1695,7 @@ c          NLPOI=-9999
 
         else !ibunch
 
-          if (icluster.ne.0) mthreads=0
+          if (icluster.lt.0) mthreads=1
 
           IF (ISPEC.NE.0) THEN
 
@@ -4093,22 +4134,38 @@ C-   NORMALIZE VELOCITY
       !if (eps0h.eq.0.0d0) eps0h=bsigz(1)*bsigzp(1)
       !if (eps0v.eq.0.0d0) eps0v=bsigy(1)*bsigyp(1)
 
-      IF (betfun.EQ.0.0d0) THEN
+      callutil_break
+
+      IF (betfun.EQ.0.0d0
+     &    .and.(abs(betah).eq.9999.0d0.or.abs(betaph).eq.9999.9d0)
+     &    ) THEN
         if (eps0h.eq.0.0d0) then
           write(lungfo,*)
      &      '*** Error in GFINIT: EPS0H and BETFUN are zero'
           write(lungfo,*)
-     &      '*** Error in GFINIT: Please check namelists DEPOLA and WFOLDN'
+     &      '*** Please check namelists DEPOLA and WFOLDN'
           write(6,*)
      &      '*** Error in GFINIT: EPS0H and BETFUN are zero'
           write(6,*)
-     &      '*** Error in GFINIT: Please check namelists DEPOLA and WFOLDN'
+     &      '*** Please check namelists DEPOLA and WFOLDN'
           stop '*** Program WAVE aborted ***'
         endif
         betfun=bsigz(1)**2/eps0h
+        if (betfun.gt.1.0d3) then
+          write(lungfo,*)
+     &      '*** Warning in GFINIT: BETFUN > 1000m'
+          write(lungfo,*)
+     &      '*** Please check namelists DEPOLA and WFOLDN'
+          write(6,*)
+     &      '*** Warning in GFINIT: BETFUN > 1000m'
+          write(6,*)
+     &      '*** Please check namelists DEPOLA and WFOLDN'
+        endif
       endif
 
-      IF (betfunv.EQ.0.0d0) THEN
+      IF (betfunv.EQ.0.0d0
+     &    .and.(abs(betav).eq.9999.0d0.or.abs(betapv).eq.9999.9d0)
+     &    ) THEN
         if (eps0v.eq.0.0d0) then
           write(lungfo,*)
      &      '*** Error in GFINIT: EPS0V and BETFUN are zero'
@@ -4121,17 +4178,27 @@ C-   NORMALIZE VELOCITY
           stop '*** Program WAVE aborted ***'
         endif
         betfunv=bsigy(1)**2/eps0v
+        if (betfunv.gt.1.0d3) then
+          write(lungfo,*)
+     &      '*** Warning in GFINIT: BETFUNV > 1000m'
+          write(lungfo,*)
+     &      '*** Please check namelists DEPOLA and WFOLDN'
+          write(6,*)
+     &      '*** Warning in GFINIT: BETFUNV > 1000m'
+          write(6,*)
+     &      '*** Please check namelists DEPOLA and WFOLDN'
+        endif
       endif
 
-      IF (iemit.ne.0.or.ibunch.eq.-1.and.iubunch.eq.1.and.betfun*eps0h.EQ.0.0d0) THEN
+      IF (iemit.ne.0.or.ibunch.ne.0.and.iubunch.eq.1.and.betah*eps0h.EQ.0.0d0) THEN
 
-        if (betfun*eps0h.eq.0.0d0) then
+        if (betah*eps0h.eq.0.0d0) then
           write(lungfo,*)
-     &      '*** Warning in GFINIT: EPS0H or BETFUN are zero'
+     &      '*** Warning in GFINIT: EPS0H or BETAH are zero'
           write(lungfo,*)
      &      '*** Warning in GFINIT: Please check namelists DEPOLA and WFOLDN'
           write(6,*)
-     &      '*** Warning in GFINIT: EPS0H or BETFUN are zero'
+     &      '*** Warning in GFINIT: EPS0H or BETAH are zero'
           write(6,*)
      &      '*** Warning in GFINIT: Please check namelists DEPOLA and WFOLDN'
         endif
@@ -4149,15 +4216,15 @@ C-   NORMALIZE VELOCITY
 
       endif
 
-      IF (iemit.ne.0.or.ibunch.eq.-1.and.iubunch.eq.1.and.betfun*eps0v.EQ.0.0d0) THEN
+      IF (iemit.ne.0.or.ibunch.ne.0.and.iubunch.eq.1.and.betav*eps0v.EQ.0.0d0) THEN
 
-        if (betfun*eps0v.eq.0.0d0) then
+        if (betav*eps0v.eq.0.0d0) then
           write(lungfo,*)
-     &      '*** Warning in GFINIT: EPS0V or BETFUN are zero'
+     &      '*** Warning in GFINIT: EPS0V or BETAV are zero'
           write(lungfo,*)
      &      '*** Warning in GFINIT: Please check namelists DEPOLA and WFOLDN'
           write(6,*)
-     &      '*** Warning in GFINIT: EPS0V or BETFUN are zero'
+     &      '*** Warning in GFINIT: EPS0V or BETAV are zero'
           write(6,*)
      &      '*** Warning in GFINIT: Please check namelists DEPOLA and WFOLDN'
         endif
@@ -4963,6 +5030,23 @@ c      if (phrxbeta.eq.-9999.0d0) xbetfun=xstart
         phrbetav=bsigy(1)**2/phremitv
         phralphav=0.0d0
       endif
+
+      if (igenpho.ne.0.or.iundulator.eq.2) then
+
+        phrxbeta=xbetfun
+        phrbunlen=bunchlen
+        phrbetah=betah
+        phralphah=-betaph/2.0d0
+        phrdisph=disp0
+        phrdispph=ddisp0
+        phrbetav=betav
+        phralphav=-betapv/2.0d0
+        phremith=eps0h
+        phremitv=eps0v
+        phrespread=espread
+        phremitv=eps0v
+
+      endif !igenpho
 
       return
 

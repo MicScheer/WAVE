@@ -1,4 +1,5 @@
-*CMZ :          26/10/2025  10.56.06  by  Michael Scheer
+*CMZ :          16/11/2026  15.52.08  by  Michael Scheer
+*CMZ :  4.02/01 26/10/2025  10.56.06  by  Michael Scheer
 *CMZ :  4.02/00 11/03/2025  13.14.19  by  Michael Scheer
 *CMZ :  4.01/07 02/05/2024  11.53.53  by  Michael Scheer
 *CMZ :  4.01/03 12/06/2023  11.10.19  by  Michael Scheer
@@ -17,7 +18,7 @@
 *CMZ :  2.66/09 29/04/2010  11.46.31  by  Michael Scheer
 *-- Author :    Michael Scheer   17/03/2010
       subroutine wpamp
-*KEEP,gplhint.
+*KEEP,GPLHINT.
 !******************************************************************************
 !
 !      Copyright 2013 Helmholtz-Zentrum Berlin (HZB)
@@ -80,7 +81,9 @@
 
       use bunchmod
       use clustermod
+      use mhbook_mod
       !use waveenv
+      use uradphasemod
 
       IMPLICIT NONE
 
@@ -129,12 +132,17 @@
       double precision rmax2,rabs2,rea1,rea2,wpspecnoro,specnoro,bunnoro,
      &  s1,s2,s3,s4,pow,powt,buno,dw,stok(4)
 
-      real*8 corrins !NIDBUNCH
+      real*8 corrins,cbu !NIDBUNCH
+
+      real xpho
 
       integer kfreq,iobsv,jcode,jfreq,jobsv,lastch,ifrmx,iobmx,njobs,ijob,
-     &  ifirstch,jliobfr,islash,i,iexist,lun,lun98
+     &  ifirstch,jliobfr,islash,i,iexist,lun,lun98,nrad,mrad(nobsv+1,mthreads),kalloerr,
+     &  lunaphotot,lunaeletot,lunapho,lunaele,kpho,npho,lobsv,lbunch,lbunchtot
 
-      character(2048) chfile
+      integer iutil_fexist
+
+      character(2048) chfile,cline
       character(256) cstat,cjobnum
       character cslash
 
@@ -169,12 +177,19 @@
 
         call util_string_trim(trim(chwavedir),ifirstch,lastch)
 
+        deallocate(nrad_u,stat=kalloerr)
+        allocate(nrad_u(nobsv+1))
+        nrad_u=0
+
         njobs=0
         reaima=0.0d0
         spec=0.0d0
         specpow=0.0d0
 
         corrins=dble(nwinstances)/dble(nwgood)
+
+        callutil_break
+
         if (corrins.ne.1.0d0) then
           print*,""
           print*,"*** Warning in WPAMP: NOT ALL INSTANCES HAVE FINISHED CORRECTLY: BE CAREFUL, "
@@ -188,11 +203,99 @@
 
         if (istokes.ne.0) stokes=0.0d0
 
+c        if (igenpho.ne.0.and.iphase.ne.0) then
+        if (igenpho.ne.0) then
+          deallocate(photons_u,stat=kalloerr)
+          deallocate(propweights_u,stat=kalloerr)
+          deallocate(electrons_u,stat=kalloerr)
+          if (ipin.eq.3.or.igenpho.eq.-3) then
+            allocate(photons_u(nbunch*nfreq*9),propweights_u(nbunch+1))
+          else
+            allocate(photons_u(nbunch*nobsv*nfreq*9),propweights_u(nobsv*nbunch+1))
+          endif
+          allocate(electrons_u(nbunch*5))
+          photons_u=0.0
+          electrons_u=0.0
+          propweights_u=0.0
+        endif
+
+        npho=1
+        kpho=1
+
         do njobs=1,nwinstances
 
           if (iwstat(njobs).ne.0) cycle
 
           write(cjobnum,*)njobs
+
+          chfile=chwavedir(ifirstch:lastch)//
+     &      '/.stage.'//trim(adjustl(cjobnum))//
+     &      '/ampgenpho.pho'
+
+          if (iutil_fexist(trim(chfile)).eq.1) then
+
+            if (iphase.eq.0) then
+
+              if (lunaphotot.eq.0) then
+                open(newunit=lunaphotot,file='ampgenpho.pho')
+                write(cline,*) icode
+                cline(1:1)='*'
+                cline=trim(cline) // ' ' // trim(code)
+                write(lunaphotot,'(a)') trim(cline)
+                write(lunaphotot,'(a)') '* Egam x y z yp zp S0 S1 S2 S3 Weight'
+                flush(lunaphotot)
+              endif
+
+            endif
+
+            open(newunit=lunapho,file=trim(chfile))
+            read(lunapho,'(a)') cline
+            read(lunapho,'(a)') cline
+            do while (.true.)
+              if (iphase.ne.0) then
+                read(lunapho,*,end=9) photons_u(kpho+5),xpho,
+     &            photons_u(kpho+1:kpho+4),
+     &            photons_u(kpho+6:kpho+8),
+     &            propweights_u(npho)
+                npho=npho+1
+                kpho=kpho+9
+              else
+                read(lunapho,'(a)',end=9) cline
+                write(lunaphotot,'(a)') trim(cline)
+              endif
+            enddo
+9           continue
+            close(lunapho)
+            flush(lunaphotot)
+
+          endif !fexist
+
+          chfile=chwavedir(ifirstch:lastch)//
+     &      '/.stage.'//trim(adjustl(cjobnum))//
+     &      '/ampgenpho.elc'
+
+          if (iutil_fexist(trim(chfile)).eq.1) then
+
+            if (lunaeletot.eq.0) then
+              open(newunit=lunaeletot,file='ampgenpho.elc')
+              write(cline,*) icode
+              cline(1:1)='*'
+              cline=trim(cline) // ' ' // trim(code)
+              write(lunaeletot,'(a)') trim(cline)
+              write(lunaeletot,'(a)') '* i E y z yp zp'
+            endif
+            open(newunit=lunaele,file=trim(chfile))
+            read(lunaele,'(a)') cline
+            read(lunaele,'(a)') cline
+            do while (.true.)
+              read(lunaele,'(a)',end=91) cline
+              write(lunaeletot,'(a)') trim(cline)
+            enddo
+91          close(lunaele)
+
+            flush(lunaeletot)
+
+          endif
 
           chfile=
      &      chwavedir(ifirstch:lastch)//
@@ -203,6 +306,15 @@
      &      err=99)
 
           read(lun,*)jcode
+
+          read(lun,*) lobsv,lbunch
+          lbunchtot=lbunchtot+lbunch
+
+          do iobsv=1,lobsv+1
+            read(lun,*) nrad
+            nrad_u(iobsv)=nrad_u(iobsv)+nrad
+            mrad(iobsv,njobs)=nrad
+          enddo
 
           if (ibunch.ne.0) then
 
@@ -233,15 +345,17 @@
                 enddo !iobsv
               enddo !kfreq
 
-              read(lun,*) wpspecnor
+              do iobsv=1,nobsv
+                read(lun,*)pow
+                specpow(iobsv)=specpow(iobsv)+pow*corrins
+              enddo
+
+              read(lun,*) wpspecnor,bunnor
 
               if (njobs.eq.1) then
                 read(lun,*)ecsour(1:4,nsource)
                 read(lun,*)ecmax(nsource),speccut
               endif
-
-              read(lun,*)pow
-              specpow(nsource)=specpow(nsource)+pow*corrins
 
               close(lun)
 
@@ -271,16 +385,18 @@
                     stop '*** Program WAVE aborted ***'
                   endif
 
+                  cbu=1.0d0/mrad(iobsv,njobs)*lbunch
+
                   read(lun,*)rea1
-                  spec(iliobfr)=spec(iliobfr)+rea1*corrins
+                  spec(iliobfr)=spec(iliobfr)+rea1*corrins*cbu
 
                   if (istokes.ne.0) then
                     iobfr=iobsv+nobsv*(kfreq-1)
                     read(lun,*)s1,s2,s3,s4
-                    stokes(1,iobfr)=stokes(1,iobfr)+s1*corrins
-                    stokes(2,iobfr)=stokes(2,iobfr)+s2*corrins
-                    stokes(3,iobfr)=stokes(3,iobfr)+s3*corrins
-                    stokes(4,iobfr)=stokes(4,iobfr)+s4*corrins
+                    stokes(1,iobfr)=stokes(1,iobfr)+s1*corrins*cbu
+                    stokes(2,iobfr)=stokes(2,iobfr)+s2*corrins*cbu
+                    stokes(3,iobfr)=stokes(3,iobfr)+s3*corrins*cbu
+                    stokes(4,iobfr)=stokes(4,iobfr)+s4*corrins*cbu
                   endif
 
                 enddo !iobsv
@@ -297,15 +413,17 @@
                 enddo !iobsv
               enddo !kfreq
 
+              do iobsv=1,nobsv
+                read(lun,*)pow
+                specpow(iobsv)=specpow(iobsv)+pow
+              enddo
+
               read(lun,*)specnor,bunnor
 
               if (njobs.eq.1) then
                 read(lun,*)ecsour(1:4,nsource)
                 read(lun,*)ecmax(nsource),speccut
               endif
-
-              read(lun,*)pow
-              specpow(nsource)=specpow(nsource)+pow
 
               close(lun)
 
@@ -318,9 +436,21 @@
 
             endif !neinbunch
 
+c          else
+
           endif !(ibunch.ne.0) then
 
         enddo !njobs
+
+        if (igenpho.ne.0) then
+          flush(lunaphotot)
+          flush(lunaeletot)
+          close(lunaphotot)
+          close(lunaeletot)
+        endif
+
+        npho=npho-1
+        kpho=kpho-9
 
         write(lungfo,*)
 
@@ -332,17 +462,20 @@
               ef=dcmplx(reaima(1:3,1,iliobfr),reaima(1:3,2,iliobfr))
               call util_e_to_stokes(ef,wpspecnor,stok)
               spec(iliobfr)=spec(iliobfr)+stok(1)*corrins
-              if (istokes.ne.0) then
-                stokes(1,iliobfr)=stokes(1,iliobfr)+stok(1)*corrins
-                stokes(2,iliobfr)=stokes(2,iliobfr)+stok(2)*corrins
-                stokes(3,iliobfr)=stokes(3,iliobfr)+stok(3)*corrins
-                stokes(4,iliobfr)=stokes(4,iliobfr)+stok(4)*corrins
+              if (istokes.ne.0 .and. nrad_u(iobsv).ne.0) then
+                stokes(1,iliobfr)=stokes(1,iliobfr)+stok(1)*corrins/nrad_u(iobsv)/mthreads
+                stokes(2,iliobfr)=stokes(2,iliobfr)+stok(2)*corrins/nrad_u(iobsv)/mthreads
+                stokes(3,iliobfr)=stokes(3,iliobfr)+stok(3)*corrins/nrad_u(iobsv)/mthreads
+                stokes(4,iliobfr)=stokes(4,iliobfr)+stok(4)*corrins/nrad_u(iobsv)/mthreads
               endif
             enddo !iobsv
           enddo !kfreq
         else if (nbunch.gt.1) then
           spec=spec/nwgood
+          spectot=spec
           if (istokes.ne.0) stokes=stokes/nwgood
+          specpow=specpow/nwgood
+
         endif
 
 c 2.5.2024        call wpafreq
@@ -356,6 +489,13 @@ c 2.5.2024        call wpafreq
         open(newunit=lun,file='wave_cluster.dat',status='unknown')
 
         write(lun,*)icode
+        write(lun,*)nobsv,nbunch
+
+        do iobsv=1,nobsv+1
+          write(lun,*) nrad_u(iobsv)
+        enddo
+
+        callutil_break
 
         if (iclubun.eq.1.and.neinbunch.ne.1) then
 
@@ -391,7 +531,7 @@ c 2.5.2024        call wpafreq
           if (rmax2.gt.0.0d0) then
 
             wpspecnor=spec(iobmx+nobsv*(ifrmx-1))/rmax2
-            write(lun,*) wpspecnor
+            write(lun,*) wpspecnor,bunnor
 
           else
             write(lun,*)0.0d0
@@ -423,13 +563,16 @@ c 2.5.2024        call wpafreq
             enddo !iobsv
           enddo !kfreq
 
+          do iobsv=1,nobsv
+            write(lun,*)specpow(iobsv)
+          enddo
+
           write(lun,*) specnor,bunnor
 
         endif !(nbunch.eq.1) then
 
         write(lun,*)ecsour(1:4,nsource)
         write(lun,*)ecmax(nsource),speccut
-        write(lun,*)specpow(nsource)
 
         flush(lun)
         close(lun)

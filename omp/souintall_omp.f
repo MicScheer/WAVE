@@ -1,4 +1,5 @@
-*CMZ :          12/09/2026  07.12.59  by  Michael Scheer
+*CMZ :          24/11/2026  11.55.20  by  Michael Scheer
+*CMZ :  4.03/00 12/09/2026  07.12.59  by  Michael Scheer
 *CMZ :  4.01/03 01/06/2023  06.50.18  by  Michael Scheer
 *CMZ :  4.00/16 09/09/2022  17.17.34  by  Michael Scheer
 *CMZ :  4.00/15 26/03/2022  11.38.18  by  Michael Scheer
@@ -10,7 +11,7 @@
 *CMZ :  3.05/02 15/05/2018  15.28.23  by  Michael Scheer
 *-- Author : Michael Scheer
       SUBROUTINE souintall_omp(ISOUR)
-*KEEP,gplhint.
+*KEEP,GPLHINT.
 !******************************************************************************
 !
 !      Copyright 2013 Helmholtz-Zentrum Berlin (HZB)
@@ -69,6 +70,7 @@
       include 'amplif90u.cmn'
 *KEND.
 
+      use omp_lib
       use bunchmod
       use ompmod
       use wbetaf90m
@@ -135,15 +137,20 @@ C--- EVALUATE INTEGRALES FOR A SINGLE SOURCE
      &  ,rm,rq,alpha,beta
      &  ,psi,spsi,cpsi
 
-      real xran(5)
+      real xran(5),rr(2),photon(9),electron(5)
+      real, dimension(:,:), allocatable :: photons,electrons
 
       INTEGER IOBSV,ISOUR,JX10,JDX10,INSIDE,nutracko
       INTEGER NTOTIN,NTOT2IN,IREP,KINSIDE
       INTEGER JEFOLD,JFOLD,ICAL,kfreq,ICOUNT,kobsv,
      &  iw2(2),ifail,i1,icen,ierr,i2,lzaehl
 
-      INTEGER jpin
+      INTEGER npho,nele,kgenpho,jgenpho,ith,lele,kpho
+c      common/souintc/jpin,npho,kpho
+*KEEP,SOUINTC.
+      integer jpin
       common/souintc/jpin
+*KEND.
 c      common/kobsc/ampzmax,kobs
 
       DATA tfm1(1,1),tfm1(1,2),tfm1(2,1),tfm1(2,2)/1.0d0,0.0d0,0.0d0,1.0d0/
@@ -170,11 +177,11 @@ c        print*," "
           ibunphase=0
           iobunch=0
         else if (abs(ibunch).ne.1) then
-                write(LUNGFO,*)
-     &            '*** Error in SOUINTALL_OMP: Bad value of IBUNCH (not -1,0,1)!  ***'
-                write(6,*)
-     &            '*** Error in SOUINTALL_OMP: Bad value of IBUNCH (not -1,0,1)!  ***'
-                stop '*** Program WAVE aborted ***'
+          write(LUNGFO,*)
+     &      '*** Error in SOUINTALL_OMP: Bad value of IBUNCH (not -1,0,1)!  ***'
+          write(6,*)
+     &      '*** Error in SOUINTALL_OMP: Bad value of IBUNCH (not -1,0,1)!  ***'
+          stop '*** Program WAVE aborted ***'
         endif
 
         if (iwbunch.gt.0) then
@@ -230,10 +237,18 @@ c        print*," "
         endif
 
         allocate(wbetasub(16,3))
+
         if (iundulator.ne.2) then
-          allocate(nrad_u(nobsv+1))
+          if (ipin.eq.3) then
+            allocate(nrad_u(nelec+1))
+          else
+            allocate(nrad_u(nobsv+1))
+          endif
           nrad_u=0
         endif
+
+        npho=0
+        nele=0
 
         ICAL=1
       ENDIF !ICAL
@@ -515,7 +530,7 @@ c calculate transfer matrix from entrance to center
             WRITE(LUNGFO,*)
           ENDIF !ISOUR
 c          ALLOCATE(XRANA(-IAMPLI))
-          CALL RNORML(XRANA,-IAMPLI)
+          CALL RNORML(XRANA,-IAMPLI,rr)
           RMS=0.D0
           DO IREP=1,-IAMPLI
             XRANA(IREP)=AMPRAN*XRANA(IREP)
@@ -541,7 +556,7 @@ C--- WRITE FILES FOR PROGRAM PHASE OF JOHANNES BAHRDT
 
       IF (JDX10.LT.1) JDX10=1
 
-      IF (ISOUR.EQ.1.AND.NOBSV.GT.1) THEN
+      IF (ISOUR.EQ.1.AND.NOBSV.GT.1.and.ibunch.eq.0) THEN
         WRITE(6,*)' '
         WRITE(6,*)
      &    ' counting from 1 to 10 for first source to show progress:'
@@ -584,7 +599,7 @@ c                  phexp=cdexp(dcmplx(0.0d0,dble(phrnrn*twopi1)))
                   phexp=cdexp(dcmplx(0.0d0,dble(phrnrn(1)*twopi1)))
                 else if (bunchlen.gt.0.0d0)  then !(bunchlen.eq.0.0d0) then
 c                  CALL RNORML(phrnrn,nfreq)
-                  CALL RNORML(phrnrn,1)
+                  CALL RNORML(phrnrn,1,rr)
                   phrnrn=phrnrn(1)
                   do kfreq=1,nfreq
                     schwingungen = bunchlen*1.0d9 /
@@ -681,14 +696,14 @@ c here for all frequencies have the same phase
 
               if (iubunch.ne.3.and.iubunch.ne.4.and.iubunch.ne.-1) then
 
-                CALL RNORML(XRAN,5)
-
-                if (espread.gt.0.0d0.and.iefold.eq.0) then
-                  dpp=espread*xran(1)
-                  egamma=egamma*(1.0d0+dpp)
-                endif
-
                 if (iubunch.ne.1) then
+
+                  CALL RNORML(XRAN,5,rr)
+
+                  if (espread.gt.0.0d0.and.iefold.eq.0) then
+                    dpp=espread*xran(1)
+                    egamma=egamma*(1.0d0+dpp)
+                  endif
 
                   if (ifold.eq.0) then
                     if (bsigy(isour).gt.0.0d0) then
@@ -729,7 +744,7 @@ c simple treatment of closed orbit, assume small angles
 
 c phasespace ellipse: gammah*z**2+2*alphah*z*zp+betah*zp**2=eps0h
 
-                  CALL RNORML(XRAN,5)
+                  CALL RNORML(XRAN,5,rr)
 
                   if (espread.gt.0.0d0.and.iefold.eq.0) then
                     egamma=egamma*(1.0d0+espread*xran(1))
@@ -814,7 +829,7 @@ c simple treatment of closed orbit, assume small angles
               jobunch=iobunch
             endif
 
-            if (nobsv.eq.1.and.ielec.eq.1) then
+            if (nobsv.eq.1.and.ielec.eq.1.and.ibunch.eq.0) then
               write(6,*)' '
               write(6,*)
      &          ' counting from 1 to 10 for first source to show progress:'
@@ -831,10 +846,23 @@ c simple treatment of closed orbit, assume small angles
             if (mpinr.eq.0) then
 
               inside=1
-              if (jpin.eq.3) inside=-3
+              if (jpin.eq.3) then
+                inside=-3
+                if (ielec.eq.1) then
+                  kgenpho=igenpho_u
+                else
+                  kgenpho=-igenpho_u
+                endif
+              endif
               call souintana_ini_omp(1,jobunch,inside)
-              call souintana_omp(isour,jobunch,inside)
+              call souintana_omp(isour,jobunch,inside,kgenpho,photon,electron)
+              npho=npho+1
+              kpho=(npho-1)*9
+              if (jpin.eq.3) photons_u(kpho+1:kpho+9)=photon(:)
+              lele=(ielec-1)*5
+              electrons_u(lele+1:lele+5)=electron(:)
               inside=1
+              kgenpho=0
               if (ielec.eq.1) then
 c                NZAEHL10=KZAEHL*nelec*nobsv/10
                 NZAEHL10=nelec*nobsv/10
@@ -843,20 +871,35 @@ c                NZAEHL10=KZAEHL*nelec*nobsv/10
                 lzaehl=0
               endif
 
-              if (jpin.gt.0) call souintana_omp(isour,1,inside)
+c              if (user(1).eq.0.0d0) then
+c                if (jpin.gt.0) call souintana_omp(isour,1,inside,kgenpho,photon,electron)
+c              else
+c                if (jpin.eq.1) call souintana_omp(isour,1,inside,kgenpho,photon,electron)
+c              endif
+
+              jgenpho=igenpho_u
+
+              if (igenpho_u.ne.0.and.nobsv.gt.1.and.ielec.eq.1) then
+                if (jpin.eq.3) then
+                  allocate(photons(mthreads,nbunch*nfreq*9),electrons(mthreads,nbunch))
+c                else
+c                  allocate(photons(mthreads,nobsv*nbunch*nfreq*9),electrons(mthreads,nbunch))
+                endif
+              endif
 
 !$OMP PARALLEL NUM_THREADS(mthreads) DEFAULT(PRIVATE)
-!$OMP& FIRSTPRIVATE(inside)
-!$OMP& SHARED(lzaehl,mthreads,isour,ielec,jpin,jobunch,kobsv,ampzmax,kobs,mpinr,mzaehl,ix10,nzaehl10,iizaehl,kzaehl)
+!$OMP& FIRSTPRIVATE(inside,jgenpho,photon,electron,npho,nele)
+!$OMP& SHARED(lzaehl,mthreads,isour,ielec,jpin,jobunch,kobsv,ampzmax,kobs,mpinr,mzaehl,ix10,nzaehl10,iizaehl,kzaehl,photons,electrons)
 
 !$OMP DO
-              do iobsv=2,kobsv-1
+              do iobsv=1,kobsv-1
 
                 lzaehl=lzaehl+1
 
                 if (iobsv.eq.jobunch) cycle
 
-                call souintana_omp(isour,iobsv,inside)
+                ith=OMP_GET_THREAD_NUM()+1
+                call souintana_omp(isour,iobsv,inside,kgenpho,photon,electron)
 
                 if (inside.eq.0) then
                   kinside=1
@@ -888,7 +931,7 @@ c                NZAEHL10=KZAEHL*nelec*nobsv/10
 
                 iobsv=kobsv
 
-                call souintana_omp(isour,iobsv,inside)
+                call souintana_omp(isour,iobsv,inside,kgenpho,photon,electron)
 
                 if (inside.eq.0) then
 

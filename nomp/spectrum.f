@@ -1,4 +1,6 @@
-*CMZ :          17/08/2026  10.54.29  by  Michael Scheer
+*CMZ :          27/11/2026  10.16.07  by  Michael Scheer
+*CMZ :  4.03/00 08/09/2026  12.41.08  by  Michael Scheer
+*CMZ :  4.02/01 17/08/2026  10.54.29  by  Michael Scheer
 *CMZ :  4.02/00 27/08/2025  15.28.58  by  Michael Scheer
 *CMZ :  4.01/07 30/09/2024  14.48.47  by  Michael Scheer
 *CMZ :  4.01/05 26/04/2024  10.52.02  by  Michael Scheer
@@ -161,7 +163,7 @@
 *CMZ : 00.00/00 28/04/94  16.11.39  by  Michael Scheer
 *-- Author : Michael Scheer
       SUBROUTINE SPECTRUM
-*KEEP,gplhint.
+*KEEP,GPLHINT.
 !******************************************************************************
 !
 !      Copyright 2013 Helmholtz-Zentrum Berlin (HZB)
@@ -228,6 +230,8 @@ C--- MAIN ROUTINE TO CALCULATE SYNCHROTRON RADIATION SPECTRA
       use bunchmod
       use ompmod
       use uradphasemod
+      use mhbook_mod
+
       !use waveenv
 
       IMPLICIT NONE
@@ -276,9 +280,12 @@ C--- MAIN ROUTINE TO CALCULATE SYNCHROTRON RADIATION SPECTRA
       include 'waveenv.cmn'
 *KEND.
 
+      integer :: ical=-1
+      save ical
+
       INTEGER ISOUR,IS,IFR,IO,IX,IC,JC,IZ,IY,IFREQ,IOBSV,IBUFF
-      INTEGER ICEN,ISTO,MSADD,IFAIL,I,ISTOK
-      INTEGER NTOTIN,NTOT2IN,IREP,ipino,ibuncho,ihbuncho,mbuncho,meinbuncho
+      INTEGER ICEN,ISTO,MSADD,IFAIL,I,ISTOK,k,lunins,istat
+      INTEGER NTOTIN,NTOT2IN,IREP,ipino,ibuncho,ihbuncho,mbuncho,meinbuncho,igenphoo
 
       REAL*4 POL,rr(2)
       REAL*4 THERAY,PHIRAY,RAY,ZRAY,YRAY,DRAY,RAY1,RAY2,RAY3,RAY1N,RAY2N,RAY3N
@@ -288,16 +295,39 @@ C--- MAIN ROUTINE TO CALCULATE SYNCHROTRON RADIATION SPECTRA
 
       character(7) :: ch6000h='[mGy/6000h]'
 
+      ical=ical+1
+
       WRITE(LUNGFO,*)
       WRITE(LUNGFO,*)'     SPECTRUM'
       WRITE(LUNGFO,*)'     ==========='
+c      WRITE(LUNGFO,*)'     MODUS:',MODUSSPECT
       WRITE(LUNGFO,*)
+
+      icluster_u=icluster
+
+      open(newunit=lunins,file='wave.ins',iostat=istat)
+      if (istat.eq.0) then
+        read(lunins,*,iostat=istat) iwaveinst_u
+      endif
+      close(lunins)
+
+      if (istat.ne.0) then
+        iwaveinst_u=0
+      endif
 
       ipino=ipin
       ibuncho=ibunch
       mbuncho=nbunch
       meinbuncho=neinbunch
       ihbuncho=ihbunch
+
+      igenpho_u=igenpho
+
+      if (icluster.eq.31) then
+        igenpho_u=0
+        ibunch=0
+        if (ipin.gt.0) ipin=1
+      endif
 
       if (kampli.ne.0) then
         ibunch=0
@@ -452,9 +482,9 @@ C---  DEFAULTS FOR PINCEN
       IOBSVZ_A=1
       IOBSVY_A=1
 
-      ALLOCATE(OBSV(3,IOBSV_A))
-      ALLOCATE(OBSVY(IOBSVY_A))
-      ALLOCATE(OBSVZ(IOBSVZ_A))
+      if (ical.eq.0) allocate(OBSV(3,IOBSV_A))
+      if (ical.eq.0) allocate(OBSVY(IOBSVY_A))
+      if (ical.eq.0) allocate(OBSVZ(IOBSVZ_A))
 
       IF (IPIN.NE.0) THEN
         CALL PINCENIN
@@ -742,17 +772,17 @@ C---  SOURCES OF LIGHT. SOURCES ARE READ OR DEFINED BY COLLIMATOR
          stop "*** Program WAVE aborted ***"
        endif
 
-       ALLOCATE(IPOISOU(NSOURCE))
+       if (ical.eq.0) allocate(IPOISOU(NSOURCE))
 
        IF (ISPECDIP.LE.0) THEN
 
 C        SOURCEE,SOUREA... ARE ALLOCATED IN RFILL0/WFILL0
 
-         ALLOCATE(IWARNROI(NROIA,NSOURCE))
-         ALLOCATE(IPOIROI(NROIA+1))
-         ALLOCATE(IZTOT(NSOURCE))
-         ALLOCATE(ECSOUR(4,NSOURCE))
-         ALLOCATE(ECMAX(NSOURCE))
+         if (ical.eq.0) allocate(IWARNROI(NROIA,NSOURCE))
+         if (ical.eq.0) allocate(IPOIROI(NROIA+1))
+         if (ical.eq.0) allocate(IZTOT(NSOURCE))
+         if (ical.eq.0) allocate(ECSOUR(4,NSOURCE))
+         if (ical.eq.0) allocate(ECMAX(NSOURCE))
 
          DO I=1,NSOURCE
            ECSOUR(1,I)=0.0d0
@@ -876,24 +906,26 @@ C----   OBSERVATION POINTS TO BE TREATED
          ENDIF !(NOBSV.GT.NDOBSVP)
        ENDIF   !(NOBSVY.GT.NDOBSVYP)
 
-       ALLOCATE(schwingercen(4,nobsv,nsource))
-       ALLOCATE(SPEC(NSOURCE*NOBSV*NFREQ))
-       spec=0.0d0
+       if (ical.eq.0) then
+         allocate(schwingercen(4,nobsv,nsource))
+         allocate(SPEC(NSOURCE*NOBSV*NFREQ))
+         spec=0.0d0
+       endif
 
       IF (MPINR.NE.0) THEN
-        ALLOCATE(SPECRPHI(NSOURCE*NOBSVRPHI*NFREQ))
+        if (ical.eq.0) allocate(SPECRPHI(NSOURCE*NOBSVRPHI*NFREQ))
         SPECRPHI=0.0D0
       ENDIF
 
-      ALLOCATE(SPECI(NSOURCE*NOBSV))
-      ALLOCATE(SPECIV(NSOURCE*NOBSV))
-      ALLOCATE(SPECPOW(NSOURCE*NOBSV))
+      if (ical.eq.0) allocate(SPECI(NSOURCE*NOBSV))
+      if (ical.eq.0) allocate(SPECIV(NSOURCE*NOBSV))
+      if (ical.eq.0) allocate(SPECPOW(NSOURCE*NOBSV))
       if (ifold.ne.0) then
-        ALLOCATE(SPECPOWF(NSOURCE*NOBSV))
-        ALLOCATE(SPECPOWTF(NOBSV))
+        if (ical.eq.0) allocate(SPECPOWF(NSOURCE*NOBSV))
+        if (ical.eq.0) allocate(SPECPOWTF(NOBSV))
       endif
       IF (MPINR.GT.0) THEN
-        ALLOCATE(SPECPOWRPHI(NSOURCE*NOBSVRPHI))
+        if (ical.eq.0) allocate(SPECPOWRPHI(NSOURCE*NOBSVRPHI))
         SPECPOWRPHI=0.0D0
       ENDIF
 
@@ -901,63 +933,63 @@ C----   OBSERVATION POINTS TO BE TREATED
       SPECIV=0.0d0
       SPECPOW=0.0d0
 
-      ALLOCATE(SPECPOWV(NSOURCE*NOBSVZ))
+      if (ical.eq.0) allocate(SPECPOWV(NSOURCE*NOBSVZ))
       DO I=1,NSOURCE*NOBSVZ
         SPECPOWV(I)=0.0d0
       ENDDO
 
-      ALLOCATE(WFLUX(NSOURCE*NFREQ))
+      if (ical.eq.0) allocate(WFLUX(NSOURCE*NFREQ))
       DO I=1,NSOURCE*NFREQ
         WFLUX(I)=0.0d0
       ENDDO
 
-      ALLOCATE(SPECTOT(NOBSV*NFREQ))
+      if (ical.eq.0) allocate(SPECTOT(NOBSV*NFREQ))
       DO I=1,NOBSV*NFREQ
         SPECTOT(I)=0.0d0
       ENDDO
 
-      ALLOCATE(REAIMA(14,2,NOBSV*NFREQ))
+      if (ical.eq.0) allocate(REAIMA(14,2,NOBSV*NFREQ))
       REAIMA=0.0d0
 
       IF (MPINR.NE.0) THEN
-        ALLOCATE(REAIMARPHI(14,2,NOBSV*NFREQ))
+        if (ical.eq.0) allocate(REAIMARPHI(14,2,NOBSV*NFREQ))
         REAIMARPHI=0.0d0
       ENDIF
 
       IF (ISTOKES.NE.0) THEN
-        ALLOCATE(STOKES(4,NOBSV*NFREQ))
+        if (ical.eq.0) allocate(STOKES(4,NOBSV*NFREQ))
         STOKES=0.0D0
         IF (IEFOLD.NE.0) THEN
-          ALLOCATE(STOKESE(4,NOBSV*NFREQ))
+          if (ical.eq.0) allocate(STOKESE(4,NOBSV*NFREQ))
           STOKESE=0.0D0
           IF (IFOLD.NE.0) THEN
-            ALLOCATE(STOKESEF(4,NOBSV*NFREQ))
+            if (ical.eq.0) allocate(STOKESEF(4,NOBSV*NFREQ))
             STOKESE=0.0D0
           ENDIF
         ENDIF
       ENDIF
 
-      ALLOCATE(SPECPOWVH(NSOURCE))
-      ALLOCATE(WFLUXI(NSOURCE))
+      if (ical.eq.0) allocate(SPECPOWVH(NSOURCE))
+      if (ical.eq.0) allocate(WFLUXI(NSOURCE))
       DO I=1,NSOURCE
         SPECPOWVH(I)=0.0d0
         WFLUXI(I)=0.0d0
       ENDDO
 
-      ALLOCATE(SPECTOTI(NOBSV))
-      ALLOCATE(SPECPOWT(NOBSV))
-      ALLOCATE(SPECPOWTgraz(NOBSV))
-      ALLOCATE(ENEDOS(NOBSV))
-      ALLOCATE(SPCOEFM(NOBSV))
-      ALLOCATE(WOBS1(NOBSV))
-      ALLOCATE(WOBS2(NOBSV))
-      ALLOCATE(WOBS3(NOBSV))
-      ALLOCATE(WOBS4(NOBSV))
-      ALLOCATE(WOBS5(NOBSV))
-      ALLOCATE(WOBS6(NOBSV))
-      ALLOCATE(WOBS7(NOBSV))
-      ALLOCATE(WOBS8(NOBSV))
-      ALLOCATE(SPCOEF(NOBSV))
+      if (ical.eq.0) allocate(SPECTOTI(NOBSV))
+      if (ical.eq.0) allocate(SPECPOWT(NOBSV))
+      if (ical.eq.0) allocate(SPECPOWTgraz(NOBSV))
+      if (ical.eq.0) allocate(ENEDOS(NOBSV))
+      if (ical.eq.0) allocate(SPCOEFM(NOBSV))
+      if (ical.eq.0) allocate(WOBS1(NOBSV))
+      if (ical.eq.0) allocate(WOBS2(NOBSV))
+      if (ical.eq.0) allocate(WOBS3(NOBSV))
+      if (ical.eq.0) allocate(WOBS4(NOBSV))
+      if (ical.eq.0) allocate(WOBS5(NOBSV))
+      if (ical.eq.0) allocate(WOBS6(NOBSV))
+      if (ical.eq.0) allocate(WOBS7(NOBSV))
+      if (ical.eq.0) allocate(WOBS8(NOBSV))
+      if (ical.eq.0) allocate(SPCOEF(NOBSV))
       DO I=1,NOBSV
         SPECTOTI(I)=0.0d0
         SPECPOWT(I)=0.0d0
@@ -975,20 +1007,20 @@ C----   OBSERVATION POINTS TO BE TREATED
         SPCOEF(I)=0.0d0
       ENDDO
 
-      ALLOCATE(SPECPOWVT(NOBSVZ))
+      if (ical.eq.0) allocate(SPECPOWVT(NOBSVZ))
       DO I=1,NOBSVZ
         SPECPOWVT(I)=0.0d0
       ENDDO
 
-      ALLOCATE(WFLUXT(NFREQ))
+      if (ical.eq.0) allocate(WFLUXT(NFREQ))
 
       DO I=1,NFREQ
         WFLUXT(I)=0.0D0
       ENDDO
 
       IF (ISTOKES.NE.0) THEN
-        ALLOCATE(WSTOKES(4,NFREQ))
-        ALLOCATE(STOKEC(4,NFREQ))
+        if (ical.eq.0) allocate(WSTOKES(4,NFREQ))
+        if (ical.eq.0) allocate(STOKEC(4,NFREQ))
         DO I=1,NFREQ
           WSTOKES(1,I)=0.0D0
           WSTOKES(2,I)=0.0D0
@@ -1002,8 +1034,8 @@ C----   OBSERVATION POINTS TO BE TREATED
       ENDIF !ISTOKES
 
       IF (IBRILL.NE.0) THEN
-        ALLOCATE(BRILLC(4,NFREQ))
-        ALLOCATE(BRILLCF(4,NFREQ))  !also for ifold.eq.0
+        if (ical.eq.0) allocate(BRILLC(4,NFREQ))
+        if (ical.eq.0) allocate(BRILLCF(4,NFREQ))  !also for ifold.eq.0
         DO I=1,NFREQ
           BRILLC(1,I)=0.0D0
           BRILLC(2,I)=0.0D0
@@ -1019,8 +1051,8 @@ C----   OBSERVATION POINTS TO BE TREATED
       IF (IEFOLD.NE.0) THEN
 
         IF (ISTOKES.NE.0) THEN
-          ALLOCATE(WSTOKESE(4,NFREQ))
-          ALLOCATE(STOKECE(4,NFREQ))
+          if (ical.eq.0) allocate(WSTOKESE(4,NFREQ))
+          if (ical.eq.0) allocate(STOKECE(4,NFREQ))
           DO I=1,NFREQ
             WSTOKESE(1,I)=0.0D0
             WSTOKESE(2,I)=0.0D0
@@ -1034,8 +1066,8 @@ C----   OBSERVATION POINTS TO BE TREATED
         ENDIF !ISTOKES
 
         IF (IBRILL.NE.0) THEN
-          ALLOCATE(BRILLCE(4,NFREQ))
-          ALLOCATE(BRILLCEF(4,NFREQ)) !also for ifold.eq.0
+          if (ical.eq.0) allocate(BRILLCE(4,NFREQ))
+          if (ical.eq.0) allocate(BRILLCEF(4,NFREQ)) !also for ifold.eq.0
           DO I=1,NFREQ
             BRILLCE(1,I)=0.0D0
             BRILLCE(2,I)=0.0D0
@@ -1052,37 +1084,37 @@ C----   OBSERVATION POINTS TO BE TREATED
 
       IF (IFOLD.NE.0) THEN
 
-        ALLOCATE(SPECF(NSOURCE*NOBSV*NFREQ))
+        if (ical.eq.0) allocate(SPECF(NSOURCE*NOBSV*NFREQ))
         DO I=1,NSOURCE*NOBSV*NFREQ
           SPECF(I)=0.0d0
         ENDDO
 
-        ALLOCATE(SPECIF(NSOURCE*NOBSV))
+        if (ical.eq.0) allocate(SPECIF(NSOURCE*NOBSV))
         DO I=1,NSOURCE*NOBSV
           SPECIF(I)=0.0d0
         ENDDO
 
-        ALLOCATE(SPECIVF(NSOURCE*NOBSVY))
+        if (ical.eq.0) allocate(SPECIVF(NSOURCE*NOBSVY))
         DO I=1,NSOURCE*NOBSVY
           SPECIVF(I)=0.0d0
         ENDDO
 
-        ALLOCATE(WFLUXF(NSOURCE*NFREQ))
+        if (ical.eq.0) allocate(WFLUXF(NSOURCE*NFREQ))
         DO I=1,NSOURCE*NFREQ
           WFLUXF(I)=0.0d0
         ENDDO
 
-        ALLOCATE(DOBUFF(NOBSV))
-        ALLOCATE(DOBUFF1(NOBSV))
-        ALLOCATE(DOBUFF2(NOBSV))
+        if (ical.eq.0) allocate(DOBUFF(NOBSV))
+        if (ical.eq.0) allocate(DOBUFF1(NOBSV))
+        if (ical.eq.0) allocate(DOBUFF2(NOBSV))
 
-        ALLOCATE(SPECTOTF(NOBSV*NFREQ))
+        if (ical.eq.0) allocate(SPECTOTF(NOBSV*NFREQ))
         DO I=1,NOBSV*NFREQ
           SPECTOTF(I)=0.0D0
         ENDDO
 
         IF (ISTOKES.NE.0) THEN
-          ALLOCATE(STOKESF(4,NOBSV*NFREQ))
+          if (ical.eq.0) allocate(STOKESF(4,NOBSV*NFREQ))
           DO I=1,NOBSV*NFREQ
             STOKESF(1,I)=0.0d0
             STOKESF(2,I)=0.0d0
@@ -1091,24 +1123,24 @@ C----   OBSERVATION POINTS TO BE TREATED
           ENDDO
         ENDIF
 
-        ALLOCATE(WFLUXIF(NSOURCE))
+        if (ical.eq.0) allocate(WFLUXIF(NSOURCE))
         DO I=1,NSOURCE
           WFLUXIF(I)=0.0d0
         ENDDO
 
-        ALLOCATE(SPECTOTIF(NOBSV))
+        if (ical.eq.0) allocate(SPECTOTIF(NOBSV))
         DO I=1,NOBSV
           SPECTOTIF(I)=0.0d0
         ENDDO
 
-        ALLOCATE(WFLUXTF(NFREQ))
+        if (ical.eq.0) allocate(WFLUXTF(NFREQ))
         DO I=1,NFREQ
           WFLUXTF(I)=0.0D0
         ENDDO
 
         IF (ISTOKES.NE.0) THEN
-          ALLOCATE(WSTOKESF(4,NFREQ))
-          ALLOCATE(STOKECF(4,NFREQ))
+          if (ical.eq.0) allocate(WSTOKESF(4,NFREQ))
+          if (ical.eq.0) allocate(STOKECF(4,NFREQ))
           DO I=1,NFREQ
             WSTOKESF(1,I)=0.0d0
             STOKECF(1,I)=0.0d0
@@ -1124,8 +1156,8 @@ C----   OBSERVATION POINTS TO BE TREATED
         IF (IEFOLD.NE.0) THEN
 
           IF (ISTOKES.NE.0) THEN
-            ALLOCATE(WSTOKESEF(4,NFREQ))
-            ALLOCATE(STOKECEF(4,NFREQ))
+            if (ical.eq.0) allocate(WSTOKESEF(4,NFREQ))
+            if (ical.eq.0) allocate(STOKECEF(4,NFREQ))
             DO I=1,NFREQ
               WSTOKESEF(1,I)=0.0d0
               STOKECEF(1,I)=0.0d0
@@ -1155,17 +1187,18 @@ C----   OBSERVATION POINTS TO BE TREATED
 C--- LOOP OVER ALL SOURCES, EVALUATE INTEGRALS
 
       IF (IAMPSKIP.NE.0) THEN
-        ALLOCATE(AFREQ(6,NOBSV*NFREQ))
+        if (ical.eq.0) allocate(AFREQ(6,NOBSV*NFREQ))
         AFREQ=(0.0D0,0.0D0)
         IF (MPINR.GT.0) THEN
-          ALLOCATE(AFREQRPHI(6,NOBSVRPHI*NFREQ))
+          if (ical.eq.0) allocate(AFREQRPHI(6,NOBSVRPHI*NFREQ))
           afreqrphi=(0.0d0,0.0d0)
         ENDIF
-        ALLOCATE(EXPOM2P0(2,NFREQ))
+        if (ical.eq.0) allocate(EXPOM2P0(2,NFREQ))
       ENDIF !(IAMPSKIP.NE.0)
 
       IF (NLPOI.EQ.0) nlpoi=(xstop-xstart)*myinum+1
 
+        !allutil_break
       IF (
      &    ISPECANA.EQ.0
      &    .AND.
@@ -1190,11 +1223,11 @@ C STORE VALUES, REINITIALIZE SOURCEE
         NBUFF=1
 
         IF (ISPECMODE.EQ.3.OR.ISPECMODE.EQ.4) THEN
-          ALLOCATE(REARGUM(11,NDWSOU))
+          if (ical.eq.0) allocate(REARGUM(11,NDWSOU))
         ENDIF
 
         IF (ISPECMODE.EQ.1.OR.ISPECMODE.EQ.3.OR.ISPECMODE.EQ.4) THEN
-          ALLOCATE(WSOU(3,5,NDWSOU))
+          allocate(WSOU(3,5,NDWSOU))
         ENDIF
 
 C BEGIN OF RAW SPECTRUM CALCULATION
@@ -1229,19 +1262,19 @@ CERR101292      DO JC=1,3
         ISOURO=0
 
         IF (IAMPSKIP.EQ.0) THEN
-          ALLOCATE(AFREQ(6,NOBSV*NFREQ))
+          if (ical.eq.0) allocate(AFREQ(6,NOBSV*NFREQ))
           AFREQ=(0.0D0,0.0D0)
-          ALLOCATE(EXPOM2P0(2,NFREQ))
+          if (ical.eq.0) allocate(EXPOM2P0(2,NFREQ))
           IF (MPINR.GT.0) THEN
-            ALLOCATE(AFREQRPHI(6,NOBSVRPHI*NFREQ))
+            if (ical.eq.0) allocate(AFREQRPHI(6,NOBSVRPHI*NFREQ))
             afreqrphi=(0.0d0,0.0d0)
           ENDIF
         ENDIF !(IAMPSKIP.EQ.0)
-        ALLOCATE(TBUFF(NOBSV))
+        if (ical.eq.0) allocate(TBUFF(NOBSV))
         IF (ISPECMODE.EQ.3.OR.ISPECMODE.EQ.4) THEN
-          ALLOCATE(NARGUM(NOBSV,NSOURCE))
+          if (ical.eq.0) allocate(NARGUM(NOBSV,NSOURCE))
         ELSE IF (ISPECMODE.EQ.1.OR.ISPECMODE.EQ.2) THEN
-          ALLOCATE(DARGEXPO(6,NOBSV))
+          if (ical.eq.0) allocate(DARGEXPO(6,NOBSV))
         ENDIF
 
         IF (IAMPLI.LT.0) THEN
@@ -1289,7 +1322,7 @@ c          CALL UTIL_WAIT_1
               WRITE(LUNGFO,*)'      IAMPSEED: ',IAMPSEED
               WRITE(LUNGFO,*)
             ENDIF !ISOUR
-            ALLOCATE(XRANA(-IAMPLI))
+            if (ical.eq.0) allocate(XRANA(-IAMPLI))
             IF (IAMPSEED.NE.0) CALL RMARIN(IAMPSEED,NTOTIN,NTOT2IN)
             CALL RNORML(XRANA,-IAMPLI,rr)
             RMS=0.0d0
@@ -1306,24 +1339,41 @@ c          CALL UTIL_WAIT_1
           ENDIF   !(AMPRAN.NE.0.D0)
         ENDIF !IAMPLI
 
+        !allutil_break
         DO ISOUR=1,NSOURCE
 
           IF (ISPECMODE.EQ.1.OR.ISPECMODE.EQ.2) THEN
-            if (icluster.gt.0) goto 1357
+            if (icluster.gt.0.and.iphase.eq.0) goto 1357
             IF (ISPECMODE.EQ.2) THEN
               call sourcesteps(isour,ndwsou)
-              ALLOCATE(WSOU(3,5,NDWSOU))
+              allocate(WSOU(3,5,NDWSOU))
               nsadd=1
             endif
             if (iundulator.ne.2.and.kampli.eq.0) then
               if (iomp.eq.0.or.(ipin.eq.0.and.mthreads.eq.0)) then
                 CALL SOUINTALL(ISOUR)
               else
-                CALL SOUINTALL_omp(ISOUR)
+
+                if (ibunch.ne.0) then
+                  allocate(photons_u(nbunch*9*nfreq),propweights_u(nbunch*nfreq+1),
+     &              electrons_u(nbunch*5))
+                else
+                  allocate(photons_u(nobsv*9*nfreq),propweights_u(nobsv*nfreq+1),electrons_u(5))
+                endif
+                igenphoo=igenpho_u
+                if (icluster.gt.0) then
+                  igenpho_u=0
+                  ibunch=0
+                  if (ipin.gt.0) ipin=1
+                endif
+                if (icluster.le.0) CALL SOUINTALL_omp(ISOUR)
+                ibunch=ibuncho
+                igenpho_u=igenphoo
+                ipin=ipino
               endif
             endif
             IF (ISPECMODE.EQ.2) THEN
-              deALLOCATE(WSOU)
+              deallocate(WSOU)
             endif
             GOTO 1357
           ENDIF !ISPECMODE
@@ -1343,7 +1393,7 @@ c          CALL UTIL_WAIT_1
 
             IF (MSADD.EQ.1) THEN
               IF (AMPRAN.NE.0.D0.AND.IAMPLI.LT.0) THEN
-                DEALLOCATE(XRANA)
+                DEallocate(XRANA)
               ENDIF   !(AMPRAN.NE.0.D0)
               GOTO 1357 !EXIT IBUFF LOOP
             ENDIF
@@ -1431,17 +1481,26 @@ C SOURCEA IS RECALCULATED IN SR TRACKS
             obsv(:,1)=pincen(:)
           endif
 
+c          if (igenpho.ne.0) then
+c            call zeit(6)
+c            print*,"     Starting photon generation"
+c          endif
+
           call amprep_omp
 
-          pow_u=pow_u*1.0d6
-          stokes_u=stokes_u*1.0d6
+c          IF(IGENPHO.NE.0.and.icluster.ge.0) THEN
+c            call genpho
+c          ENDIF !(IGENPHO.NE.0)
 
-          if(ihbunch.ne.0) then
-            fbunch_u(4:14,:)=fbunch_u(4:14,:)/1000.0d0
-            fbunch_u(17:19,:)=fbunch_u(17:19,:)/1000.0d0
-            fbunch_u(22:26,:)=fbunch_u(22:26,:)*1.0d3
-            fbunch_u(30:41,:)=fbunch_u(30:41,:)*1.0d3
-          endif
+c          pow_u=pow_u*1.0d6
+c          stokes_u=stokes_u*1.0d6
+
+c          if(ihbunch.ne.0.and.igenpho.eq.0) then
+c            fbunch_u(4:14,:)=fbunch_u(4:14,:)/1000.0d0
+c            fbunch_u(17:19,:)=fbunch_u(17:19,:)/1000.0d0
+c            fbunch_u(22:26,:)=fbunch_u(22:26,:)*1.0d6
+c            fbunch_u(30:41,:)=fbunch_u(30:41,:)*1.0d3
+c          endif
 
           SPECNOR_SI= !merke/synchrotron_radiation.txt
      &      curr_u ! Strom
@@ -1449,8 +1508,9 @@ C SOURCEA IS RECALCULATED IN SR TRACKS
      &      *banwid_u !BW
 
 c          arad_u=arad_u*sqrt(specnor_si)
-
+          !allutil_break
           specpow=pow_u
+          !allutil_break
           spec(:)=stokes_u(1,:)
           stokes=stokes_u
 
@@ -1464,26 +1524,45 @@ c          arad_u=arad_u*sqrt(specnor_si)
             enddo
           enddo
 
-          if (ibunch.ne.0) then
+          if (ibunch.ne.0.and.igenpho.eq.0) then
+            k=0
             if (ihbunch.gt.0) then
               do i=1,nbunch*neinbunch*nfreq
-                if (fbunch_u(21,i).ne.0.0d0) then
-                  call hfm(nidbunch,fbunch_u(:,i))
+                if (i.gt.1.and.mod(i,iabs(ihbunch)).ne.0) cycle
+                k=k+1
+                if (fbunch_u(21,k).ne.0.0d0) then
+                  call hfm(nidbunch,fbunch_u(:,k))
                 endif
               enddo
             else if (ihbunch.lt.0) then
               do i=1,nbunch*neinbunch*nfreq*nobsv
-                if (fbunch_u(21,i).ne.0.0d0) then
-                  call hfm(nidbunch,fbunch_u(:,i))
+                if (i.gt.1.and.mod(i,iabs(ihbunch)).ne.0) cycle
+                k=k+1
+                if (fbunch_u(21,k).ne.0.0d0) then
+                  call hfm(nidbunch,fbunch_u(:,k))
                 endif
               enddo
             endif
           endif
         endif
 
+        !allutil_break
         if (icluster.ne.0) then
+          nbunch=mbuncho
+          neinbunch=meinbuncho
           call wpamp
+          if (iphase.ne.0.and.igenpho.eq.0) CALL PHASE_omp
         endif
+
+        !allutil_break
+
+        IF(IGENPHO.eq.1) THEN
+          if (iundulator.eq.1) then
+            call phase_omp
+            call genpho
+          endif
+        ENDIF !(IGENPHO.NE.0)
+        !allutil_break
 
         IF (ISOUR.EQ.1.and.nsource.gt.1) THEN
           WRITE(6,*)' '
@@ -1502,6 +1581,8 @@ c        CALL APHASE(ISOUR)
         ENDIF
 
       ENDDO !LOOP OVER SOURCES
+
+9764  continue
 
       call reaima_norm
 
@@ -1612,7 +1693,7 @@ C--- TAKE PHOTO YIELD INTO ACCOUNT
 
 C--- LOOP OVER ALL SOURCES, ADD UP CONTRIBUTIONS OF EVALUATED INTEGRALS
 
-      if (iomp.eq.0) CALL SOUADD
+      if (iomp.eq.0.or.ipin.eq.0) CALL SOUADD
 
 C--- FLUX TRHOUGH PINHOLE
 
@@ -1718,10 +1799,10 @@ C--- FOLD INTENSITY DISTRIBUTIONS
           call zeit(6)
           print*,"     Starting folding procedure"
           IF (IUSEM.EQ.0) THEN
-            ALLOCATE(COFOLD(4,4,NOBSV))
+            if (ical.eq.0) allocate(COFOLD(4,4,NOBSV))
 c            caLL Zeit(6)
 c            print*,"     Starting folding procedure"
-            IF (IFOLD.EQ.-2) ALLOCATE(SPCOEFU(3,NOBSV))
+            IF (IFOLD.EQ.-2.and.modusspect.eq.0) allocate(SPCOEFU(3,NOBSV))
             IF (ABS(IFOLD).EQ.1) then
               if (iomp.eq.0) then
                 CALL WFOLD
@@ -1894,17 +1975,17 @@ c      print*,"     Writing results to files"
         CALL PHASEANA
       ENDIF !(IPHASEANA.NE.0)
 
-      IF(IPHASE.NE.0.and.icluster.ge.0) THEN
+      !all util_break
+      IF(IPHASE.NE.0.and.icluster.ge.0.and.igenpho.eq.0.and.ibunch.eq.0) THEN
 c        if (mthreads.eq.0) then
 c          CALL PHASE
 c        else
-          CALL PHASE_omp
+        CALL PHASE_omp
 c        endif
+        if (modusspect.eq.1) then
+          return
+        endif
       ENDIF !(IPHASE.NE.0)
-
-      IF(IGENPHO.NE.0.and.icluster.ge.0) THEN
-        CALL GENPHO
-      ENDIF !(IGENPHO.NE.0)
 
       IF(IWFILRAY.NE.0) THEN
 
@@ -2266,6 +2347,7 @@ C maximum of spectot{
 
 C maximum of spectot}
 
+        callutil_break
         WRITE(LUNGFO,*)' '
 
         WRITE(LUNGFO,*)' '
@@ -2728,7 +2810,24 @@ C maximum of spectot}
           WRITE(LUNGFO,*)
         endif
 
-        write(lungfo,*)"     Single electron peak power-density in pinhole [W/m**2]:",sngl(maxval(specpowt))
+        if (ipin.ne.3) then
+          write(lungfo,*)"     Single electron peak power-density in pinhole [W/m**2]:",
+     &      sngl(maxval(specpowt))
+        else
+          do i=1,nntup_mh
+            if (tups_mh(i)%title.eq.'beam electrons') then
+              if (iundulator.eq.2) then
+                write(lungfo,*)"     Single electron peak power-density in pinhole [W/m**2]:",
+     &            sngl(tups_mh(i)%varm(2,27)*1.0d6)
+              else
+                write(lungfo,*)"     Single electron peak power-density in pinhole [W/m**2]:",
+     &            sngl(tups_mh(i)%varm(2,27))
+              endif
+              exit
+            endif
+          enddo
+        endif
+
         if (ifold.ne.0) then
           write(lungfo,*)"     Beam peak power-density in pinhole [W/m**2]:",sngl(maxval(specpowtf))
         endif
@@ -2741,28 +2840,40 @@ c     &      ,SNGL(SPECPOWVHT*(-IAMPLI))
 c          WRITE(LUNGFO,*)' '
 c        ENDIF !IAMPLI
 
+        callutil_break
+
+
         WRITE(LUNGFO,*)
+
         if (ipin.ne.3) then
+
           WRITE(LUNGFO,*)
      &      '     Power density at selected point [W/m**2]:'
           IF (IAMPLI.GT.0) THEN
             WRITE(LUNGFO,*)
      &        '     (Option IAMPLI not taken into account!!)'
           ENDIF   !IAMPLI
+          IOBSV=ICBRILL
+          WRITE(LUNGFO,*)'            '
+     &      ,(SNGL(SPECPOW(IS+NSOURCE*(IOBSV-1))),IS=1,NSOURCE)
+     &      ,SNGL(SPECPOWT(IOBSV))
+          WRITE(LUNGFO,*)
+
         else
+
           WRITE(LUNGFO,*)
      &      '     Mean power density [W/m**2]:'
           IF (IAMPLI.GT.0) THEN
             WRITE(LUNGFO,*)
      &        '     (Option IAMPLI not taken into account!!)'
           ENDIF   !IAMPLI
-        endif
-        WRITE(LUNGFO,*)
 
-        IOBSV=ICBRILL
-        WRITE(LUNGFO,*)'            '
-     &    ,(SNGL(SPECPOW(IS+NSOURCE*(IOBSV-1))),IS=1,NSOURCE)
-     &    ,SNGL(SPECPOWT(IOBSV))
+          WRITE(LUNGFO,*)'            '
+     &      ,SNGL(SPECPOWvhT/pinw/pinh)
+          WRITE(LUNGFO,*)
+
+        endif !ipin.eq.3
+
         WRITE(LUNGFO,*)
 
 c        IF (IAMPLI.LT.0) THEN
@@ -2848,6 +2959,8 @@ c        ENDIF !IAMPLI
             endif !ipin.ne.3
 
           ELSE !(IPINALL.NE.0)
+
+            callutil_break
 
             WRITE(LUNGFO,*)
             if (ipin.ne.3) then
@@ -4688,7 +4801,7 @@ C---BRILLIANCE
 
 C--- STORE RESULT IN HISTOGRAMS
 
-      ALLOCATE(FILL(NOBSV))
+      allocate(FILL(NOBSV))
       DO I=1,NOBSV
         FILL(I)=0.0d0
       ENDDO
@@ -4737,7 +4850,9 @@ C--- STORE RESULT IN HISTOGRAMS
 
       if (iphoton.ne.0.and.ecphoton.gt.0.0d0) call uout_photon
 
-      IF(IHFREQ.NE.0) CALL HFREQ
+      IF(IHFREQ.NE.0.and.icluster.ge.0) CALL HFREQ
+
+c      if(ibunch.ne.0.and.icluster.gt.0) call wpampntup
 
       RETURN
       END

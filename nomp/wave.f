@@ -1,3 +1,4 @@
+*CMZ :          10/11/2026  10.58.52  by  Michael Scheer
 *CMZ :  4.02/01 20/08/2026  15.29.29  by  Michael Scheer
 *CMZ :  4.02/00 18/03/2025  16.37.16  by  Michael Scheer
 *CMZ :  4.01/02 19/04/2023  08.53.56  by  Michael Scheer
@@ -86,6 +87,7 @@
       use ompmod
       use clustermod
       use spectf90
+      use bunchmod
 
 C THIS IS THE PROCESSING ROUTINE OF THE PROGRAM WAVE
 C IT CALLS THE INITIALIZATION ROUTINE GFINIT AND THE
@@ -122,7 +124,8 @@ C MODULES FOR THE INDIVIDUAL TASKS
       include 'wvers.cmn'
 *KEND.
 
-      INTEGER NPOL,irootmode,lun,lun99,i,lunpid,iutil_fexist,istat
+      INTEGER NPOL,irootmode,lun,lun99,i,lunpid,iutil_fexist,istat,iclustero
+      integer igenphoo,ibuncho,ipino,nbunchow,neinbunchow,ifoldo,iefoldo,kbunch,kphase
 
       DOUBLE PRECISION BETX0,BETY0,BETZ0,BETXF0,BETYF0,BETZF0,
      &            DTIM,BSHIFT,GAMMA
@@ -161,6 +164,15 @@ c          print*,chwversion(i+8:i+11)
 c--- Get environment
 c      call waveenvironment
 c---  Check clustermod
+
+c      open(newunit=lun,file='wave.in',status='old',readonly)
+c      read(lun,contrl)
+c      kphase=iphase
+c      kbunch=ibunch
+c      close(lun)
+
+      if (kbunch.ne.0) iphase=0
+
       call waveinstances
 
 C--- READ CONTROL-FLAGS FROM DATA-FILE AND INITIALIZE REFERENCE ORBIT
@@ -259,7 +271,23 @@ C     JEDE GROESSE MUSS MIT EINEM SATZ GEFITTET WERDEN. VORERST AUFGEGEBEN...
 
 C--- CALCULATE SPECTRUM
 
-      IF(ISPEC.NE.0) CALL SPECTRUM
+      call util_file_delete('ampgenpho.pho',istat)
+      call util_file_delete('ampgenpho.elc',istat)
+
+      igenphoo=igenpho
+      ibuncho=ibunch
+      ipino=ipin
+      nbunchow=nbunch
+      neinbunchow=neinbunch
+      ifoldo=ifold
+      iefoldo=iefold
+
+      modusspect=0
+      iclustero=icluster
+
+      IF(ISPEC.NE.0) then
+        CALL SPECTRUM
+      endif
 
 C--- TERMINATE PROGRAM AFTER CALL ADDAMPLI
 

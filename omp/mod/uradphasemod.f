@@ -34,6 +34,7 @@
 
       integer
      &  ibunch_u,ihbunch_u,mthreadso_u,mthreads_u,nelec_u,icohere_u,modebunch_u,modewave_u,
-     &  kalloarad_u,kalloepho_u,kalloobsv_u,kalloaradprop_u,kallostokes_u,kallostokesprop_u
+     &  kalloarad_u,kalloepho_u,kalloobsv_u,kalloaradprop_u,kallostokes_u,kallostokesprop_u,
+     &  kalloobsvprop_u,icluster_u,iwaveinst_u
 
       end module uradphasemod

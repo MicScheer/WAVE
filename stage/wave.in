@@ -39,7 +39,7 @@
 !
 !******************************************************************************
  !
- ! VERSION 4.02/00
+ ! VERSION 4.03/00
  !
  $CONTRL
   !-------------------------- USER COMMENT ---------------------------
@@ -249,7 +249,7 @@
                ! convergence of integrations by changing MYINUM, NLPOI
                ! etc.
 
-      IHINPUT=-3 ! this input file is stored as CWN on histogram file
+      IHINPUT=0 ! this input file is stored as CWN on histogram file
                  ! 0: no storage
                  ! 1: first 32 characters of line are stored
                  ! 2: first 64 characters of line are
@@ -257,7 +257,7 @@
                  ! neg. value means compression (i.e. skipping
                  ! of comment lines) is suppressed
 
-       IHOUTP=3  ! output file WAVE.OUT is stored as CWN on histogram file
+       IHOUTP=0  ! output file WAVE.OUT is stored as CWN on histogram file
 
        IHISASCII=0 ! non zero flag generates ASCII-Files
                    ! of histograms
@@ -1074,7 +1074,11 @@
            IAMPJIT=0    ! Jitter on phase is calculated by tracking the device
                         ! period by period (IAMPLI.LT.0)
 
-        IGENPHO=0    ! Generate photons from field in pinhole, namelist GENPHO
+        IGENPHO=0      ! Generate photons from field in pinhole or source plane for IPHASE not
+	               ! zero, IBUNCH = +/-1 and IPIN = 3 is commended
+		       ! For IUNDULATOR=1 IGENPHO photons are generated for each electron
+	
+	S0TRESH=1.0e-6 ! Threshold to except photons 	
 	
         IWFILSPF=0   ! write folded integration results
                      ! (arrays SPECF,SPECTF) to FILESPF
@@ -1967,7 +1971,7 @@
       FILEINT= 'wave_int.dat'    ! integrand of spectrum
       LUNINT=     74       ! calculations
 
-
+      !obsolete
       FILEHB=     'wave_histo.his'  ! HBOOK/PAW histogram file
       LUNHB=      75
 
@@ -2748,7 +2752,7 @@
             ! -9999. means automatic calculation if flag
             ! IUNDULATOR is not zero (estimation might fail,
             ! if mag. field is not strictly periodic)
-            ! for IFREQ2P=1, FREQHIG-FREQLOW is the bin size of
+            ! for IFREQ2P = 1, FREQHIG-FREQLOW is the bin size of
             ! the spectrum histograms
 
       NINTFREQ=13  !number of photon energies for IFREQ2P>2 (namelist CONTRL)
@@ -3483,20 +3487,6 @@
 
       $END
 
- $GENPHON
-
-      NGENPHOEFOLD=1  ! number of beam energy steps.
-                      ! If IWIGNER is set, number of steps is set max(NGENPHOEFOLD,NWIGEFOLD)
-
-      GENPHOPHSH=9999.0  !global phase shift [rad]
-                      !9999: Shift such, that the imaginary part of the on-axis horizontal field
-                      !      becomes zero
-      NELECGENPHO=1   ! number of electrons to generate photons
-      NPHO=1          ! number of photons per electron to be generated
-      MODERAN=1       ! 0: all grid points in pinhole
-                      ! else: NPHO random grid points
-
-      $END
 				
  $PHASEN
 
@@ -3527,6 +3517,7 @@
 	PHGSHIFT=0.0    !global phase shift [rad]
 	                !9999: Shift such, that the imaginary part of the on-axis horizontal field
 			!      becomes zero
+
         IWIGNER=0       ! calculate Wigner distribution function
 	                !  1: All polarisations states, i.e. Wzz,Wyy,Wzy
 			! -1: Wzz only

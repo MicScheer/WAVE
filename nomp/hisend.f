@@ -1,3 +1,4 @@
+*CMZ :          20/11/2026  13.50.02  by  Michael Scheer
 *CMZ :  4.03/00 20/09/2026  09.36.38  by  Michael Scheer
 *CMZ :  4.02/00 17/09/2025  10.02.56  by  Michael Scheer
 *CMZ :  4.01/00 09/01/2023  20.52.32  by  Michael Scheer
@@ -249,7 +250,8 @@ C--- TERMINATES HBOOK AND WRITE HISTOS TO FILE
         fillp(58)=nwigefold
         fillp(59)=NELECGENPHO
         fillp(60)=NGENPHOEFOLD
-        fillp(61)=MODERAN
+c        fillp(61)=MODERAN
+        fillp(61)=igenpho
       endif
 
       call hfm(nid222,fillp)

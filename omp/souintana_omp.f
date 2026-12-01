@@ -1,4 +1,5 @@
-*CMZ :          12/09/2026  07.21.18  by  Michael Scheer
+*CMZ :          17/11/2026  13.31.03  by  Michael Scheer
+*CMZ :  4.03/00 12/09/2026  07.21.18  by  Michael Scheer
 *CMZ :  4.02/01 24/11/2025  18.18.04  by  Michael Scheer
 *CMZ :  4.02/00 12/08/2025  12.29.42  by  Michael Scheer
 *CMZ :  4.01/07 11/05/2024  10.21.49  by  Michael Scheer
@@ -17,7 +18,7 @@
 *CMZ :  3.05/03 22/05/2018  07.12.30  by  Michael Scheer
 *CMZ :  3.05/02 15/05/2018  15.27.15  by  Michael Scheer
 *-- Author : Michael Scheer
-      SUBROUTINE souintana_omp(ISOUR,IOBSV,INSIDE)
+      SUBROUTINE souintana_omp(ISOUR,IOBSV,INSIDE,kgenpho,photon,electron)
 
 *KEEP,gplhint.
 !******************************************************************************
@@ -152,7 +153,7 @@ c      COMPLEX*16 ZIOM,ZI,ZIDOM,ZONE,ZICR1,ZIC
       double precision apz(nfreq),azc(nfreq),azs(nfreq)
 
       DOUBLE PRECISION T0,T1,T2,TENDSOU,X0,X1,X2,X10,Y1,Y2,Z1,Z2,R0
-     &  ,T,DT,DT2,DT0,VXP,VYP,VZP,TENDSOU1,specnor_si,affenor
+     &  ,T,DT,DT2,DT0,halfstep,VXP,VYP,VZP,TENDSOU1,specnor_si,affenor
      &  ,R02
 c     &  ,H2,H2R2
      &  ,PHI,FREQR,CORRR0,R00,R2,POW,powpow
@@ -192,15 +193,20 @@ c     &  ,ef(3),bf(3)
      &  ,alpha0(2),beta0(2)
 
       real*8 fillb(41)
-      real rnrn(2)
-      INTEGER IINSIDE,JINSIDE,INSIDE,iw2(2),ifail
+      real rnrn(2),photon(9),electron(5)
+      INTEGER IINSIDE,JINSIDE,INSIDE,iw2(2),ifail,insideo
       INTEGER ISOUR,isourold,IOBSV,kfreq,JFREQ,IZAEHL,NZAEHL,I,ICAL,ICOMP
       INTEGER ICSPL,IROI,II,IZTOTS,LSTEP,IR1,IR2
       integer job,jfrob,norad,iwarnwi,kfrob,jliobfr,jliob,jobfr
 
-      INTEGER IC
-      INTEGER jpin
-      common /souintc/ jpin
+      INTEGER IC,kgenpho
+
+      !INTEGER jpin,npho,kpho
+      !common /souintc/ jpin,npho,kpho
+*KEEP,souintc.
+      integer jpin
+      common/souintc/jpin
+*KEND.
 
       REAL*8 FILLT(NTUPP)
       CHARACTER(5) CTUP(NTUPP)
@@ -213,12 +219,23 @@ c     &  ,ef(3),bf(3)
      &  ,'spec','reax','imax','reay','imay','reaz','imaz','dom1',
      &  'betx','bety','betz','betxp','betyp','betzp','nx','ny','nz'/
 
+      !save ical,lele,kpho
+
       DATA isourold/0/
-      DATA ICAL/0/
+      !DATA ICAL/0/
       DATA tfm1(1,1),tfm1(1,2),tfm1(2,1),tfm1(2,2)/1.0d0,0.0d0,0.0d0,1.0d0/
 c      DATA ZI/(0.0D0,1.0D0)/
 c      DATA ZONE/(1.0D0,0.0D0)/
 c      DATA IWARNBET1N/0/
+
+      !ical=ical+1
+
+c16.11.2026{
+      bunnor=1.0d0/nbunch
+c16.11.2026}
+
+
+      insideo=inside
 
       SPECNOR_SI= !merke/synchrotron_radiation.txt
      &  dmycur ! Strom
@@ -405,8 +422,13 @@ c Transfermatrices
       endif !isour
 
       nrad_u(iobsv)=nrad_u(iobsv)+1
+      !if (ical.le.2) !allutil_break
 
-      if (inside.ne.-3.or.ielec.eq.1) then
+c      if (inside.ne.-3.and.ielec.eq.1.or.kgenpho.eq.1.or.jpin.eq.1) then
+      if (
+     &    inside.eq.-3.and.ielec.eq.1
+     &    .or.jpin.ne.3
+     &    ) then
         xobsv=obsv(1,iobsv)
         yobsv=obsv(2,iobsv)
         zobsv=obsv(3,iobsv)
@@ -515,7 +537,7 @@ c      DT0=TENDSOU/NZAEHL
       DT0=TENDSOU/dble(NZAEHL-1)
 
       DT=DT0
-      ical=ical+1
+      halfstep=dt0*clight1/2.0d0
       !if (ical.gt.1.and.iobsv.gt.nobsvz/2+1) call util_break
 
       X2=X1
@@ -931,6 +953,17 @@ C REAL PART OF INTEGRAND {
       RY=YOBSV-Y2
       RZ=ZOBSV-Z2
 
+      if (kgenpho.ne.0) then
+        if (abs(x2-sourcen(1,1,isour)).le.halfstep) then
+          !allutil_break
+          electron(1)=y2
+          electron(2)=z2
+          electron(3)=vy2/vx2
+          electron(4)=vz2/vx2
+          electron(5)=(gamma-egamma)/egamma
+        endif
+      endif
+
       R=SQRT(RX*RX+RY*RY+RZ*RZ)
 
       R1=1.0D0/R
@@ -1218,6 +1251,7 @@ c                rnz=ef(1)*bf(2)-ef(2)*bf(1)
      &            affe(1,kfrob)*conjg(affe(5,kfrob))-
      &            affe(2,kfrob)*conjg(affe(4,kfrob)))
                 rn=sqrt(rnx**2+rny**2+rnz**2)
+
                 FILLT(36)=rnx/rn
                 FILLT(37)=rny/rn
                 FILLT(38)=rnz/rn
@@ -1542,7 +1576,8 @@ c     &    *GAMGAM0/GAMGAM
           R2=(XOBSV-CENXEXI-DXEXI*(I-ABS(IAMPLI)/2+1))**2
      &      +YOBSV**2+ZOBSV**2
           SPECPOW(jliob)=SPECPOW(jliob)+POW*R02/R2
-     &      *R2/(sqrt(R2)-ampr2corr/2.0d0)**2/nelec
+     &      *R2/(sqrt(R2)-ampr2corr/2.0d0)**2
+c16.11.2026     &      /nelec
         ENDDO
 
       ENDIF  !endif iampli.lt.0
@@ -1752,7 +1787,7 @@ c            slope=sqrt(vyelec**2+vzelec**2)/vxelec
 
         if (jpin.eq.3) then
 
-          callutil_break
+          !allutil_break
 
           FSPEC(1)=ISOUR
           FSPEC(2)=IOBSV
@@ -1770,7 +1805,7 @@ c            slope=sqrt(vyelec**2+vzelec**2)/vxelec
      &      +DIMAG(affe(2,kfrob))*DIMAG(affe(2,kfrob))
      &      +DREAL(affe(3,kfrob))*DREAL(affe(3,kfrob))
      &      +DIMAG(affe(3,kfrob))*DIMAG(affe(3,kfrob))
-     &      )*specnor*bunnor
+     &      )*specnor !*bunnor
           FSPEC(8)=1
           FSPEC(9)=1
           FSPEC(10)=kfreq
@@ -1885,6 +1920,48 @@ c            slope=sqrt(vyelec**2+vzelec**2)/vxelec
             FSPEC(11)=1.0d0
             FSPEC(12)=kfreq
 
+            rnx=real(
+     &        affe(2,kfrob)*conjg(affe(6,kfrob))-
+     &        affe(3,kfrob)*conjg(affe(5,kfrob)))
+            rny=real(
+     &        affe(3,kfrob)*conjg(affe(4,kfrob))-
+     &        affe(1,kfrob)*conjg(affe(6,kfrob)))
+            rnz=real(
+     &        affe(1,kfrob)*conjg(affe(5,kfrob))-
+     &        affe(2,kfrob)*conjg(affe(4,kfrob)))
+            rn=sqrt(rnx**2+rny**2+rnz**2)
+
+            rnx=rnx/rn
+            rny=rny/rn
+            rnz=rnz/rn
+
+            !allutil_break
+c            print*,kpho
+            if (kgenpho.ne.0) then
+
+c              kpho=int(propweights_u(size(propweights_u)))
+              !if (ical.ge.18) !allutil_break
+c              if (insideo.eq.-3) then
+c            print*,"ibunch,ical,insideo,kpho,zeleco,zobsv:",ibunch,ical,insideo,kpho,zeleco,zobsv
+c            if (
+c     &          ((ical.eq.1.and.ibunch.lt.0).or.yobsv.ne.pincen(2).or.zobsv.ne.pincen(3))
+c     &          .and.kpho.le.size(photons_u)-9) then
+                photon(1)=freq(kfreq)
+                photon(2)=yobsv
+                photon(3)=zobsv
+                photon(4)=rny
+                photon(5)=rnz
+                photon(6)=stok1*specnor*bunnor
+                photon(7)=stok2*specnor*bunnor
+                photon(8)=stok3*specnor*bunnor
+                photon(9)=stok4*specnor*bunnor
+c                propweights_u(size(propweights_u))=kpho+9
+c                kpho=kpho+9
+c             endif
+
+            endif !igenpho_u
+c+self.
+
             CALL hfm(NIDSTOK,FSPEC)
 
           ENDIF   !ISTOKES
@@ -1892,6 +1969,7 @@ c            slope=sqrt(vyelec**2+vzelec**2)/vxelec
         endif !ipin.eq.3
 
         if (ihbunch.ne.0.and.iobsv.eq.icbrill) then
+
             fillb(1)=ibun
             fillb(2)=isub
             fillb(3)=ielec
@@ -1920,8 +1998,9 @@ c            slope=sqrt(vyelec**2+vzelec**2)/vxelec
      &        affe(1,kfrob)*CONJG(affe(1,kfrob))
      &        +affe(2,kfrob)*CONJG(affe(2,kfrob))
      &        +affe(3,kfrob)*CONJG(affe(3,kfrob))
-     &        )*specnor*bunnor
-            fillb(22)=speck*nelec
+     &        )*specnor
+c16.11.2026     &        )*specnor*bunnor
+            fillb(22)=speck
 
             if (istokes.ne.0) then
 
@@ -1960,10 +2039,15 @@ c            slope=sqrt(vyelec**2+vzelec**2)/vxelec
      &          APOLR*CONJG(APOLR)-
      &          APOLL*CONJG(APOLL)
 
-              fillb(23)=stok1*specnor*bunnor*nelec
-              fillb(24)=stok2*specnor*bunnor*nelec
-              fillb(25)=stok3*specnor*bunnor*nelec
-              fillb(26)=stok4*specnor*bunnor*nelec
+              ! 16.11. 2026 fillb(23)=stok1*specnor*bunnor
+              ! 16.11. 2026 fillb(24)=stok2*specnor*bunnor
+              ! 16.11. 2026 fillb(25)=stok3*specnor*bunnor
+              ! 16.11. 2026 fillb(26)=stok4*specnor*bunnor
+
+              fillb(23)=stok1*specnor
+              fillb(24)=stok2*specnor
+              fillb(25)=stok3*specnor
+              fillb(26)=stok4*specnor
 
             else
               fillb(23)=fillb(22)
@@ -2064,6 +2148,7 @@ c            slope=sqrt(vyelec**2+vzelec**2)/vxelec
 
       ENDDO !kfreq
 
+      !allutil_break
       if (isub.eq.neinbunch.and.iobsv.eq.nobsv) then
 
         do job=1,nobsv

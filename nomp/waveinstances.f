@@ -1,3 +1,4 @@
+*CMZ :          30/11/2026  20.15.11  by  Michael Scheer
 *CMZ :  4.03/00 22/09/2026  15.45.43  by  Michael Scheer
 *CMZ :  4.02/01 21/08/2026  09.58.08  by  Michael Scheer
 *CMZ :  4.02/00 15/09/2025  14.44.23  by  Michael Scheer
@@ -69,7 +70,8 @@
      &  lunfis,ieof,l1,l2,ialldone,masterpid,n1ins,n2ins,lpid,npids,i,idum,
      &  lunpid,lun10,i10,k10,ndim,kcount,lstat,kempty,k1,k2,ierr,kbuncherr,
      &  kstat,luni,lun,lunsi,iel1,iel2,lunspai,lunspao,iutil_fexist,nread,
-     &  nfirst,nlast,icheckpid,lunbun,lunbu,ni,nl,nwords,kwigerr,kgenphoerr
+     &  nfirst,nlast,icheckpid,lunbun,lunbu,ni,nl,nwords,kwigerr,kgenphoerr,
+     &  ipino,ibuncho,igenphoo,lsleep
 
       integer isystem
       external isystem
@@ -81,7 +83,7 @@
 
       logical lexist
 
-      character(2048) cline,cstage,cstage0,cins,clineb,cline1
+      character(2048) cline,cstage,cstage0,cins,clineb,cline1,cstagephase
       character(64) c64,cpid
 
       print*,""
@@ -103,7 +105,7 @@
       WRITE(6,*)'          *********************************************'
       WRITE(6,*)
 
-*KEEP,gplhint.
+*KEEP,GPLHINT.
 !******************************************************************************
 !
 !      Copyright 2013 Helmholtz-Zentrum Berlin (HZB)
@@ -164,7 +166,6 @@
       read(lunin,wfoldn)
       read(lunin,bunchn)
       read(lunin,freqn)
-      read(lunin,genphon)
       read(lunin,phasen)
       read(lunin,berrorn)
       ihphotons=0
@@ -177,8 +178,15 @@
         kgendone=0
       endif
 
-      if (nelecgenpho.eq.0.or.npho.eq.0) igenpho=0
+      if (igenpho.eq.0) then
+        call util_file_delete('ampgenpho.pho',kstat)
+        call util_file_delete('ampgenpho.elc',kstat)
+      endif
 
+      if (igenpho.gt.1) then
+        nelecgenpho=igenpho
+        igenpho=1
+      endif
 c      if (iwigner.ne.0.and.igenpho.ne.0) then
 c        write(6,*)
 c        write(6,*)"*** Both, IWIGNER and IGENPHO not zero, setting IWIGNER=0 ***"
@@ -189,12 +197,258 @@ c        write(lungfo,*)
 c        IWIGNER=0
 c      endif
 
-      if (iwigner.ne.0.and.igenpho.ne.0) then
-          nwigefold=max(nwigefold,ngenphoefold)
-          ngenphoefold=nwigefold
-      else if (igenpho.ne.0) then
-          nwigefold=ngenphoefold
-      endif
+
+      if (icluster.eq.0.and.iundulator.eq.1.and.igenpho.ne.0.and.ibunch.ne.0) then
+
+        !Calculate source
+
+        open(newunit=lunout,file="wave.tmp")
+        open(newunit=lunin,file="wave.in",status='old')
+
+        do while (.true.)
+
+          read(lunin,'(a)',end=88)cline1
+          iline=iline+1
+          cline=cline1
+
+          !print*,iline,trim(cline)
+          call util_string_trim(cline1,nfirst,nlast)
+          !if (nfirst.lt.0) cycle
+          if (nfirst.lt.0) then
+            write(lunout,'(a)') trim(cline)
+            cycle
+          endif
+
+          if (nfirst.lt.0.or.cline1(nfirst:nfirst).eq.'!') then
+            write(lunout,'(a)') trim(cline)
+            cycle
+          endif
+
+          call util_lower_case(cline1)
+
+          c64="ipin="
+          call util_string_substring_igncase(cline1,trim(c64),ianf,iend,kstat)
+          if (kstat.eq.0) then
+            write(lunout,'(a)')"      IPIN=1"
+            cycle
+          endif
+
+          c64="iphase="
+          call util_string_substring_igncase(cline1,trim(c64),ianf,iend,kstat)
+          if (kstat.eq.0) then
+            write(lunout,'(a)')"      IPHASE=1"
+            cycle
+          endif
+
+          c64="ibunch="
+          call util_string_substring_igncase(cline1,trim(c64),ianf,iend,kstat)
+          if (kstat.eq.0) then
+            write(lunout,'(a)')"      IBUNCH=0"
+            cycle
+          endif
+
+          c64="igenpho="
+          call util_string_substring_igncase(cline1,trim(c64),ianf,iend,kstat)
+          if (kstat.eq.0) then
+            write(lunout,'(a)')"      IGENPHO=0"
+            cycle
+          endif
+
+          write(lunout,'(a)') trim(cline)
+
+        enddo
+
+88      flush(lunout)
+        close(lunout)
+        close(lunin)
+
+        cstage=trim(chwavedir)//"/.stage.0"
+        cstagephase=trim(cstage)//chpathsep//'wave_phase.dat'
+
+        kempty=0
+
+        call wave_delete_dir(trim(cstage),kempty,istat)
+        call wave_make_dir(trim(cstage),istat)
+
+        if (istat.ne.0) then
+          print*,"*** Error waveinstances: Can't create sub-directory"
+          print*,trim(cstage)
+        endif
+
+        call wave_copy_file('wave.tmp',trim(cstage)//'/wave.in',istat)
+        if (istat.ne.0) then
+          print*,"*** Error waveinstances: Can't copy wave.tmp to ",
+     &      trim(cstage)//'/wave.in'
+        endif
+
+        if (kmagseq.ne.0) then
+          call wave_copy_file(trim(filemg),trim(cstage),istat)
+        endif
+
+        if (irfilf.ne.0) then
+          call wave_copy_file(trim(filef),trim(cstage),istat)
+        endif
+
+        if (irbtab.ne.0) then
+          call wave_copy_file(trim(filetb),trim(cstage),istat)
+        endif
+
+        if (kbpolyh.ne.0) then
+          call wave_copy_file("wave_bpolyharm_coef.dat",trim(cstage),istat)
+        endif
+
+        if (kbpoly3d.ne.0) then
+          call wave_copy_file(trim(file3dfit),trim(cstage),istat)
+        endif
+
+        if (kbpoly2dh.ne.0) then
+          call wave_copy_file(trim(file2dhfit),trim(cstage),istat)
+        endif
+
+        if (kbpharm.ne.0) then
+          call wave_copy_file(trim(filephfit),trim(cstage),istat)
+        endif
+
+        if (kbpoly3d.ne.0) then
+          call wave_copy_file(trim(file3dfit),trim(cstage),istat)
+        endif
+
+        if (irfilp.ne.0) then
+          call wave_copy_file(trim(filep),trim(cstage),istat)
+        endif
+
+        if (kbgenesis.ne.0) then
+          call wave_copy_file(trim(filegeni),trim(cstage),istat)
+          call wave_copy_file(trim(filegenl),trim(cstage),istat)
+        endif
+
+        if (irfilb0.ne.0) then
+          call wave_copy_file(trim(fileb0),trim(cstage),istat)
+        endif
+
+        if (imagspln.gt.0) then
+          call wave_copy_file("magjob.dat",trim(cstage),istat)
+        endif
+
+        if (irfill0.ne.0) then
+          call wave_copy_file(trim(filel0),trim(cstage),istat)
+        endif
+
+        if (ifreq2p.eq.0) then
+          call wave_copy_file(trim(filefr),trim(cstage),istat)
+        endif
+
+        if (irfilsp0.ne.0) then
+          call wave_copy_file(trim(filesp0),trim(cstage),istat)
+        endif
+
+        if (irfilsto.ne.0) then
+          call wave_copy_file(trim(filesto),trim(cstage),istat)
+        endif
+
+        if (iampli.gt.0) then
+          call wave_copy_file(trim(fileampli),trim(cstage),istat)
+        endif
+
+        if (ifilter.ne.0) then
+          call wave_copy_file(trim(fileabs),trim(cstage),istat)
+        endif
+
+        if (ifilmul.ne.0) then
+          open(newunit=lunfis,file=trim(fileam))
+          do while (.true.)
+            call util_skip_comment_end(lunfis,ieof)
+            if (ieof.ne.0) exit
+            read(lunfis,'(a)')cline
+            call util_string_trim(cline,n1,n2)
+            call wave_copy_file(cline(n1:n2),trim(cstage),istat)
+          enddo
+          close(lunfis)
+        endif
+
+        if (ieffi.ne.0) then
+          call wave_copy_file(trim(fileff),trim(cstage),istat)
+        endif
+
+        if (iefield.ne.0) then
+          call wave_copy_file("efield.dat",trim(cstage),istat)
+        endif
+
+        if (iubunch.eq.4) then
+          call wave_copy_file("fourier-bunch.dat",trim(cstage),istat)
+        endif
+
+        if (nberror.ne.0.and.nberrmod.eq.-1) then
+          call wave_copy_file("fibonacci_available_cut.dat",trim(cstage),istat)
+          call wave_copy_file("fibonacci_used_cut.dat",trim(cstage),istat)
+        endif
+
+        if (ibmask.eq.100.or.jbmask.eq.100) then
+          call wave_copy_file("wave.bmask",trim(cstage),istat)
+        endif
+
+        call util_string_trim(chwavehome,l1,l2)
+        call util_string_trim(chwavedir,m1,m2)
+
+        print*,""
+        call zeit(6)
+
+        print*,""
+        print*,"     Spawning WAVE for Field Propagation"
+        print*,""
+
+        call util_string_trim(chplatform,k1,k2)
+        chplatform=chplatform(k1:k2)
+        call util_upper_case(chplatform)
+
+        if (chplatform.eq.'LINUX'.or.chplatform.eq.'CYGWIN') then
+
+          cline="ln -s "
+     &      // chwavehome(l1:l2) // "/bin/wave.exe "
+     &      // chwavehome(l1:l2) // "/bin/wave_spawned.exe 2>/dev/null"
+
+          istat=isystem(trim(cline))
+
+          cline="cd " // trim(cstage) // " && "  // chwavehome(l1:l2)
+     &      // "/bin/wave_spawned.exe > " //
+     &      trim(cstage) // "/wave.log 2>&1 &"
+
+          print*,trim(cline)
+          istat=isystem(trim(cline))
+
+        else if (chplatform.eq.'WINDOWS') then
+
+          cline="cd " // trim(cstage) // " && START /b cmd "  // chwavehome(l1:l2)
+     &      // "\bin\wave_spawned.exe > " //
+     &      trim(cstage) // "/wave.log"
+
+          print*,trim(cline)
+          istat=isystem(trim(cline))
+
+        endif !LINUX
+
+        do while (.true.)
+          call sleep(5)
+          inquire(file=trim(cstage)//"/wave.status",exist=lexist)
+          if (lexist.eqv..true.) then
+            open(newunit=lun0,file=trim(cstage)//'/wave.status')
+            read(lun0,*)istat
+            close(lun0)
+            if (istat.eq.0) then
+              if (chplatform.eq.'LINUX'.or.chplatform.eq.'CYGWIN') then
+                call wave_copy_file(trim(cstagephase),trim(chwavedir),istat)
+              else if (chplatform.eq.'WINDOWS') then
+                call wave_copy_file(trim(cstagephase),trim(chwavedir),istat)
+              endif
+              exit
+            endif
+          endif
+          print*,"Waiting for job on .stage.0"
+        enddo
+
+      endif !iundulator=1, etc.
+
+      callutil_break
 
       if (
      &    (iwigner.ne.0.and.nwigefold.gt.1
@@ -268,13 +522,13 @@ c      endif
         close(lunclu)
       endif
 
-      if (
-     &    (ipin.eq.0.and.ibunch.eq.0
-     &    .or.
-     &    ibunch.ne.0.and.neinbunch*nbunch.eq.1) .and. iundulator.ne.2
-     &    ) then
-        mthreads=0
-      endif
+c      if (
+c     &    (ipin.eq.0.and.ibunch.eq.0
+c     &    .or.
+c     &    ibunch.ne.0.and.neinbunch*nbunch.eq.1) .and. iundulator.ne.2
+c     &    ) then
+c        mthreads=0
+c      endif
 
       if (mthreads.lt.0.or.mthreads.gt.OMP_GET_MAX_THREADS()) then
         mthreads=OMP_GET_MAX_THREADS()
@@ -287,7 +541,9 @@ c      endif
         icluster=1
       endif
 
-      if (iundulator.eq.2) icluster=0
+      if (iundulator.eq.2) then
+        icluster=0
+      endif
 
 C--- RANDOM NUMBERS
 
@@ -370,7 +626,7 @@ C--- RANDOM NUMBERS
 
         if (iundulator.ne.2) then
           nwinstances=max(icluster,mthreads,1)
-          if (ibunch.ne.0) mthreads=0
+c          if (ibunch.ne.0) mthreads=1
           if (nwinstances.gt.maxinstp) then
             print*,"--- Warning in waveinstances: Number of instances limited to ",
      &        maxinstp
@@ -439,6 +695,8 @@ C--- RANDOM NUMBERS
 
       if (icluster.gt.0) then
 
+        if (igenpho.ne.0) iphase=1
+
         open(newunit=lunclu,file="wave.ins")
         write(lunclu,*)"0 ",nwinstances
         close(lunclu)
@@ -496,14 +754,53 @@ C--- RANDOM NUMBERS
 
           c64="icluster="
           call util_string_substring_igncase(cline1,trim(c64),ianf,iend,istat)
+
           if (istat.eq.0) then
+
+            callutil_break
+
             cline="      ICLUSTER=-1"
-          endif
+
+            if (igenpho.ne.0) then
+
+              if (iphase.eq.0) then
+                icluster=2
+                cline="      ICLUSTER=-2"
+                if (ipin.eq.3) then
+                  icluster=3
+                  cline="      ICLUSTER=-3"
+                endif !ipin
+              else
+                icluster=21
+                cline="      ICLUSTER=-21"
+                if (ipin.eq.3) then
+                  icluster=3
+                  cline="      ICLUSTER=-31"
+                endif !ipin
+
+              endif !iphase
+
+            endif !igenpho
+
+          endif !istat
+
+          if (ibunch.ne.0) then
+            c64="igenpho="
+            call util_string_substring_igncase(cline1,trim(c64),ianf,iend,istat)
+            if (istat.eq.0) then
+              cline="      IGENPHO=0"
+            endif
+            c64="iphase="
+            call util_string_substring_igncase(cline1,trim(c64),ianf,iend,istat)
+            if (istat.eq.0) then
+              cline="      IPHASE=0"
+            endif
+          ENDIF
 
           c64="mthreads="
           call util_string_substring_igncase(cline1,trim(c64),ianf,iend,istat)
           if (istat.eq.0) then
-            cline="      MTHREADS=0"
+            cline="      MTHREADS=1"
           endif
 
           if (nbunch.gt.1) then
@@ -591,6 +888,10 @@ C--- RANDOM NUMBERS
           open(newunit=lunclu,file=trim(cstage)//"/wave.ins")
           write(lunclu,*)ins,nwinstances
           close(lunclu)
+
+          if (igenpho.ne.0) then
+            call wave_copy_file(trim(cstagephase),trim(cstage),istat)
+          endif
 
           if (kmagseq.ne.0) then
             call wave_copy_file(trim(filemg),trim(cstage),istat)
@@ -801,7 +1102,7 @@ C--- RANDOM NUMBERS
      &        // chwavehome(l1:l2) // "/bin/wave.exe "
      &        // chwavehome(l1:l2) // "/bin/wave_spawned.exe 2>/dev/null"
 
-            call util_break
+            !allutil_break
 
             istat=isystem(trim(cline))
 
@@ -869,9 +1170,11 @@ C--- RANDOM NUMBERS
         ialldone=0
         k10=0
 
+        lsleep=5
+
         do while (ialldone.lt.nwinstances)
 
-          call sleep(3)
+          call sleep(lsleep)
 
           do ins=1,nwinstances
 
@@ -905,6 +1208,7 @@ C--- RANDOM NUMBERS
               print*,""
               print*,"--- WAVE instance",ins," has finished ---"
               ialldone=ialldone+1
+              lsleep=1
               if (ialldone.eq.nwinstances) exit
             else if (iwstat(ins).ne.1.or.icheckpid.eq.0) then
               print*,""
@@ -918,13 +1222,13 @@ C--- RANDOM NUMBERS
 
           enddo !nwinstances
 
-          if (ialldone.lt.nwinstances.and.kcount.eq.0) then
-            print*,""
-            CALL ZEIT(6)
-            print*,"     Counting from 1 to 10 to show progress"
-            print*,""
-            kcount=1
-          endif
+c          if (ialldone.lt.nwinstances.and.kcount.eq.0) then
+c            print*,""
+c            CALL ZEIT(6)
+c            print*,"     Counting from 1 to 10 to show progress"
+c            print*,""
+c            kcount=1
+c          endif
 
           cline=trim(cstage)//"/wave.n10"
           inquire(file=trim(cline),exist=lexist)
