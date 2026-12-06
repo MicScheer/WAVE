@@ -3759,6 +3759,7 @@ $MENU
                 Calculate radiation dose [0/1]
         $TOGGLE
                 IDOSE
+
 $HELP
 The file with the absorption coefficients is formatted:
 
@@ -3788,14 +3789,21 @@ of complex amplitude parallel to complex vector VPOLA
 STOKES-Vectors are not affected!
 Example right handed: (1.,0.) horizontal and (0.,-1.) vertical
 $ENDHELP
+
+*************************************************************************
 $MENUVETO
 	ISPEC
 	0
 	FILTER
+
 $MENUALLVETO
 	IFILTER
 	0
 	FILTER
+*$MENUALLVETO
+*	IGENPHO
+*	0
+*	GENPHO
 $MENUALLVETO
 	IEFFI
 	0
@@ -4035,7 +4043,7 @@ $MENU
         PHASE
         SPEC
         $TITLE
-        Field amplitude propagation
+        Field amplitude propagation and photon generation
         $TEXT
                 Mode [-1,0,1]
         $VARIABLE
@@ -4108,6 +4116,12 @@ $MENU
                 Get histograms of integrated phasespace
         $TOGGLE
                 IHSEL
+        $TEXT
+                Generation of photons (field propation requried)
+        $VARIABLE
+                IGENPHO
+	$COMMENT
+	        Controls the number of generated photons
 $HELP
 For further features and variables refer to WAVE-inputfile file WAVE.IN.
 $ENDHELP
@@ -5667,3 +5681,8 @@ ISPEC
 *
 IONE
 IBRILL
+$CALC
+    IGENPHO
+    .AND.
+    IONE
+    IPHASE
