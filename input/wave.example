@@ -1078,7 +1078,7 @@
 	               ! zero, IBUNCH = +/-1 and IPIN = 3 is commended
 		       ! For IUNDULATOR=1 IGENPHO photons are generated for each electron
 	
-	S0TRESH=1.0e-6 ! Threshold to except photons 	
+	S0THRESH=1.0e-6 ! Threshold to except photons 	
 	
         IWFILSPF=0   ! write folded integration results
                      ! (arrays SPECF,SPECTF) to FILESPF
@@ -3140,7 +3140,7 @@
     ! the easy axis of magnets is parallel or antiparallel
     ! to the x-axis, according to the sign of the material index
 
-    NSPEC_H=1     ! number of special items
+    NSPEC_H=2     ! number of special items
 
     USMAGLX_H(1)=13.9  ! length [mm]
     USMAGLY_H(1)=5.865898402796422   ! height [mm]
