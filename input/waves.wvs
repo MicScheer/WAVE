@@ -1476,10 +1476,6 @@ $MENU
 	        Energy of considered harmonic
         $VARIABLE
 	        HARMELL
-        $TEXT
-                Shift of horiz. and vert. fields [periods]
-        $VARIABLE
-                ELLSHFT
 $HELP
 The harmonic of the undulator is determined by the beam energy and
 the effective magnetic field Beff=Sqrt( Bhori**2 + Bvert**2).
@@ -4122,6 +4118,10 @@ $MENU
                 IGENPHO
 	$COMMENT
 	        Controls the number of generated photons
+        $TEXT
+                Rel. threshold in S0 to accept photon
+        $VARIABLE
+	        S0THRESH
 $HELP
 For further features and variables refer to WAVE-inputfile file WAVE.IN.
 $ENDHELP
@@ -5686,3 +5686,13 @@ $CALC
     .AND.
     IONE
     IPHASE
+$CALC
+    KAPPLEM
+    +
+    KHYBRID
+    KUNDUWAV
+$CALC
+    KBUNDUMAG
+    *
+    KUNDUWAV
+    KBUNDUMAG

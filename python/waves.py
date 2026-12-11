@@ -181,8 +181,9 @@ def set_console_title(console='Python'):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
-  FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
+  NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
 #*CMZ :          28/09/2019  14.39.13  by  Michael Scheer
   global MPLmain, MPLmaster, Nfigs,Figgeom, Figgeom2, FiggeomR, FiggeomL, XtermGeo, Figs,Fig,Ax,\
@@ -584,8 +585,9 @@ def util_spline_coef(x,y,yp1=9999.,ypn=9999.):
   H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
   Nmin, Nmax, Nmean, Nrms, Nxopt, Nyopt, Nlook, Nsum, \
   TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-  H1ILast, NiLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
-  FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128
+  H1ILast, NiLast, NWeightLast,NSelectLast, NVarlisLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+  FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
+  NxHbook2,NyHbook2
 #+KEEP,plotglobind,T=PYTHON.
 #*CMZ :          28/09/2019  14.39.13  by  Michael Scheer
   global MPLmain, MPLmaster, Nfigs,Figgeom, Figgeom2, FiggeomR, FiggeomL, XtermGeo, Figs,Fig,Ax,\
@@ -1097,7 +1099,7 @@ global Wdirs, Wfiles, Wfile, Wcode, Wrun \
 ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
 ,WflowExp, WfhigExp, WnfrqExp \
 ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
 ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, \
 Kcode, Kebeam, Kcurr \
 ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot, Lastwin \
@@ -1133,12 +1135,20 @@ Nctup, Nh1, Nh2, Nntup, Nnctup, Hdir, Ndir, Kdir, Cdir, Fdir, \
 H1Last, H2Last, NLast, H1h, H2h, N, Nct, Ind, IndLast, \
 Nmin, Nmax, Nmean, Nrms, Nsum, Nxopt, Nyopt, Nlook, \
 TpdS, Tdf, Tfig, Tax, Tax3d, Tax2d , H1ind, H2ind, Ncind, \
-H1ILast, NiLast, H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
-FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128
+H1ILast, NiLast, NWeightLast,NSelectLast,NVarlisLast,H1I, H2I, H2ILast, Ni, NctI, Nind, Nsel, Nlines, Ncolon, \
+FitPar, FitFit, FitSig, FitChi2ndf, FitNdf, FitChi2Prob,Figman,TnpFloat64,Tnpcmpl128, \
+NxHbook2,NyHbook2
 
 Tdf = type(pd.DataFrame())
 nt = pd.DataFrame([],columns=['x'])
 exec("global TpdS; TpdS = type(nt.x)")
+
+NVarlisLast = ''
+NSelectLast = ''
+NWeightLast = 'none'
+
+NxHbook2 = 255
+NyHbook2 = 255
 
 Tfig = None
 Figman = None
@@ -1594,7 +1604,7 @@ Nxyz = pd.DataFrame(columns=['x','y','z'])
 #CanButId = 0
 #Legend = []
 
-Mode3ds = ['none','boxes','cont3d','hist','inter','surf','trisurf']
+Mode3ds = ['none','scatter','boxes','cont3d','hist','inter','surf','trisurf']
 global \
 Wave, Root, WaveOut, Editor, WinGeo, \
 Debug,FWAVEIN,FWVS,Wavein,WaveinO,Wmenu,Mapping,MenuVeto,MenuAllVeto,NMenuAllVeto,\
@@ -1776,6 +1786,7 @@ def readwavein():
   iiwaves = 0
   iewaves = 0
 
+  #Debug = 1
   for line in Fwin:
 
     if Debug > 0:
@@ -1800,7 +1811,7 @@ def readwavein():
     if len(pure) == 0:
       hline[0] = line
       hline[4] = 'b'
-    elif pure[0] == '!':
+    elif pure[0] == '!' or pure[0] == '*':
       hline[0] = line
       hline[4] = 'c'
     else:
@@ -1838,7 +1849,11 @@ def readwavein():
         if Debug > 1:
           print(varnam)
 
-        varval = words[1].strip()
+        try:
+          varval = words[1].strip()
+        except:
+          print("*** Break in readwavein ***")
+          breakpoint()
 
         if varval[0] == "'" or varval[0] == '"':
           hline[4] = 'v'
@@ -4969,11 +4984,16 @@ def readwvs():
   Fwvs = open('waves_calculations.lis','w')
 
   for iv in range(len(Calc)):
+
     var = Calc[iv]
     svar = str(iv) + ": "
+
     for i in range(len(var)-1):
       svar += str(var[i]) + ", "
+    #endfor
+
     svar += str(var[i+1])
+
     Fwvs.write(svar + "\n")
 
   Fwvs.close()
@@ -5100,6 +5120,7 @@ def writewavein(caller='default'):
 
   NL = "\n"
   Debug = 0
+  #reakpoint()
 
   if kWaveinRead != 0:
 
@@ -5130,6 +5151,7 @@ def writewavein(caller='default'):
 
     #Debug = 0
 
+    #reakpoint()
     iline = 0
     karr = -1
     karro = -1
@@ -5138,6 +5160,10 @@ def writewavein(caller='default'):
     while iline < Nwavein:
 
       win = Wavein[iline]
+#      if iline > 3130:
+#        print("hallo")
+#        #reakpoint()
+#        Quit()
 #+self,if=trace.
       if Debug != 0 and iline >= 2963:
         print("\n")
@@ -5209,23 +5235,23 @@ def writewavein(caller='default'):
 
                 win = Wavein[iwin]
                 if Debug > 0:
-                  print("win:",win)
+                  print("iwin,win:",iwin,win)
                 cwin = '\n'
 
                 if len(win[7]) > 0: cwin = '!' + win[7] + '\n'
 
                 if win[5] == 'C':
-                  sout = win[0] + win[1] + "='" + win[2] + "' " + win[3] + '\n'
+                  sout = str(win[0]) + str(win[1]) + "='" + str(win[2]) + "' " + str(win[3]) + '\n'
                 elif win[5] == 'I':
-                  sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+                  sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
                 elif win[5] == 'R':
-                  sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+                  sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
                 elif win[5] == 'D':
-                  sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+                  sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
                 elif win[5] == 'CMPLX':
-                  sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+                  sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
                 elif win[5] == 'DCMPLX':
-                  sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+                  sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
                 #endif win[5] == 'C'
 
                 wbuff.append([k,sout])
@@ -5313,18 +5339,33 @@ def writewavein(caller='default'):
           cwin = '\n'
           if len(win[7]) > 0: cwin = '!' + win[7] + '\n'
 
+#          if win[5] == 'C':
+#            sout = win[0] + win[1] + "='" + win[2] + "' " + win[3] + '\n'
+#          elif win[5] == 'I':
+#            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+#          elif win[5] == 'R':
+#            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+#          elif win[5] == 'D':
+#            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+#          elif win[5] == 'CMPLX':
+#            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+#          elif win[5] == 'DCMPLX':
+#            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+#          #endif win[5] == 'C'
+
+
           if win[5] == 'C':
-            sout = win[0] + win[1] + "='" + win[2] + "' " + win[3] + '\n'
+            sout = str(win[0]) + str(win[1]) + "='" + str(win[2]) + "' " + str(win[3]) + '\n'
           elif win[5] == 'I':
-            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+            sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
           elif win[5] == 'R':
-            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+            sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
           elif win[5] == 'D':
-            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+            sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
           elif win[5] == 'CMPLX':
-            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+            sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
           elif win[5] == 'DCMPLX':
-            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+            sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
           #endif win[5] == 'C'
 
           if var[-1] > -1:
@@ -5372,7 +5413,7 @@ def runwave(ev=''):
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
   ,WflowExp, WfhigExp, WnfrqExp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Koverview \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
   ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
   ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
@@ -5400,6 +5441,8 @@ def runwave(ev=''):
   Wifol = 0
   Wiefo = 0
   Wipin = 0
+
+  #reakpoint()
 
   #print("runwave:",ev,kWaveinRead)
   if ev != 'RECOVER' and kWaveinRead !=0:
@@ -5440,12 +5483,15 @@ def runwave(ev=''):
   #endif not WAVECom
 
   istat = os.system(WAVECom)
+
   if istat:
     print("*** Could not run WAVE, please check command\n",WAVECom,"\nand waves.wvs\n***")
   else:
-    Mmenu_gray('black')
+    try: Mmenu_gray('black')
+    except: pass
     mhb_to_pylist()
-    Mmenu_gray()
+    try: Mmenu_gray()
+    except: pass
   #endif
 
 #enddef runwave(ev)
@@ -5725,15 +5771,32 @@ def Calculate():
 
       # Convert all numbers to complex
 
-    if typ1 == 'I' or typ1 == 'R' or typ1 == 'D':
-      z1 = complex(op1)
-    else:
-      z1 = op1
+    try:
+      if typ1 == 'I' or typ1 == 'R' or typ1 == 'D':
+        z1 = complex(op1)
+      else:
+        z1 = op1
+      #endif
+    except:
+      print("*** Error in Calculate() while trying to convert",Variables[Calc[i][0]][0],"= ",op1, "***")
+    #endtry
 
-    if typ2 == 'I' or typ2 == 'R' or typ2 == 'D':
-      z2 = complex(op2)
-    else:
-      z2 = op2
+    try:
+      if typ2 == 'I' or typ2 == 'R' or typ2 == 'D':
+        z2 = complex(op2)
+      else:
+        z2 = op2
+      #endif
+    except:
+      print("*** Error in Calculate() while trying to convert",op2, "***")
+      for iv in range(Nvar+1):
+        v = Variables[iv]
+        if str(v[2][1]) == str(op2) or  str(v[2][3]) == str(op2) or  str(v[2][4]) == str(op2) :
+           print("Check:",v[0])
+           break
+        #endif
+      #endfor
+    #endtry
 
     op = Calc[i][2]
 
@@ -5742,6 +5805,7 @@ def Calculate():
       if Debug > 1:
         print("----- Calc ---")
         print("\n***** ",cline,"\n")
+      #endif
       res = eval(cline)
 
     elif op == '.AND.' or op == '.NAND.' or op == '.OR.' or op == '.NOR.':

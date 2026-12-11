@@ -28190,6 +28190,9 @@ def ystp(): set_y_stat('+')
 def ystm(): set_y_stat('-')
 #end of m_hbook in waveplot
 
+global Ical
+Ical = 0
+
 if fexist("waves.wvs") == 0:
   Quit('*** Menu configuration file waves.wvs not found ***')
 #endif
@@ -28260,6 +28263,8 @@ def mhb_to_pylist(fmh = 'WAVE.mhb', Debug = 0):
   Wifol = 0
   Wiefo = 0
   Wipin = 0
+
+  #reakpoint()
 
   if not os.path.exists(fmh):
     print("\n File ",fmh," not found, nothing to plot...\n")
@@ -38399,7 +38404,7 @@ def ndistelec(key='ZY', select=''):
   if nexist("n222"):
     n222 = nget("n222")
     nelecgenpho = int(n222.neph.max())
-    modran = int(n222.igmo.max())
+#    modran = int(n222.igmo.max())
   else:
     nelecgenpho = 0
   #endif
@@ -38562,7 +38567,7 @@ def ndistphotons(key='zys0', select=''):
   if nexist("n222"):
     n222 = nget("n222")
     nelecgenpho = int(n222.neph.max())
-    modran = int(n222.igmo.max())
+#    modran = int(n222.igmo.max())
   else:
     nelecgenpho = 0
   #endif
@@ -38572,10 +38577,10 @@ def ndistphotons(key='zys0', select=''):
     print(s)
   #endif
 
-  if nelecgenpho == 0:
-    print('*** No photon data for this run ***')
-    return
-  #endif
+#  if nelecgenpho == 0:
+#    print('*** No photon data for this run ***')
+#    return
+#  #endif
 
   if not nexist("namppho"):
     fil = "ampgenpho.pho"
@@ -38599,7 +38604,9 @@ def ndistphotons(key='zys0', select=''):
   keyu = key.upper()
   keyl = key.lower()
 
-  selgam = "iegam==" + str(Wiesel)
+  egam = Wener[Wiesel-1]
+  segam = str(egam)
+  selgam = "abs(egam-" + segam + ")<1.e-10"
 
   nz = int(Wmpiz)
   ny = int(Wmpiy)
@@ -38649,6 +38656,14 @@ def ndistphotons(key='zys0', select=''):
     kplane = 3
   elif keyu == 'YTYS0' or keyu == 'YTYS1' or keyu == 'YTYS2' or keyu == 'YTYS3':
     kplane = 4
+  elif keyu == 'ZS0' or keyu == 'ZS1' or keyu == 'ZS2' or keyu == 'ZS3':
+    kplane = 5
+  elif keyu == 'YS0' or keyu == 'YS1' or keyu == 'YS2' or keyu == 'YS3':
+    kplane = 6
+  elif keyu == 'Z0S0' or keyu == 'Z0S1' or keyu == 'Z0S2' or keyu == 'Z0S3':
+    kplane = 7
+  elif keyu == 'Y0S0' or keyu == 'Y0S1' or keyu == 'Y0S2' or keyu == 'Y0S3':
+    kplane = 8
   else:
     print('\n*** Unknown key:',key)
     return
@@ -38661,6 +38676,31 @@ def ndistphotons(key='zys0', select=''):
   #endif
 
   #reakpoint()
+
+  nstok = keyu[-1]
+  sn = str(nstok)
+
+  if kplane == 5:
+      nprof(namppho,"z*1000.:s0/1.e6*g")
+      gtit = 'S' + sn + ' ( x = ' + str(pinx/1000) + ' m, ' + '{:.5g}'.format(egam) + ' eV)'
+      ytit = 'N' + TeX_gamma + '/s/0.1' + ' %BW/mm$^{2}$/' + str(int(Wcurr*1000.+0.5)) + "mA"
+      txyz(gtit,"z [mm]",ytit)
+  elif kplane == 6:
+      nprof(namppho,"y*1000.:s0/1.e6*g")
+      gtit = 'S' + sn + ' ( x = ' + str(pinx/1000) + ' m, ' + '{:.5g}'.format(egam) + ' eV)'
+      ytit = 'N' + TeX_gamma + '/s/0.1' + ' %BW/mm$^{2}$/' + str(int(Wcurr*1000.+0.5)) + "mA"
+      txyz(gtit,"y [mm]",ytit)
+  elif kplane == 7:
+      nprof(namppho,"(z-x*tz)*1000.:s0/1.e6*g")
+      gtit = 'S' + sn + ' ( x = 0' + ' m, ' + '{:.5g}'.format(egam) + ' eV)'
+      ytit = 'N' + TeX_gamma + '/s/0.1' + ' %BW/mm$^{2}$/' + str(int(Wcurr*1000.+0.5)) + "mA"
+      txyz(gtit,"z [mm]",ytit)
+  elif kplane == 8:
+      nprof(namppho,"(y-x*ty)*1000.:s0/1.e6*g")
+      gtit = 'S' + sn + ' ( x = 0' + ' m, ' + '{:.5g}'.format(egam) + ' eV)'
+      ytit = 'N' + TeX_gamma + '/s/0.1' + ' %BW/mm$^{2}$/' + str(int(Wcurr*1000.+0.5)) + "mA"
+      txyz(gtit,"y [mm]",ytit)
+  #endif
 
   if plopt != 'scatter':
 
@@ -38677,7 +38717,7 @@ def ndistphotons(key='zys0', select=''):
       wtit = 'N' + TeX_gamma + '/s/0.1' + ' %BW/mm$^{2}$/' + str(int(Wcurr*1000.+0.5)) + "mA"
 
       #htit += htit + '  (' + str(Wesel) + ' eV, ' + str(EbeamList[IEbeam-1]) + ' GeV)'
-      htit = 'S' + sn + ' ( x = ' + str(pinx/1000) + ' m, ' + str(Wesel) + ' eV)'
+      htit = 'S' + sn + ' ( x = ' + str(pinx/1000) + ' m, ' + '{:.5g}'.format(Wesel) + ' eV)'
 
       h = hbook2(hnam,htit,
                  nz,zmin-dz/2.,zmax+dz/2.,
@@ -38702,7 +38742,7 @@ def ndistphotons(key='zys0', select=''):
       sn = str(nstok)
 
       hnam = 'HPhtztyS' + sn
-      htit = 'S' + sn + ' ( x = ' + str(pinx/1000) + ' m, ' + str(Wesel) + ' eV)'
+      htit = 'S' + sn + ' ( x = ' + str(pinx/1000) + ' m, ' + '{:.5g}'.format(Wesel) + ' eV)'
       stok = 's' + sn +'*g'
 
       set_plot_params_3d()
@@ -38742,7 +38782,7 @@ def ndistphotons(key='zys0', select=''):
       wtit = 'N' + TeX_gamma + '/s/0.1' + ' %BW/mm$^{2}$/' + str(int(Curr*1000.+0.5)) + "mA"
 
       #htit += htit + '  (' + str(Wesel) + ' eV, ' + str(EbeamList[IEbeam-1]) + ' GeV)'
-      htit = 'S' + sn + ' ( x = ' + str(pinx/1000) + ' m, ' + str(Wesel) + ' eV)'
+      htit = 'S' + sn + ' ( x = ' + str(pinx/1000) + ' m, ' + '{:.5g}'.format(Wesel) + ' eV)'
 
       h = hbook2(hnam,htit,
                  nz,zmin-dz/2.,zmax+dz/2.,
@@ -38775,7 +38815,7 @@ def ndistphotons(key='zys0', select=''):
       wtit = 'N' + TeX_gamma + '/s/0.1' + ' %BW/mm$^{2}$/' + str(int(Curr*1000.+0.5)) + "mA"
 
       #htit += htit + '  (' + str(Wesel) + ' eV, ' + str(EbeamList[IEbeam-1]) + ' GeV)'
-      htit = 'S' + sn + ' ( x = ' + str(pinx/1000) + ' m, ' + str(Wesel) + ' eV)'
+      htit = 'S' + sn + ' ( x = ' + str(pinx/1000) + ' m, ' + '{:.5g}'.format(Wesel) + ' eV)'
 
       h = hbook2(hnam,htit,
                  ny,ymin-dy/2.,ymax+dy/2.,
@@ -38810,7 +38850,7 @@ def ndistphotons(key='zys0', select=''):
 
       wtit = 'N' + TeX_gamma + '/s/0.1' + ' %BW/mm$^{2}$/' + str(int(Wcurr*1000.+0.5)) + "mA"
 
-      htit = 'S' + sn + ' ( x = ' + str(pinx/1000) + ' m, ' + str(Wesel) + ' eV)'
+      htit = 'S' + sn + ' ( x = ' + str(pinx/1000) + ' m, ' + '{:.5g}'.format(Wesel) + ' eV)'
 
       xtit = 'z [mm]'
       ytit = 'y [mm]'
@@ -38832,7 +38872,7 @@ def ndistphotons(key='zys0', select=''):
 
       wtit = 'N' + TeX_gamma + '/s/0.1' + ' %BW/mm$^{2}$/' + str(int(Wcurr*1000.+0.5)) + "mA"
 
-      htit = 'S' + sn + ' ( x = ' + str(pinx/1000) + ' m, ' + str(Wesel) + ' eV)'
+      htit = 'S' + sn + ' ( x = ' + str(pinx/1000) + ' m, ' + '{:.5g}'.format(Wesel) + ' eV)'
 
       xtit = 'Theta_z [mrad]'
       ytit = 'Theta_y [mrad]'
@@ -38853,7 +38893,7 @@ def ndistphotons(key='zys0', select=''):
 
       wtit = 'N' + TeX_gamma + '/s/0.1' + ' %BW/mm$^{2}$/' + str(int(Wcurr*1000.+0.5)) + "mA"
 
-      htit = 'S' + sn + ' ( x = ' + str(pinx/1000) + ' m, ' + str(Wesel) + ' eV)'
+      htit = 'S' + sn + ' ( x = ' + str(pinx/1000) + ' m, ' + '{:.5g}'.format(Wesel) + ' eV)'
 
       xtit = 'z [mm]'
       ytit = 'Theta_z [mrad]'
@@ -38874,7 +38914,7 @@ def ndistphotons(key='zys0', select=''):
 
       wtit = 'N' + TeX_gamma + '/s/0.1' + ' %BW/mm$^{2}$/' + str(int(Wcurr*1000.+0.5)) + "mA"
 
-      htit = 'S' + sn + ' ( x = ' + str(pinx/1000) + ' m, ' + str(Wesel) + ' eV)'
+      htit = 'S' + sn + ' ( x = ' + str(pinx/1000) + ' m, ' + '{:.5g}'.format(Wesel) + ' eV)'
 
       xtit = 'y [mm]'
       ytit = 'Theta_y [mrad]'
@@ -41689,7 +41729,8 @@ def Mmenu_gray(fgcol='gray'):
 
   #endif not Wispe
 
-  if n222.neph.max() == 0:
+#  if n222.neph.max() == 0:
+  if n222.igph.max() == 0:
 
     Mmenu.entryconfig(9,foreground=fgcol)
     for i in range(1,mPho.index('end')+1):
@@ -45531,6 +45572,7 @@ def writewavein(caller='default'):
 
   NL = "\n"
   Debug = 0
+  #reakpoint()
 
   if kWaveinRead != 0:
 
@@ -45561,6 +45603,7 @@ def writewavein(caller='default'):
 
     #Debug = 0
 
+    #reakpoint()
     iline = 0
     karr = -1
     karro = -1
@@ -45569,6 +45612,10 @@ def writewavein(caller='default'):
     while iline < Nwavein:
 
       win = Wavein[iline]
+#      if iline > 3130:
+#        print("hallo")
+#        #reakpoint()
+#        Quit()
 #+self,if=trace.
       if Debug != 0 and iline >= 2963:
         print("\n")
@@ -45640,23 +45687,23 @@ def writewavein(caller='default'):
 
                 win = Wavein[iwin]
                 if Debug > 0:
-                  print("win:",win)
+                  print("iwin,win:",iwin,win)
                 cwin = '\n'
 
                 if len(win[7]) > 0: cwin = '!' + win[7] + '\n'
 
                 if win[5] == 'C':
-                  sout = win[0] + win[1] + "='" + win[2] + "' " + win[3] + '\n'
+                  sout = str(win[0]) + str(win[1]) + "='" + str(win[2]) + "' " + str(win[3]) + '\n'
                 elif win[5] == 'I':
-                  sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+                  sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
                 elif win[5] == 'R':
-                  sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+                  sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
                 elif win[5] == 'D':
-                  sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+                  sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
                 elif win[5] == 'CMPLX':
-                  sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+                  sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
                 elif win[5] == 'DCMPLX':
-                  sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+                  sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
                 #endif win[5] == 'C'
 
                 wbuff.append([k,sout])
@@ -45744,18 +45791,33 @@ def writewavein(caller='default'):
           cwin = '\n'
           if len(win[7]) > 0: cwin = '!' + win[7] + '\n'
 
+#          if win[5] == 'C':
+#            sout = win[0] + win[1] + "='" + win[2] + "' " + win[3] + '\n'
+#          elif win[5] == 'I':
+#            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+#          elif win[5] == 'R':
+#            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+#          elif win[5] == 'D':
+#            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+#          elif win[5] == 'CMPLX':
+#            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+#          elif win[5] == 'DCMPLX':
+#            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+#          #endif win[5] == 'C'
+
+
           if win[5] == 'C':
-            sout = win[0] + win[1] + "='" + win[2] + "' " + win[3] + '\n'
+            sout = str(win[0]) + str(win[1]) + "='" + str(win[2]) + "' " + str(win[3]) + '\n'
           elif win[5] == 'I':
-            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+            sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
           elif win[5] == 'R':
-            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+            sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
           elif win[5] == 'D':
-            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+            sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
           elif win[5] == 'CMPLX':
-            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+            sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
           elif win[5] == 'DCMPLX':
-            sout = win[0] + win[1] + "=" + win[2] + " " + win[3] + cwin
+            sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
           #endif win[5] == 'C'
 
           if var[-1] > -1:
@@ -47662,11 +47724,16 @@ def readwvs():
   Fwvs = open('waves_calculations.lis','w')
 
   for iv in range(len(Calc)):
+
     var = Calc[iv]
     svar = str(iv) + ": "
+
     for i in range(len(var)-1):
       svar += str(var[i]) + ", "
+    #endfor
+
     svar += str(var[i+1])
+
     Fwvs.write(svar + "\n")
 
   Fwvs.close()
@@ -47738,6 +47805,8 @@ def runwave(ev=''):
   Wiefo = 0
   Wipin = 0
 
+  #reakpoint()
+
   #print("runwave:",ev,kWaveinRead)
   if ev != 'RECOVER' and kWaveinRead !=0:
     writewavein('runwave')
@@ -47777,12 +47846,15 @@ def runwave(ev=''):
   #endif not WAVECom
 
   istat = os.system(WAVECom)
+
   if istat:
     print("*** Could not run WAVE, please check command\n",WAVECom,"\nand waves.wvs\n***")
   else:
-    Mmenu_gray('black')
+    try: Mmenu_gray('black')
+    except: pass
     mhb_to_pylist()
-    Mmenu_gray()
+    try: Mmenu_gray()
+    except: pass
   #endif
 
 #enddef runwave(ev)
@@ -48908,6 +48980,26 @@ mPho.add_command(label="S1(Theata_Z,Theata_Y)",  command= lambda key='TZTYS1': _
 mPho.add_command(label="S2(Theata_Z,Theata_Y)",  command= lambda key='TZTYS2': _namppho(key))
 mPho.add_command(label="S3(Theata_Z,Theata_Y)",  command= lambda key='TZTYS3': _namppho(key))
 
+mPho.add_command(label="S0(Z)",  command= lambda key='ZS0': _namppho(key))
+mPho.add_command(label="S1(Z)",  command= lambda key='ZS1': _namppho(key))
+mPho.add_command(label="S2(Z)",  command= lambda key='ZS2': _namppho(key))
+mPho.add_command(label="S3(Z)",  command= lambda key='ZS3': _namppho(key))
+
+mPho.add_command(label="S0(Y)",  command= lambda key='YS0': _namppho(key))
+mPho.add_command(label="S1(Y)",  command= lambda key='YS1': _namppho(key))
+mPho.add_command(label="S2(Y)",  command= lambda key='YS2': _namppho(key))
+mPho.add_command(label="S3(Y)",  command= lambda key='YS3': _namppho(key))
+
+mPho.add_command(label="S0(Z,X=0)",  command= lambda key='Z0S0': _namppho(key))
+mPho.add_command(label="S1(Z,X=0)",  command= lambda key='Z0S1': _namppho(key))
+mPho.add_command(label="S2(Z,X=0)",  command= lambda key='Z0S2': _namppho(key))
+mPho.add_command(label="S3(Z,X=0)",  command= lambda key='Z0S3': _namppho(key))
+
+mPho.add_command(label="S0(Y,X=0)",  command= lambda key='Y0S0': _namppho(key))
+mPho.add_command(label="S1(Y,X=0)",  command= lambda key='Y0S1': _namppho(key))
+mPho.add_command(label="S2(Y,X=0)",  command= lambda key='Y0S2': _namppho(key))
+mPho.add_command(label="S3(Y,X=0)",  command= lambda key='Y0S3': _namppho(key))
+
 NMmenu += 1
 Mmenu.add_cascade(label='Photons from field in pinhole',  menu=mPho)
 
@@ -49320,15 +49412,32 @@ def Calculate():
 
       # Convert all numbers to complex
 
-    if typ1 == 'I' or typ1 == 'R' or typ1 == 'D':
-      z1 = complex(op1)
-    else:
-      z1 = op1
+    try:
+      if typ1 == 'I' or typ1 == 'R' or typ1 == 'D':
+        z1 = complex(op1)
+      else:
+        z1 = op1
+      #endif
+    except:
+      print("*** Error in Calculate() while trying to convert",Variables[Calc[i][0]][0],"= ",op1, "***")
+    #endtry
 
-    if typ2 == 'I' or typ2 == 'R' or typ2 == 'D':
-      z2 = complex(op2)
-    else:
-      z2 = op2
+    try:
+      if typ2 == 'I' or typ2 == 'R' or typ2 == 'D':
+        z2 = complex(op2)
+      else:
+        z2 = op2
+      #endif
+    except:
+      print("*** Error in Calculate() while trying to convert",op2, "***")
+      for iv in range(Nvar+1):
+        v = Variables[iv]
+        if str(v[2][1]) == str(op2) or  str(v[2][3]) == str(op2) or  str(v[2][4]) == str(op2) :
+           print("Check:",v[0])
+           break
+        #endif
+      #endfor
+    #endtry
 
     op = Calc[i][2]
 
@@ -49337,6 +49446,7 @@ def Calculate():
       if Debug > 1:
         print("----- Calc ---")
         print("\n***** ",cline,"\n")
+      #endif
       res = eval(cline)
 
     elif op == '.AND.' or op == '.NAND.' or op == '.OR.' or op == '.NOR.':
