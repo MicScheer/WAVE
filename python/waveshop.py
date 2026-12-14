@@ -28263,6 +28263,7 @@ def mhb_to_pylist(fmh = 'WAVE.mhb', Debug = 0):
   Wifol = 0
   Wiefo = 0
   Wipin = 0
+  Wigph = 0
 
   #reakpoint()
 
@@ -28271,6 +28272,18 @@ def mhb_to_pylist(fmh = 'WAVE.mhb', Debug = 0):
     if Kpreload == True: return -9999
     else: return -1
   #endif
+
+  print("\n --- Checking status of WAVE run ")
+
+  try:
+    ft = open('wave.status','r')
+    istat = int(ft.readline().strip())
+    if istat:
+      print("*** Warning: Bad status of last WAVE run, be careful!")
+  #endtry
+  except:
+    print("*** Warning: File wave.status not found, be careful!")
+  #endtry
 
   print("\n --- Reading ",fmh)
   #reakpoint()
@@ -30251,64 +30264,69 @@ def wave_input_parameters():
   global N1, N2, N3, N4, N5, N6, N7,N8,N9,Nv, Nx, Nxy, Nxyz
 
 
-  idn = GetIndexN('n222')
-  nt = Ntup[idn]
 
-  Webea =  nt.ebea[0]
-  Wcurr =  nt.curr[0]
-  Wipin = nt.ipin[0]
-  Wcir = nt.icir[0]
-  Wpiny = nt.piny[0]
-  Wpinx = nt.pinx[0]
-  Wpinz = nt.pinz[0]
-  Wpinw = nt.pinw[0]
-  Wpinh = nt.pinh[0]
-  Wpinr = nt.pinr[0]
-  Wmpiz = nt.mpiz[0]
-  Wmpiy = nt.mpiy[0]
-  Wmpir = nt.mpir[0]
-  Wmpip = nt.mpip[0]
-  Wicbr = nt.icbr[0]
-  Wselx = nt.selx[0]
-  Wsely = nt.sely[0]
-  Wselz = nt.selz[0]
-  Wphax = nt.phax[0]
-  Wsigz = nt.sigz[0]
-  Wsigy = nt.sigy[0]
-  Wsgzp = nt.sgzp[0]
-  Wsgyp = nt.sgyp[0]
-  Wespr = nt.espr[0]
-  Wif2p = nt.if2p[0]
-  Wnfrq = nt.nfrq[0]
-  Wflow = nt.flow[0]
-  Wfhig = nt.fhig[0]
-  Wispe = nt.ispe[0]
-  Wispm = nt.ispm[0]
-  Widip = nt.idip[0]
-  Wnlpo = nt.nlpo[0]
-  Wbw = nt.bw[0]
-  Wibun = nt.ibun[0]
-  Wnbun = nt.nbun[0]
-  Wneib = nt.neib[0]
-  Wiamp = nt.iamp[0]
-  Wielo = nt.ielo[0]
-  Wifol = nt.ifol[0]
-  Wiefo = nt.iefo[0]
-  Wirun = nt.irun[0]
-  Widat = nt.idat[0]
-  Witim = nt.itim[0]
-  Wvers = nt.vers[0]
-  Wisto = nt.isto[0]
-  Wnoby = nt.noby[0]
-  Wnobz = nt.nobz[0]
-  Wwal1 = nt.wal1[0]
-  Wwal2 = nt.wal2[0]
-  Wxabs = nt.xabs[0]
-  Wzab1 = nt.zab1[0]
-  Wzab2 = nt.zab2[0]
-  Wibri = nt.ibri[0]
-  Wbeta = nt.ibet[0]
-  Wigph = nt.igph[0]
+  if nexist('n222'):
+
+    idn = GetIndexN('n222')
+    nt = Ntup[idn]
+
+    Webea =  nt.ebea[0]
+    Wcurr =  nt.curr[0]
+    Wipin = nt.ipin[0]
+    Wcir = nt.icir[0]
+    Wpiny = nt.piny[0]
+    Wpinx = nt.pinx[0]
+    Wpinz = nt.pinz[0]
+    Wpinw = nt.pinw[0]
+    Wpinh = nt.pinh[0]
+    Wpinr = nt.pinr[0]
+    Wmpiz = nt.mpiz[0]
+    Wmpiy = nt.mpiy[0]
+    Wmpir = nt.mpir[0]
+    Wmpip = nt.mpip[0]
+    Wicbr = nt.icbr[0]
+    Wselx = nt.selx[0]
+    Wsely = nt.sely[0]
+    Wselz = nt.selz[0]
+    Wphax = nt.phax[0]
+    Wsigz = nt.sigz[0]
+    Wsigy = nt.sigy[0]
+    Wsgzp = nt.sgzp[0]
+    Wsgyp = nt.sgyp[0]
+    Wespr = nt.espr[0]
+    Wif2p = nt.if2p[0]
+    Wnfrq = nt.nfrq[0]
+    Wflow = nt.flow[0]
+    Wfhig = nt.fhig[0]
+    Wispe = nt.ispe[0]
+    Wispm = nt.ispm[0]
+    Widip = nt.idip[0]
+    Wnlpo = nt.nlpo[0]
+    Wbw = nt.bw[0]
+    Wibun = nt.ibun[0]
+    Wnbun = nt.nbun[0]
+    Wneib = nt.neib[0]
+    Wiamp = nt.iamp[0]
+    Wielo = nt.ielo[0]
+    Wifol = nt.ifol[0]
+    Wiefo = nt.iefo[0]
+    Wirun = nt.irun[0]
+    Widat = nt.idat[0]
+    Witim = nt.itim[0]
+    Wvers = nt.vers[0]
+    Wisto = nt.isto[0]
+    Wnoby = nt.noby[0]
+    Wnobz = nt.nobz[0]
+    Wwal1 = nt.wal1[0]
+    Wwal2 = nt.wal2[0]
+    Wxabs = nt.xabs[0]
+    Wzab1 = nt.zab1[0]
+    Wzab2 = nt.zab2[0]
+    Wibri = nt.ibri[0]
+    Wbeta = nt.ibet[0]
+    Wigph = nt.igph[0]
+
+  #endif nexist('n222')
 
   if Wispe:
     IyCut = int(np.mod(Wicbr,Wnoby))
@@ -41594,10 +41612,6 @@ def Mmenu_gray(fgcol='gray'):
   mMeriden, mBrill, mFlux, mStok, mPola, mMeri, mDist, mDistStokes, mDistPola,\
   mDistMeri, mDistPower, mEsel, mBunch, mBunchSpec, mBunchPhaseSpace, mBunchDist
 
-  #reakpoint()
-
-  n222 = nget("n222")
-
   if not Wfile:
     for i in range(1,Mmenu.index('end')+1):
       if i>1: return
@@ -41730,7 +41744,8 @@ def Mmenu_gray(fgcol='gray'):
   #endif not Wispe
 
 #  if n222.neph.max() == 0:
-  if n222.igph.max() == 0:
+#  if n222.igph.max() == 0:
+  if Wigph == 0:
 
     Mmenu.entryconfig(9,foreground=fgcol)
     for i in range(1,mPho.index('end')+1):
@@ -44121,6 +44136,21 @@ def getlineR(Fwin):
 
   return rint #-------------------------------------------------
 
+def _check_wave_in(caller='unknown'):
+
+  scom = WAVEPATH + Sepp + 'bin' + Sepp + 'wave_check_wave_in.exe'
+  istat = os.system(scom)
+
+  if istat:
+    istat = -9
+  else:
+    ft = open('wave_in.tst','r')
+    istat = int(ft.readline().strip())
+    ft.close()
+  #endif
+
+  return istat
+
 def readwavein():
 
   global \
@@ -44135,6 +44165,14 @@ def readwavein():
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
   ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+
+  istat = _check_wave_in(caller='readwavein')
+
+  if istat == -9:
+    print("*** Error in readwavein: Failed to run wave_check_wave_in.exe")
+  elif istat == -1:
+    Wexit("*** Error in readwavein: Bad file wave.in, check namelist $WAVES or copy older input file (e.g. wave.in.bck) to wave.in ***")
+  #endif
 
   fo = open('wave.in.bck','w')
   Fwin = open(FWAVEIN,'r')
@@ -45575,6 +45613,8 @@ def writewavein(caller='default'):
   #reakpoint()
 
   if kWaveinRead != 0:
+
+    shutil.copyfile("wave.in","wave.sav")
 
     fo = open('wave.in','w')
 
@@ -47957,7 +47997,7 @@ if WisLinux:
       istat = mhb_to_pylist(pwd + "/WAVE.mhb")
       if istat == -9999:
         istat = 0
-        print("\n *** Warning: Control option Kpreload is set, but WAVE.mhb does not exist!")
+        print("\n *** Warning in waveshop: Control option Kpreload is set, but WAVE.mhb does not exist!")
         print("Please, run WAVE to get WAVE.mhb or deselect Kpreload in waveplot.cfg.")
       #endif
     else:
@@ -47965,7 +48005,7 @@ if WisLinux:
       mhb = 1
     #endif
   except:
-    print("\n\n *** Reading", pwd + "/WAVE.mhb failed ***")
+    print("\n\n *** Error in waveshop: Reading", pwd + "/WAVE.mhb failed ***")
   #endtry
 else:
   try:
@@ -47973,20 +48013,23 @@ else:
       istat = mhb_to_pylist(pwd + "\\WAVE.mhb")
       if istat == -9999:
         istat = 0
+        print("\n *** Warning in waveshop: Control option Kpreload is set, but WAVE.mhb does not exist!")
+        print("Please, run WAVE to get WAVE.mhb or deselect Kpreload in waveplot.cfg.")
     else:
       istat = 0
       mhb = 1
     #endif
   except:
-    print("\n\n *** Reading", pwd + "\\WAVE.mhb failed ***")
+    print("\n\n *** Error in waveshop: Reading", pwd + "\\WAVE.mhb failed ***")
   #endtry
 #endif WisLinux
 
 if istat != 0:
+
   print("\n\n *** Trying to run WAVE to get WAVE.mnb\n\n")
   time.sleep(3)
   runwave('RECOVER')
-  #Wexit("*** Leaving waveplot.py ***\n")
+
   istat = -1
 
   if WisLinux:

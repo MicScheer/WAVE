@@ -1758,6 +1758,21 @@ def getlineR(Fwin):
 
   return rint #-------------------------------------------------
 
+def _check_wave_in(caller='unknown'):
+
+  scom = WAVEPATH + Sepp + 'bin' + Sepp + 'wave_check_wave_in.exe'
+  istat = os.system(scom)
+
+  if istat:
+    istat = -9
+  else:
+    ft = open('wave_in.tst','r')
+    istat = int(ft.readline().strip())
+    ft.close()
+  #endif
+
+  return istat
+
 def readwavein():
 
   global \
@@ -1772,6 +1787,14 @@ def readwavein():
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
   ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+
+  istat = _check_wave_in(caller='readwavein')
+
+  if istat == -9:
+    print("*** Error in readwavein: Failed to run wave_check_wave_in.exe")
+  elif istat == -1:
+    Wexit("*** Error in readwavein: Bad file wave.in, check namelist $WAVES or copy older input file (e.g. wave.in.bck) to wave.in ***")
+  #endif
 
   fo = open('wave.in.bck','w')
   Fwin = open(FWAVEIN,'r')
@@ -5123,6 +5146,8 @@ def writewavein(caller='default'):
   #reakpoint()
 
   if kWaveinRead != 0:
+
+    shutil.copyfile("wave.in","wave.sav")
 
     fo = open('wave.in','w')
 
