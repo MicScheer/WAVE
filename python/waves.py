@@ -5147,7 +5147,7 @@ def writewavein(caller='default'):
 
   if kWaveinRead != 0:
 
-    shutil.copyfile("wave.in","wave.sav")
+    shutil.copyfile("wave.in","wave.in.sav")
 
     fo = open('wave.in','w')
 
@@ -5428,7 +5428,58 @@ def writewavein(caller='default'):
   #endif kWaveinRead != 0:
 
 #enddef writewavein():
+def _kill_wave(ipid):
+
+  try:
+    if platform.system() == 'Windows':
+      stat = os.system("taskkill /F /PID " + str(ipid))
+    else:
+      stat = os.system("kill " + str(ipid))
+    #endif
+  except:
+    print("*** Error in _kill_wave: Failed to kill job ***")
+  #endtry
+
+def _closerunwave():
+  global WinRun, WinProc, WaveStop
+
+  WaveStop = 1
+
+  fw = open("wave.pid","r")
+  ipid = int(fw.readline().strip())
+  fw.close()
+
+  if ipid != -1: _kill_wave(ipid)
+
+  WinProc.terminate()
+  WinRun.destroy()
+
 def runwave(ev=''):
+
+  T_color = 'white'
+  Eb_color = 'blue'
+  F_color = 'black'
+  Veto_color = 'gray'
+  Passiv_color = 'gray'
+  Bg_color = 'yellow'
+  B_color = 'blue'
+  Select_color = 'magenta'
+  Select_color = 'cyan'
+
+  Select_color = 'red'
+  Deselect_color = 'blue'
+
+  Fgcol = 'black'
+  Bgcol = 'blue'
+  Afgcol = 'yellow'
+  Abgcol = 'blue'
+  Hlcol = 'yellow'
+  Hlbcol = 'red'
+  Vfgcol = 'gray'
+  Vbgcol = 'blue'
+
+
+  global WinRun
 
 
 
@@ -5456,6 +5507,10 @@ def runwave(ev=''):
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
   ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+#+seq,waveplotinc.
+
+  #global Myfont, Wmaster
+  #reakpoint()
 
   Wnfrq = 0
   Wispe = 0
@@ -5473,6 +5528,159 @@ def runwave(ev=''):
   if ev != 'RECOVER' and kWaveinRead !=0:
     writewavein('runwave')
   #endif kWaveinRead !=0:
+
+  WAVECom=''
+
+  if not WAVECom:
+
+    Fwvs = open(FWVS,'r')
+
+    nline = 0
+    for line in Fwvs:
+
+      if line == '$EOF': break
+
+      nline += 1
+
+      line = line.strip()
+      c = list(line)
+
+      if len(line) > 0 and c[0] != '*':
+        if nline == 1: WAVECom = line
+        elif nline == 2: ROOTCom = line
+        elif nline == 3: EWOUTCom = line
+        elif nline == 4: EDICom = line
+        elif nline == 5:
+          WinDef = line
+          break
+      #endif len(line) > 0 and c[0] != '*'
+
+    #endfor line in Fwvs
+
+    Fwvs.close()
+  #endif not WAVECom
+
+  istat = -2
+  global WinProc
+  WinProc = -1
+  global WaveStop
+  WaveStop = 0
+
+  pwd = os.getcwd()
+
+  if fexists(pwd + Sepp + WAVECom):
+    WAVECom = pwd + Sepp + WAVECom
+
+  try:
+    WinProc = subprocess.Popen(WAVECom)
+  except:
+    istat = -1
+  #endtry
+
+  if WinProc != -1:
+
+    WinRun = Toplevel()
+    WinRun.attributes('-topmost', 1)
+
+    #    fk = Frame(WinRun)
+    #    lk = Label(fk,text='selection',font=Myfont)
+    #    lk.pack(side=LEFT)
+
+    #    Ekzon = Entry(fk,width=3,font=Myfont)
+    #    Ekzon.insert(2,Kzone)
+    #    Ekzon.pack(fill=X,side=RIGHT)
+
+    #    fk.pack(fill=BOTH)
+
+    #    cbClear= Checkbutton(WinRun,text="Same canvas",  onvalue=1,
+    #                         offvalue=0, variable=IsameCanvas).pack()
+
+    text = "Starting WAVE, \ni.e. executing:\n" + WAVECom
+
+    msg = Message(WinRun,bg=Bg_color, font=('arial,18'), width=100,text = text)
+    msg.pack()
+
+    bClose = Button(WinRun,text='Cancel',command=_closerunwave).pack()
+
+    #  wid,h,x,y = getgeo()
+    #  sgeo = '+' + str(x+wid//3) + '+' + str(y+h-170)
+    #  WinRun.geometry(sgeo)
+
+    Wmaster.wait_window(WinRun)
+
+    #  print("\nStarting WAVE, i.e. executing:\n",WAVECom,"\n")
+
+    while istat == -2 and WaveStop == 0:
+
+      sleep(1)
+      fstat = open("wave.status",'r')
+      ist = int(fstat.readline().strip())
+      fstat.close()
+      if ist == 0: istat = 0
+
+      #endif
+
+  #endif WinProc
+
+  if WaveStop:
+    print("*** Run of WAVE terminated by user\n***")
+  elif istat:
+    print("*** Could not run WAVE, please check command\n",WAVECom,"\nand waves.wvs\n***")
+  else:
+    try: Mmenu_gray('black')
+    except: pass
+    mhb_to_pylist()
+    try: Mmenu_gray()
+    except: pass
+  #endif
+
+#enddef runwave(ev)
+
+def runwaveold(ev=''):
+
+
+
+  global Wdirs, Wfiles, Wfile, Wcode, Wrun \
+  ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
+  ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
+  ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
+  ,WflowExp, WfhigExp, WnfrqExp \
+  ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
+  ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
+  ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
+  ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
+  global IzCut,IyCut
+
+  global \
+  Wave, Root, WaveOut, Editor, WinGeo, \
+  Debug,FWAVEIN,FWVS,Wavein,WaveinO,Wmenu,Mapping,MenuVeto,MenuAllVeto,NMenuAllVeto,\
+  WAVECom, ROOTCom, EWOUTCom, EDICom, MenuActive, Nmenuactive, \
+  MappingVeto,Veto,InvVeto,Variables,Arrays,Specvar,Trigger,Calc,Help,NHelp,Nmenu,\
+  Nmenuveto,NmenuOld,Mother,MenuMother,MenuOld,Daughter,IMother,Nveto,\
+  Ninvveto,Nmap,Nvar,Iarr,Narr,Ntrigger,Ncalc,NULL,ONE,MONE,SNULL,SONE,SMONE,Lastvar,\
+  Nwavein,kWaveinRead, KWAVES,MMitem,Nmitem,Kmitem,Imenu,Ipmenu,\
+  Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
+  VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
+  I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+#+seq,waveplotinc.
+
+  #global Myfont, Wmaster
+  breakpoint()
+
+  Wnfrq = 0
+  Wispe = 0
+  Wibun = 0
+  Wisto = 0
+  Wbeta = 0
+  Wibri = 0
+  Wifol = 0
+  Wiefo = 0
+  Wipin = 0
+
+  if ev != 'RECOVER' and kWaveinRead !=0:
+    writewavein('runwave')
 
   print("\nStarting WAVE, i.e. executing:\n",WAVECom,"\n")
 
@@ -5518,8 +5726,28 @@ def runwave(ev=''):
     try: Mmenu_gray()
     except: pass
   #endif
-
 #enddef runwave(ev)
+
+def stopwave():
+
+  try:
+
+    fpid = open('wave.pid')
+    pid = fpid.readline().strip()
+
+    if platform.system() == 'Windows':
+      os.system("taskkill /F /PID " + pid + " &")
+    else:
+      os.system("kill " + pid + " &")
+    #endif platform.system() == 'Windows'
+
+  except:
+
+    print("*** stopwave() failed ***")
+
+  #endtry
+
+#enddef
 def waveplot(ev):
   global \
   Wave, Root, WaveOut, Editor, WinGeo, \
