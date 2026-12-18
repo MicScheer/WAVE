@@ -1615,7 +1615,8 @@ Ninvveto,Nmap,Nvar,Iarr,Narr,Ntrigger,Ncalc,NULL,ONE,MONE,SNULL,SONE,SMONE,Lastv
 Nwavein,kWaveinRead, KWAVES,MMitem,Nmitem,Kmitem,Imenu,Ipmenu,\
 Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
 VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
-I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, ClearCanvas
+I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, ClearCanvas,DictVars, \
+Warnings
 # +PATCH,//WAVES/PYTHON
 # +KEEP,statusglobal,T=PYTHON.
 global Istatus, WarningText, ErrorText, Gdebug, Platform, System, Uname
@@ -1651,7 +1652,7 @@ def debug(kmenu=None,kitem=None):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
   pass
 #  print("\n\n debug::kmenu,kitem",kmenu,kitem,SMitem[kmenu])
 #  print("\n\n debug::kmenu,kitem",kmenu,kitem)
@@ -1786,12 +1787,14 @@ def readwavein():
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+
+  DictVars = {}
 
   istat = _check_wave_in(caller='readwavein')
 
   if istat == -9:
-    print("*** Error in readwavein: Failed to run wave_check_wave_in.exe")
+    sysprint("*** Error in readwavein: Failed to run wave_check_wave_in.exe")
   elif istat == -1:
     Wexit("*** Error in readwavein: Bad file wave.in, check namelist $WAVES or copy older input file (e.g. wave.in.bck) to wave.in ***")
   #endif
@@ -1877,6 +1880,7 @@ def readwavein():
         except:
           print("*** Break in readwavein ***")
           breakpoint()
+        #endtry
 
         if varval[0] == "'" or varval[0] == '"':
           hline[4] = 'v'
@@ -1896,9 +1900,16 @@ def readwavein():
             if re.search('D',varval):
               hline[5] = 'D'
               hline[5] = re.sub('d','e',hline[5])
+            #endif
+          #endif
+        #endif
 
         hline[2] = varval
         hline[8] = varval
+
+        DictVars[varnam] = Nwavein
+
+    #endif len(pure) == 0
 
     Wavein.append(hline)
     Nwavein = Nwavein+1
@@ -1942,7 +1953,9 @@ def readwavein():
     #endif Wavein[i][1] == 'IPIN'
   #endfor i in range(Nwavein)
 
-  print("\n--- wave.in read ---")
+  sysprint(" ")
+  sysprint("--- wave.in read ---")
+  sysprint(" ")
 
 #---------------------------------------- end readwavein
 
@@ -1958,7 +1971,7 @@ def debug(kmenu=None,kitem=None):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
   pass
 #  print("\n\n debug::kmenu,kitem",kmenu,kitem,SMitem[kmenu])
 #  print("\n\n debug::kmenu,kitem",kmenu,kitem)
@@ -1992,7 +2005,7 @@ def pmenu_update(kmenu):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
   Imenu = kmenu
   if kmenu == -1:
     pass
@@ -2020,7 +2033,7 @@ def MenuKeyPress(event,kmenu):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
   print("*** MenuKeyPress:",event,kmenu)
 
 def SelectButton(kselect,kmenu):
@@ -2035,7 +2048,7 @@ def SelectButton(kselect,kmenu):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
 
 
   #print("SelectButton: ",kselect," ",kmenu)
@@ -2108,7 +2121,7 @@ def MenuEnter(ev,kmenu):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
   if kmenu < 0: return
 
   Nsitem = -1
@@ -2129,7 +2142,7 @@ def ToggleVar(kmenu,kitem,kvar):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
 
 
   Debug = 0
@@ -2347,7 +2360,7 @@ def DestroyMenu():
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
 
   Pmenu[Imenu].destroy()
   SMitem[Imenu] = []
@@ -2377,7 +2390,7 @@ def pmenu(kmenu):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
   global \
   T_color,Eb_color,F_color,Veto_color,Passiv_color,Bg_color,B_color,\
   Select_color,Select_color,Select_color,Deselect_color, \
@@ -2492,7 +2505,8 @@ def pmenu(kmenu):
 
           Iarr = Wmenu[Imenu][itemv]
 
-          Check_Array(Iarr)
+          kstatarr = Check_Array(Iarr)
+          if kstatarr: print(Warnings)
 
           arr = Arrays[Iarr]
 
@@ -3125,7 +3139,7 @@ def setup_input(event):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
 
   Debug = 0
   if kWaveinRead == 0:
@@ -3143,6 +3157,48 @@ def setup_input(event):
 # +PATCH,//WAVES/PYTHON
 # +KEEP,readwvs,T=PYTHON.
 
+def Print_Array(iarr):
+  global \
+  Wave, Root, WaveOut, Editor, WinGeo, \
+  Debug,FWAVEIN,FWVS,Wavein,WaveinO,Wmenu,Mapping,MenuVeto,MenuAllVeto,NMenuAllVeto,\
+  WAVECom, ROOTCom, EWOUTCom, EDICom, MenuActive, Nmenuactive, \
+  MappingVeto,Veto,InvVeto,Variables,Arrays,Specvar,Trigger,Calc,Help,NHelp,Nmenu,\
+  Nmenuveto,NmenuOld,Mother,MenuMother,MenuOld,Daughter,IMother,Nveto,\
+  Ninvveto,Nmap,Nvar,Iarr,Narr,Ntrigger,Ncalc,NULL,ONE,MONE,SNULL,SONE,SMONE,Lastvar,\
+  Nwavein,kWaveinRead, KWAVES,MMitem,Nmitem,Kmitem,Imenu,Ipmenu,\
+  Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
+  VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
+  I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+
+  arr = Arrays[iarr]
+
+  nactrl = arr[2]
+  vctrl = Variables[nactrl]
+
+  aname = arr[0]
+  atit = arr[1]
+  nvars = arr[3]
+  nmax = arr[4] # array size
+  varis = arr[5]
+
+  #print("Name:",arr[0])
+  #print("Title:",arr[1])
+  #print("Nvars:",arr[3])
+  #print("NvarsMax:",arr[4])
+
+  if len(varis) != nvars:
+    sysprint("*** Error in Print_Array: Incorrect number of variables for array " + arr)
+  #endif len(varis) != nvars
+
+  ivarray = arr[-1]
+  varray = Variables[ivarray]
+
+  #print("vctrl:",vctrl)
+  #print("varray:",varray)
+
+#enddef Print_Array(iarr)
+
 def Check_Array(iarr):
   global \
   Wave, Root, WaveOut, Editor, WinGeo, \
@@ -3155,9 +3211,13 @@ def Check_Array(iarr):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+
+  kstat = 0
 
   arr = Arrays[iarr]
+  arro = deepcopy(arr)
+
   nactrl = arr[2]
   vctrl = Variables[nactrl]
 
@@ -3168,8 +3228,10 @@ def Check_Array(iarr):
   varis = arr[5]
 
   if len(varis) != nvars:
-    print("\n *** Error in Check_Array: Incorrect number of variables for array",NL,arr)
-    Quit("*** waves.py aborted in Check_Array ***\n")
+    sysprint("\n *** Error in Check_Array: Incorrect number of variables for array",NL,arr)
+    #Warning.append("*** Error in Check_Array: Incorrect number of variables for array " + arr)
+    kstat += 1
+    #uit("*** waves.py aborted in Check_Array ***\n")
   #endif len(varis) != nvars
 
   ivarray = arr[-1]
@@ -3218,12 +3280,12 @@ def Check_Array(iarr):
       vctrl[3] = vctrl[1]
       vctrl[1] = varray[1]
 
-    #endif int(vctrl[1]) > 1
-
     else:
 
       varray[1] = varray[3]
       return
+
+    #endif int(vctrl[1]) > 1
 
   #endif idx < 0
 
@@ -3232,43 +3294,55 @@ def Check_Array(iarr):
   for ivar in range(nvars):
 
     var = arr[5][ivar]
+    #print("\n",ivar,"\n",var)
     varitems = var[2]
     nitems = len(varitems)
 
+    waritems = []
+
     for k in range(nitems):
-      kdx = k + 1
       ifound = -1
       for i in range(nitems):
         vitem = varitems[i]
-        idx = vitem[0]
-        if idx == kdx:
-          ifound = idx
+        if i == k:
+          ifound = i
           uitem = arr[5][ivar][2][k]
-          arr[5][ivar][2][k] = vitem
-          arr[5][ivar][2][i] = uitem
+          waritems.append(uitem)
           break
         #endif idx == i + 1:
       #endfor i in range(nitems)
-      if ifound == -1:
-        print("\n*** Error in Check_Arrays: Could not sort indices for array\n\n",aname)
-        Quit("*** Aborting waves.py ***")
-      #endif ifound > -1
-    #endfor i in range(nitems)
 
+      if ifound == -1:
+        #print("\n*** Error in Check_Arrays: Could not sort indices for array\n\n",aname)
+        sysprint("Error in Check_Arrays: Could not sort indices for array " +  aname)
+        kstat += 1
+        #Quit("*** Aborting waves.py ***")
+        #sleep(3)
+      #endif ifound > -1
+
+    #endfor k in range(nitems)
+
+    arr[5][ivar][2] = waritems
+
+#    print("Alt:",arro[5][ivar])
+#    print("Neu:",arr[5][ivar])
   #endfor ivar in range(nvars)
 
   #reindex
 
-  for ivar in range(nvars):
-    var = arr[5][ivar]
-    varitems = var[2]
-    nitems = len(varitems)
-    for i in range(nitems):
-      varitems[i][0] = i + 1
-    #endfor i in range(nitems)
-  #endfor ivar in range(nvars)
+#  for ivar in range(nvars):
+#    var = arr[5][ivar]
+#    print("\n",ivar,"\n",var)
+#    varitems = var[2]
+#    nitems = len(varitems)
+#    for i in range(nitems):
+#      varitems[i][0] = i + 1
+#    #endfor i in range(nitems)
+#  #endfor ivar in range(nvars)
 
   # create missing
+
+  #reakpoint()
 
   for ivar in range(nvars):
 
@@ -3312,6 +3386,8 @@ def Check_Array(iarr):
 
   #endfor ivar in range(nvars)
 
+  return kstat
+
 #enddef Check_Array(iarr)
 
 def test():
@@ -3330,7 +3406,7 @@ def AddMenu(nam,moth,tit,items):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
 
   menu = []
 
@@ -3427,7 +3503,7 @@ def setspecvar():
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
 
   for m in range(Nmap+1):
     M = Mapping[m]
@@ -3451,7 +3527,7 @@ def create_variable(varnam,vartype):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
 
   ivar = -1
 
@@ -3507,7 +3583,7 @@ def GetVarNum(var):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
 
   ivar = -1
 
@@ -3590,10 +3666,11 @@ def readwvs():
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
 
 
   Debug = 0
+  Arrays = []
 
   try:
     Fwvs = open(FWVS,'r')
@@ -5040,7 +5117,7 @@ def readwvs():
   #endfor
   Fmap.close()
 
-  print("--- waves.wvs read ---")
+  sysprint("--- waves.wvs read ---")
   #exit("waves.wvs gelesen!")
 
 #  for m in range(Nmenu):
@@ -5097,7 +5174,7 @@ def Icheck_Array_Var(ivar):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
   karr = -1
   for iarr in range(len(Arrays)):
     arr = Arrays[iarr]
@@ -5120,7 +5197,7 @@ def debug(kmenu=None,kitem=None):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
   pass
 #  print("\n\n debug::kmenu,kitem",kmenu,kitem,SMitem[kmenu])
 #  print("\n\n debug::kmenu,kitem",kmenu,kitem)
@@ -5139,21 +5216,114 @@ def writewavein(caller='default'):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
 
   NL = "\n"
   Debug = 0
   #reakpoint()
 
+
+  ArrVars = {}
+
   if kWaveinRead != 0:
 
     shutil.copyfile("wave.in","wave.in.sav")
+
+    #reakpoint()
+    warrbuff = []
+
+    for arr in Arrays:
+
+      #print(arr)
+
+      wbuff = []
+      nvars = arr[3]
+
+      lenarr = int(Variables[arr[2]][1])
+
+      for ivar in range(nvars):
+
+        a5 = arr[5][ivar]
+
+        #print("a5:",a5)
+        vcom = a5[0]
+        varbasename = a5[1]
+        varitems = a5[2]
+        #print(vcom)
+        #print(varbasename)
+        #print(varitems)
+
+        for var in varitems:
+
+          idx = var[0]
+
+          if idx > lenarr:
+            #reakpoint()
+            iv = DictVars[varbasename + "(" + str(idx) + ")"]
+            Wavein[iv][0] = 'SKIP'
+            continue
+          #endif
+
+          val = var[1]
+          typ = var[2]
+          ivar = var[6]
+          vnam = varbasename + "(" + str(idx) + ")"
+          iwin = DictVars[vnam]
+          #print(vnam,Wavein[iwin])
+          win = Wavein[iwin]
+          #print(WaveinO[iwin])
+
+          cwin = '\n'
+          if len(win[7]) > 0: cwin = '!' + win[7] + '\n'
+
+          if typ == 'C':
+            sout = str(win[0]) + str(win[1]) + "='" + str(win[2]) + "' " + str(win[3]) + '\n'
+          elif typ == 'I':
+            sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
+          elif typ == 'R':
+            sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
+          elif typ == 'D':
+            sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
+          elif typ == 'CMPLX':
+            sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
+          elif typ == 'DCMPLX':
+            sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
+          #endif typ == 'C'
+
+          ifound = -1
+
+          for iw in range(len(wbuff)):
+            war = wbuff[iw].split('=')[0].strip()
+            if war == win[1]:
+              wbuff[iw] = sout
+              Wavein[iwin][0] = 'SKIP'
+              ifound = iw
+              break
+            #endif
+          #endfor
+
+          if ifound == -1:
+            #print(sout)
+            #            Wavein[iwin][0] = 'SKIP'
+            wbuff.append(sout)
+            if not win[1] in ArrVars: ArrVars[win[1]] = iwin
+          #endif
+
+        #endfor
+
+      #endfor
+
+      warrbuff.append(wbuff)
+
+    #endfor
 
     fo = open('wave.in','w')
 
 #{update variables in Wavein
     ivar=0
+    #print("writewavein",Nvar)
     while ivar <= Nvar:
+      #print("ivar:",ivar)
       var = Variables[ivar][0]
       ifound = -1
       i = 0
@@ -5184,6 +5354,8 @@ def writewavein(caller='default'):
 
     while iline < Nwavein:
 
+      #if iline >= 3088: breakpoint()
+
       win = Wavein[iline]
 #      if iline > 3130:
 #        print("hallo")
@@ -5192,19 +5364,20 @@ def writewavein(caller='default'):
 #+self,if=trace.
       if Debug != 0 and iline >= 2963:
         print("\n")
-        debug(iline,win)
+        #debug(iline,win)
         print("\n")
       #endif
 #+self.
 
-      if win[0] == 'SKIP':
+      if win[0] == 'SKIP' or win[1] in ArrVars:
         if Debug > 0: print(NL,iline,":",NL,win,NL)
         iline += 1
         continue
       #endif win[0] == 'SKIP'
 
       if karr > -1:
-        if win[0].strip().upper() == '$END': isend = 1
+        if win[0].strip().upper() == '$END':
+          isend = 1
       #endif karr > -1
 
       if isend:
@@ -5223,11 +5396,12 @@ def writewavein(caller='default'):
         nvars = arr[3]
         varis = arr[5]
 
+        #reakpoint()
         wbuff = []
 
         for iv in range(nvars):
 
-          debug(iv)
+          #debug(iv)
 
           var = varis[iv]
           varbasename = var[1]
@@ -5254,6 +5428,7 @@ def writewavein(caller='default'):
               if iwin < 0:
 
                 cline = chblanks + varname + '=' + str(Variables[ivar][1]) + '\n'
+                print([k,cline])
                 wbuff.append([k,cline])
 
               else:
@@ -5279,6 +5454,7 @@ def writewavein(caller='default'):
                   sout = str(win[0]) + str(win[1]) + "=" + str(win[2]) + " " + str(win[3]) + cwin
                 #endif win[5] == 'C'
 
+                #print([k,sout])
                 wbuff.append([k,sout])
 
                 Wavein[iwin][0] = 'SKIP'
@@ -5291,16 +5467,23 @@ def writewavein(caller='default'):
         #endfor iv in range(nvars)
 
         #reakpoint()
+
+        wbuff = warrbuff[iarr]
+        #print(wbuff)
         for i in range(nout):
           wiwrite(fo,' \n')
           for k in range(len(wbuff)):
-            if wbuff[k][0] == i: wiwrite(fo,wbuff[k][1])
+#            if wbuff[k][0] == i: wiwrite(fo,wbuff[k][1])
+            #print(wbuff[k])
+            #wiwrite(fo,wbuff[k][1])
+            wiwrite(fo,wbuff[k])
           #endfor k in range(len(wbuff))
         #endfor i in range(nout)
 
         isend = 0
         karr = -1
         continue
+
       #iendf isend
 
       ivar = -1
@@ -5312,13 +5495,15 @@ def writewavein(caller='default'):
         ivar = GetVarNum(win[1])
         if ivar < 0: Quit("Negative index for variable  found!!")
         var = Variables[ivar]
-        #print("ivar,var:",ivar,var)
 
         iarr = Icheck_Array_Var(ivar)
 
         if iarr > -1:
+          #print("ivar,var:",ivar,var)
+          #reakpoint()
           chblanks = win[0]
-          Check_Array(iarr)
+          kstatarr = Check_Array(iarr)
+          if kstatarr: print(Warnings)
           karro = karr
           karr = iarr
           isend=2
@@ -5419,7 +5604,12 @@ def writewavein(caller='default'):
     #end while iline < Nwavein
 
     fo.close()
-    print("\n --- wave.in written ---\n")
+
+    sysprint(" ")
+    sysprint("--- wave.in written ---")
+    sysprint(" ")
+
+    #reakpoint()
 
 #    checkskip()
     readwavein() # work around for problems with ,,SKIP'' key-word
@@ -5456,31 +5646,6 @@ def _closerunwave():
 
 def runwave(ev=''):
 
-  T_color = 'white'
-  Eb_color = 'blue'
-  F_color = 'black'
-  Veto_color = 'gray'
-  Passiv_color = 'gray'
-  Bg_color = 'yellow'
-  B_color = 'blue'
-  Select_color = 'magenta'
-  Select_color = 'cyan'
-
-  Select_color = 'red'
-  Deselect_color = 'blue'
-
-  Fgcol = 'black'
-  Bgcol = 'blue'
-  Afgcol = 'yellow'
-  Abgcol = 'blue'
-  Hlcol = 'yellow'
-  Hlbcol = 'red'
-  Vfgcol = 'gray'
-  Vbgcol = 'blue'
-
-
-  global WinRun
-
 
 
   global Wdirs, Wfiles, Wfile, Wcode, Wrun \
@@ -5506,7 +5671,7 @@ def runwave(ev=''):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
 #+seq,waveplotinc.
 
   #global Myfont, Wmaster
@@ -5524,10 +5689,8 @@ def runwave(ev=''):
 
   #reakpoint()
 
-  #print("runwave:",ev,kWaveinRead)
   if ev != 'RECOVER' and kWaveinRead !=0:
     writewavein('runwave')
-  #endif kWaveinRead !=0:
 
   WAVECom=''
 
@@ -5560,160 +5723,10 @@ def runwave(ev=''):
     Fwvs.close()
   #endif not WAVECom
 
-  istat = -2
-  global WinProc
-  WinProc = -1
-  global WaveStop
-  WaveStop = 0
-
-  pwd = os.getcwd()
-
-  if fexists(pwd + Sepp + WAVECom):
-    WAVECom = pwd + Sepp + WAVECom
-
-  try:
-    WinProc = subprocess.Popen(WAVECom)
-  except:
-    istat = -1
-  #endtry
-
-  if WinProc != -1:
-
-    WinRun = Toplevel()
-    WinRun.attributes('-topmost', 1)
-
-    #    fk = Frame(WinRun)
-    #    lk = Label(fk,text='selection',font=Myfont)
-    #    lk.pack(side=LEFT)
-
-    #    Ekzon = Entry(fk,width=3,font=Myfont)
-    #    Ekzon.insert(2,Kzone)
-    #    Ekzon.pack(fill=X,side=RIGHT)
-
-    #    fk.pack(fill=BOTH)
-
-    #    cbClear= Checkbutton(WinRun,text="Same canvas",  onvalue=1,
-    #                         offvalue=0, variable=IsameCanvas).pack()
-
-    text = "Starting WAVE, \ni.e. executing:\n" + WAVECom
-
-    msg = Message(WinRun,bg=Bg_color, font=('arial,18'), width=100,text = text)
-    msg.pack()
-
-    bClose = Button(WinRun,text='Cancel',command=_closerunwave).pack()
-
-    #  wid,h,x,y = getgeo()
-    #  sgeo = '+' + str(x+wid//3) + '+' + str(y+h-170)
-    #  WinRun.geometry(sgeo)
-
-    Wmaster.wait_window(WinRun)
-
-    #  print("\nStarting WAVE, i.e. executing:\n",WAVECom,"\n")
-
-    while istat == -2 and WaveStop == 0:
-
-      sleep(1)
-      fstat = open("wave.status",'r')
-      ist = int(fstat.readline().strip())
-      fstat.close()
-      if ist == 0: istat = 0
-
-      #endif
-
-  #endif WinProc
-
-  if WaveStop:
-    print("*** Run of WAVE terminated by user\n***")
-  elif istat:
-    print("*** Could not run WAVE, please check command\n",WAVECom,"\nand waves.wvs\n***")
-  else:
-    try: Mmenu_gray('black')
-    except: pass
-    mhb_to_pylist()
-    try: Mmenu_gray()
-    except: pass
-  #endif
-
-#enddef runwave(ev)
-
-def runwaveold(ev=''):
-
-
-
-  global Wdirs, Wfiles, Wfile, Wcode, Wrun \
-  ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
-  ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
-  ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
-  ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
-  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
-  ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
-  ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
-  ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
-  global IzCut,IyCut
-
-  global \
-  Wave, Root, WaveOut, Editor, WinGeo, \
-  Debug,FWAVEIN,FWVS,Wavein,WaveinO,Wmenu,Mapping,MenuVeto,MenuAllVeto,NMenuAllVeto,\
-  WAVECom, ROOTCom, EWOUTCom, EDICom, MenuActive, Nmenuactive, \
-  MappingVeto,Veto,InvVeto,Variables,Arrays,Specvar,Trigger,Calc,Help,NHelp,Nmenu,\
-  Nmenuveto,NmenuOld,Mother,MenuMother,MenuOld,Daughter,IMother,Nveto,\
-  Ninvveto,Nmap,Nvar,Iarr,Narr,Ntrigger,Ncalc,NULL,ONE,MONE,SNULL,SONE,SMONE,Lastvar,\
-  Nwavein,kWaveinRead, KWAVES,MMitem,Nmitem,Kmitem,Imenu,Ipmenu,\
-  Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
-  VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
-  I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
-#+seq,waveplotinc.
-
-  #global Myfont, Wmaster
-  breakpoint()
-
-  Wnfrq = 0
-  Wispe = 0
-  Wibun = 0
-  Wisto = 0
-  Wbeta = 0
-  Wibri = 0
-  Wifol = 0
-  Wiefo = 0
-  Wipin = 0
-
-  if ev != 'RECOVER' and kWaveinRead !=0:
-    writewavein('runwave')
-
-  print("\nStarting WAVE, i.e. executing:\n",WAVECom,"\n")
-
-  WAVECom=''
-
-  if not WAVECom:
-
-    Fwvs = open(FWVS,'r')
-
-    nline = 0
-    for line in Fwvs:
-
-      if line == '$EOF': break
-
-      nline += 1
-
-      line = line.strip()
-      c = list(line)
-
-      if len(line) > 0 and c[0] != '*':
-        if nline == 1: WAVECom = line
-        elif nline == 2: ROOTCom = line
-        elif nline == 3: EWOUTCom = line
-        elif nline == 4: EDICom = line
-        elif nline == 5:
-          WinDef = line
-          break
-      #endif len(line) > 0 and c[0] != '*'
-
-    #endfor line in Fwvs
-
-    Fwvs.close()
-  #endif not WAVECom
+  sysprint(" ")
+  sysprint("Starting WAVE, i.e. executing:")
+  sysprint(WAVECom)
+  sysprint(" ")
 
   istat = os.system(WAVECom)
 
@@ -5726,6 +5739,7 @@ def runwaveold(ev=''):
     try: Mmenu_gray()
     except: pass
   #endif
+
 #enddef runwave(ev)
 
 def stopwave():
@@ -5760,7 +5774,7 @@ def waveplot(ev):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
 
   if not WAVECom:
 
@@ -5805,7 +5819,7 @@ def HelpText(kmenu):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
 
   MSG = Toplevel()
 
@@ -5978,7 +5992,7 @@ def Calculate():
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
 
 
   #debugcalc()
@@ -6131,7 +6145,7 @@ def CheckVetos():
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
   i=0
   while i<=Nveto:
 
@@ -6352,7 +6366,7 @@ def CheckMapping(kmap=-1):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
 
   for mm in range(Nmap+1):
 
@@ -6424,7 +6438,7 @@ def CheckAll(kmenu,kitem,kvar):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
 
 # Checks triggers, i.e. itrig set, and sets variables of mappings/bondings.
 # Then Calculate(), CheckVetos(), CheckButtons() are called.
@@ -6562,7 +6576,7 @@ def GetFocusWidget(kmenu):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
   widget = None
   if kmenu >= 0 and kmenu < len(Pmenu):
     widget = Pmenu[kmenu].focus_get()
@@ -6580,7 +6594,7 @@ def CheckButtons():
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
   global \
   T_color,Eb_color,F_color,Veto_color,Passiv_color,Bg_color,B_color,\
   Select_color,Select_color,Select_color,Deselect_color, \
@@ -6737,7 +6751,7 @@ def FocusIn(event,kmenu,kitem,kvar):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
   global \
   T_color,Eb_color,F_color,Veto_color,Passiv_color,Bg_color,B_color,\
   Select_color,Select_color,Select_color,Deselect_color, \
@@ -6878,7 +6892,7 @@ def noFocusInArray(event,kmenu,kitem,kvar):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
   global \
   T_color,Eb_color,F_color,Veto_color,Passiv_color,Bg_color,B_color,\
   Select_color,Select_color,Select_color,Deselect_color, \
@@ -6902,7 +6916,7 @@ def FocusOut(event,kmenu,kitem,kvar):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
   global \
   T_color,Eb_color,F_color,Veto_color,Passiv_color,Bg_color,B_color,\
   Select_color,Select_color,Select_color,Deselect_color, \
