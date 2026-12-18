@@ -1657,6 +1657,11 @@ def debug(kmenu=None,kitem=None):
 #  print("\n\n debug::kmenu,kitem",kmenu,kitem,SMitem[kmenu])
 #  print("\n\n debug::kmenu,kitem",kmenu,kitem)
 #enddef debug(kmenu,kitem)
+def sysprint(cline):
+    # For unknown resents the print buffer is not flush before system calls. This is a workaround.
+    scom = "echo " + cline.strip()
+    istat = os.system(scom)
+#enddef sysprint(cline)
 
 def startgui(): print("Suggestion: Preceed to pmenu()")
 def start(): print("Suggestion: Preceed to startgui()")

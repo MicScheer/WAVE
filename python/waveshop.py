@@ -1,10 +1,3 @@
-import functools
-
-def sysprint(cline):
-  # For unknown resents the print buffer is not flush before system calls. This is a workaround.
-  scom = "echo " + cline.strip()
-  istat = os.system(scom)
-
 global WavesMode
 WavesMode = 'WSHOP'
 
@@ -28197,6 +28190,12 @@ def xstm(): set_x_stat('-')
 def ystp(): set_y_stat('+')
 def ystm(): set_y_stat('-')
 #end of m_hbook in waveplot
+
+def sysprint(cline):
+    # For unknown resents the print buffer is not flush before system calls. This is a workaround.
+    scom = "echo " + cline.strip()
+    istat = os.system(scom)
+#enddef sysprint(cline)
 
 global Ical
 Ical = 0
