@@ -49,8 +49,9 @@
 #import os
 #os.system("echo '*** WI' && pwd && sleep 3")
 
-global WavesMode
+global WavesMode, Wmhb
 WavesMode = 'WAVES'
+Wmhb = 0
 
 #!/usr/bin/env python
 
@@ -613,7 +614,8 @@ Ninvveto,Nmap,Nvar,Iarr,Narr,Ntrigger,Ncalc,NULL,ONE,MONE,SNULL,SONE,SMONE,Lastv
 Nwavein,kWaveinRead, KWAVES,MMitem,Nmitem,Kmitem,Imenu,Ipmenu,\
 Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
 VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
-I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, ClearCanvas
+I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, ClearCanvas,DictVars, \
+Warnings
 # +PATCH,//WAVES/PYTHON
 # +KEEP,statusglobal,T=PYTHON.
 global Istatus, WarningText, ErrorText, Gdebug, Platform, System, Uname
@@ -2498,7 +2500,7 @@ def debug(kmenu=None,kitem=None):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
   pass
 #  print("\n\n debug::kmenu,kitem",kmenu,kitem,SMitem[kmenu])
 #  print("\n\n debug::kmenu,kitem",kmenu,kitem)
@@ -41654,9 +41656,10 @@ def Mmenu_gray(fgcol='gray'):
   mMeriden, mBrill, mFlux, mStok, mPola, mMeri, mDist, mDistStokes, mDistPola,\
   mDistMeri, mDistPower, mEsel, mBunch, mBunchSpec, mBunchPhaseSpace, mBunchDist
 
-  if not Wfile:
+  #reakpoint()
+  if not Wfile or Wmhb != 0:
     for i in range(1,Mmenu.index('end')+1):
-      if i>1: return
+      #if i>1: return
       try:
         Mmenu.entryconfig(i,foreground=fgcol)
       except: pass

@@ -48123,7 +48123,7 @@ def runwave(ev=''):
 
   if istat:
     print("*** Could not run WAVE, please check command\n",WAVECom,"\nand waves.wvs\n***")
-  else:
+  elif WavesMode != 'WAVES':
     try: Mmenu_gray('black')
     except: pass
     mhb_to_pylist()
