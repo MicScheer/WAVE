@@ -17914,8 +17914,6 @@ def runwave(ev=''):
   Wiefo = 0
   Wipin = 0
 
-  #reakpoint()
-
   if ev != 'RECOVER' and kWaveinRead !=0:
     writewavein('runwave')
 
@@ -17949,6 +17947,32 @@ def runwave(ev=''):
 
     Fwvs.close()
   #endif not WAVECom
+
+  #reakpoint()
+
+  try:
+
+    cwd = os.getcwd()
+    whichwave = shutil.which(WAVECom)
+
+    words = whichwave.split(Sepp)[:-1]
+    wpath = ''
+    for iw in range(len(words)):
+      w = words[iw]
+      if w == '': continue
+      #print(iw,w)
+      wpath += Sepp + w
+    #endfor
+
+    if cwd != wpath:
+      wc = cwd + Sepp + WAVECom
+      whichwave = shutil.which(wc)
+      if whichwave == wc:
+        WAVECom = wc
+      #endif
+    #endif
+
+  except: pass
 
   sysprint(" ")
   sysprint("Starting WAVE, i.e. executing:")
