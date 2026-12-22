@@ -1,4 +1,5 @@
-*CMZ :          12/09/2026  07.20.44  by  Michael Scheer
+*CMZ :          22/12/2026  17.25.06  by  Michael Scheer
+*CMZ :  4.03/00 12/09/2026  07.20.44  by  Michael Scheer
 *CMZ :  4.01/07 30/09/2024  14.51.49  by  Michael Scheer
 *CMZ :  4.01/04 14/11/2023  11.33.48  by  Michael Scheer
 *CMZ :  4.01/03 02/06/2023  08.38.01  by  Michael Scheer
@@ -157,15 +158,16 @@ c     &  yp2zp2ia,
       DOUBLE PRECISION BET1NO,XRPHI,YRPHI,ZRPHI,speck
 
       double precision fillb(29)
+      double precision aperw2,aperh2,apx,apv,aph
 
-      INTEGER INSIDE
+      INTEGER INSIDE,jpin
       INTEGER ISOUR,IOBSV,kfreq,JFREQ,IZAEHL,NZAEHL,IX10,I,ICAL,ICOMP
       INTEGER*8
      &  NZAEHL10,MZAEHL,kzaehl,iizaehl,ir1,ir2
       INTEGER ICSPL,IROI,II,IZTOTS,IWARNBET1N,LSTEP,
      &  MCOUNT,NCOUNT,NCOUNT10,N10,ICOUNT,
      &  jobsv,nelec,norad,iwarnwi,jliob,jliobfr,jobfr,
-     &  jvelofield,nfrq,ith,kungfo
+     &  jvelofield,nfrq,ith,kungfo,iaper
 
       INTEGER NTUPP,IC
       PARAMETER (NTUPP=38)
@@ -183,6 +185,13 @@ c     &  yp2zp2ia,
       DATA IWARNBET1N/0/
 
       save ical
+
+      aperw2=aperwid/2.0d0
+      aperh2=aperhig/2.0d0
+
+c16.11.2026
+      bunnor=1.0d0
+      sqnbunch=1.0d0
 
       allocate(frq(nfreq))
       allocate(kinside(nobsvrphi),linside(nobsvrphi),iinside(nobsvrphi),
@@ -259,8 +268,10 @@ c     &  yp2zp2ia,
         nphsp=nbunch
         nelec=neinbunch*nphsp
 
+!OBSOLETE
 c Flux density is normalized to number of electrons per bunch or bunch charge
 c and dmycurr. The field is normalized such, that flux dens = ABS(field)**2
+
         if (ibunch.ne.0.and.bunchcharge.ne.0.0d0) then
           sqnbunch=nbunch
           sqnphsp=sqrt(bunchcharge/echarge1)
@@ -271,6 +282,12 @@ c and dmycurr. The field is normalized such, that flux dens = ABS(field)**2
           sqnbunch=nbunch
           sqnphsp=sqrt(dble(neinbunch))
           bunnor=1.0d0/nbunch
+        endif
+
+        !16.11.2026
+        if(jpin.eq.3) then
+          bunnor=1.0d0
+          nphsp=1
         endif
 
         if (ibunphase.eq.0) then
@@ -957,7 +974,25 @@ C--- LOOP OVER ALL FREQUENCES
             EXPOM=EXPOM2P0(1,kfreq)
           ENDIF   !ifreq2p
 
-          IF (X2.GE.XIANF.AND.X2.LE.XIEND) THEN
+          apx=aperx-x2
+          iaper=1
+          if (apx.ge.0.0d0) then
+            apv=y2+(obsv(2,iobsv)-y2)/(obsv(1,iobsv)-x2)*apx
+            aph=z2+(obsv(3,iobsv)-z2)/(obsv(1,iobsv)-x2)*apx
+            if (
+     &          apv.gt.apery+aperh2
+     &          .or.
+     &          apv.lt.apery-aperh2
+     &          .or.
+     &          aph.gt.aperz+aperw2
+     &          .or.
+     &          aph.lt.aperz-aperw2
+     &          ) THEN
+              iaper=0
+            endif
+          endif
+
+          IF (X2.GE.XIANF.AND.X2.LE.XIEND.and.iaper.eq.1) THEN
 
             SPECPOWRPHI(jliob)=SPECPOWRPHI(jliob)+RARG(5)*DT
 

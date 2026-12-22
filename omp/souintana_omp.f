@@ -1,4 +1,4 @@
-*CMZ :          17/11/2026  13.31.03  by  Michael Scheer
+*CMZ :          22/12/2026  17.36.32  by  Michael Scheer
 *CMZ :  4.03/00 12/09/2026  07.21.18  by  Michael Scheer
 *CMZ :  4.02/01 24/11/2025  18.18.04  by  Michael Scheer
 *CMZ :  4.02/00 12/08/2025  12.29.42  by  Michael Scheer
@@ -151,6 +151,7 @@ c      COMPLEX*16 ZIOM,ZI,ZIDOM,ZONE,ZICR1,ZIC
      &  ,DMODU,DMODU0,DDMODU,AX,AY,AZ,AX0,AY0,AZ0,bx0,by0,bz0,bxc,byc,bzc
 
       double precision apz(nfreq),azc(nfreq),azs(nfreq)
+      double precision aperw2,aperh2,apx,apv,aph
 
       DOUBLE PRECISION T0,T1,T2,TENDSOU,X0,X1,X2,X10,Y1,Y2,Z1,Z2,R0
      &  ,T,DT,DT2,DT0,halfstep,VXP,VYP,VZP,TENDSOU1,specnor_si,affenor
@@ -197,7 +198,7 @@ c     &  ,ef(3),bf(3)
       INTEGER IINSIDE,JINSIDE,INSIDE,iw2(2),ifail,insideo
       INTEGER ISOUR,isourold,IOBSV,kfreq,JFREQ,IZAEHL,NZAEHL,I,ICAL,ICOMP
       INTEGER ICSPL,IROI,II,IZTOTS,LSTEP,IR1,IR2
-      integer job,jfrob,norad,iwarnwi,kfrob,jliobfr,jliob,jobfr
+      integer job,jfrob,norad,iwarnwi,kfrob,jliobfr,jliob,jobfr,iaper
 
       INTEGER IC,kgenpho
 
@@ -234,6 +235,8 @@ c16.11.2026{
       bunnor=1.0d0/nbunch
 c16.11.2026}
 
+      aperw2=aperwid/2.0d0
+      aperh2=aperhig/2.0d0
 
       insideo=inside
 
@@ -1154,7 +1157,27 @@ C--- LOOP OVER ALL FREQUENCES
         !all util_break
         !expom=exp(zidom*)
 
-        IF (X2.GE.XIANF.AND.X2.LE.XIEND) THEN
+        apx=aperx-x2
+        iaper=1
+        if (apx.ge.0.0d0) then
+          apv=y2+(obsv(2,iobsv)-y2)/(obsv(1,iobsv)-x2)*apx
+          aph=z2+(obsv(3,iobsv)-z2)/(obsv(1,iobsv)-x2)*apx
+          if (
+     &        apv.gt.apery+aperh2
+     &        .or.
+     &        apv.lt.apery-aperh2
+     &        .or.
+     &        aph.gt.aperz+aperw2
+     &        .or.
+     &        aph.lt.aperz-aperw2
+     &        ) THEN
+            iaper=0
+          endif
+        endif
+
+        daff=(0.0d0,0.0d0)
+
+        IF (X2.GE.XIANF.AND.X2.LE.XIEND.and.iaper.eq.1) then
 
           IF (ECMAXS.LT.BS) ECMAXS=BS
 
@@ -1301,7 +1324,7 @@ c                rnz=ef(1)*bf(2)-ef(2)*bf(1)
             dexpbunch=phexp(kfreq)
           endif
 
-          IF (X2.GE.XIANF.AND.X2.LE.XIEND) THEN
+          IF (X2.GE.XIANF.AND.X2.LE.XIEND.and.iaper.eq.1) THEN
 
             EXPOMV2=1.0D0/BET1N/OM*EXPOM*(ZONE-DEXPOMPH)
 
@@ -1322,7 +1345,7 @@ c            baff(3)=conjg(rnx*daff(2)-rny*daff(1))
           !baff(2)=dcmplx(rnz*dreal(daff(1))-rny*dreal(daff(3)),0.0d0)
           !baff(3)=dcmplx(rnx*dreal(daff(2))-rnx*dreal(daff(1)),0.0d0)
 
-            affe(4:6,kfrob)=affe(4:6,kfrob)+baff(1:3)/clight1
+          affe(4:6,kfrob)=affe(4:6,kfrob)+baff(1:3)/clight1
 
           ENDIF !XIEND
 

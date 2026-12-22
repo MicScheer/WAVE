@@ -2342,14 +2342,12 @@
       ISOUREXT=0  ! program extends source by ISOUREXT points
             ! to check if neighbouring sources overlap and
             ! should be treated as coherent source
-                      ! ISOUREXT.LT.0 means to ignored occured errors
-                      ! due to overlapping sources
+            ! ISOUREXT.LT.0 means to ignored occured errors
+            ! due to overlapping sources
 
-
-      ! The following aperture works only for old version (ISPECMODE=3)
       APERX=-9999.   ! x-position of aperture, -9999. means equal to PINCEN(1)
-      APERY=0. ! y-position of aperture
-      APERZ=0.0   ! z-position of aperture
+      APERY=0.0      ! y-position of aperture
+      APERZ=0.0      ! z-position of aperture
 
       APERWID=1.0d30  ! full width of aperture
       APERHIG=1.0d30  ! full hight of aperture
