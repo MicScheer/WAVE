@@ -3457,11 +3457,12 @@
             VYDIP(1)=0.0   ! velocity vector of electron at source (a.u)
             VZDIP(1)=0.0   ! velocity vector of electron at source (a.u)
 
+            ! Aperture is a tilted thick pinhole
             APERTHICK=0.0  ! thickness of aperture pinhole [m]
-            APERHANG=0.0   ! horizontal angle of aperture pinhole [rad]
-            APERVANG=0.0   ! vertical angle of aperture pinhole [rad]
+            APERHANG=0.0   ! horizontal tilt angle of aperture pinhole [rad]
+            APERVANG=0.0   ! vertical tilt angle of aperture pinhole [rad]
                            ! option is only valid for small angles, i.e.
-               ! cos(x) approximatly 1
+                           ! cos(x) approximatly 1
 
             $END
 

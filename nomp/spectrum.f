@@ -1,4 +1,4 @@
-*CMZ :          27/11/2026  10.16.07  by  Michael Scheer
+*CMZ :          23/12/2026  11.06.02  by  Michael Scheer
 *CMZ :  4.03/00 08/09/2026  12.41.08  by  Michael Scheer
 *CMZ :  4.02/01 17/08/2026  10.54.29  by  Michael Scheer
 *CMZ :  4.02/00 27/08/2025  15.28.58  by  Michael Scheer
@@ -163,7 +163,7 @@
 *CMZ : 00.00/00 28/04/94  16.11.39  by  Michael Scheer
 *-- Author : Michael Scheer
       SUBROUTINE SPECTRUM
-*KEEP,GPLHINT.
+*KEEP,gplhint.
 !******************************************************************************
 !
 !      Copyright 2013 Helmholtz-Zentrum Berlin (HZB)
@@ -758,6 +758,14 @@ C---  SOURCES OF LIGHT. SOURCES ARE READ OR DEFINED BY COLLIMATOR
        ELSE IF (ISPECDIP.GT.0) THEN
          NSOURCE=NDIP
        ENDIF
+
+       if (nsource.gt.1.and.IGENPHO.ne.0) then
+         write(6,*) "*** Warning: More then one source. This is not compatible with IGENPHO not zero"
+         write(6,*) "*** IGENPHO is set to zero!"
+         write(LUNGFO,*) "*** Warning: More then one source. This is not compatible with IGENPHO not zero"
+         write(LUNGFO,*) "*** IGENPHO is set to zero!"
+         IGENPHO=0
+       endif
 
        if (nsource.gt.1.and.ibrill.ne.0) then
          write(6,*) "*** Warning: More then one source. This is not compatible with IBRILL=1"
@@ -1354,13 +1362,17 @@ c          CALL UTIL_WAIT_1
                 CALL SOUINTALL(ISOUR)
               else
 
-                if (ibunch.ne.0) then
-                  allocate(photons_u(nbunch*9*nfreq),propweights_u(nbunch*nfreq+1),
-     &              electrons_u(nbunch*5))
-                else
-                  allocate(photons_u(nobsv*9*nfreq),propweights_u(nobsv*nfreq+1),electrons_u(5))
+                if (igenpho.ne.0) then
+                  if (ibunch.ne.0) then
+                    allocate(photons_u(nbunch*9*nfreq),propweights_u(nbunch*nfreq+1),
+     &                electrons_u(nbunch*5))
+                  else
+                    allocate(photons_u(nobsv*9*nfreq),propweights_u(nobsv*nfreq+1),electrons_u(5))
+                  endif
                 endif
+
                 igenphoo=igenpho_u
+
                 if (icluster.gt.0) then
                   igenpho_u=0
                   ibunch=0

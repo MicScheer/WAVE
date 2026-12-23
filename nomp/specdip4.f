@@ -1,3 +1,4 @@
+*CMZ :          23/12/2026  12.19.49  by  Michael Scheer
 *CMZ :  4.01/07 29/10/2024  15.06.12  by  Michael Scheer
 *CMZ :  4.01/03 12/06/2023  11.28.30  by  Michael Scheer
 *CMZ :  3.08/01 02/04/2019  15.33.15  by  Michael Scheer
@@ -97,19 +98,22 @@ C--- FILL ARRAY SPEC WITH DIPOL SPECTRUM FUNCTION
       DOUBLE PRECISION DX2,DZY2,EPS(6),DRRED,ANS,OM,
      &  APERANG,APERV(3),APERCORR,
      &  RXX,RYY,RZZ,RRN,RRR,
-     &  GAMMA,speck
+     &  GAMMA,speck,aperh2,aperw2,apx,aph,apv
 
       REAL STOK1,STOK2,STOK3,STOK4
 
       COMPLEX*16 APOL,AFREQ(3),EXPOM
       COMPLEX*8 APOLH,APOLR,APOLL,APOL45
 
-      integer :: ical=0
+      integer :: ical=0,iaper
       save ical
 
       DATA JX10/0/
 
       CALL date_and_time(dtday,dttime,dtzone,idatetime)
+
+      APERW2=APERWID/2.0D0
+      APERH2=APERHIG/2.0D0
 
       WRITE(6,*)
       WRITE(6,*)' Starting spectrum calculations according to SCHWINGER: '
@@ -288,9 +292,34 @@ C--- FILL ARRAY SPEC WITH DIPOL SPECTRUM FUNCTION
               IOBFR=IOBSV+NOBSV*(IFREQ-1)
 
               IF (XT.GE.XIANF.AND.XT.LE.XIEND) THEN
-                speck=
-     &            DFDTDP(Y,PSI,GAMMA,DMYCUR,BANWID,PAR,PER,POWR)/RR
-     &            *APERCORR
+
+                apx=aperx-xt
+                iaper=1
+
+                if (apx.ge.0.0d0) then
+                  apv=yt+(obsv(2,iobsv)-yt)/(obsv(1,iobsv)-xt)*apx
+                  aph=zt+(obsv(3,iobsv)-zt)/(obsv(1,iobsv)-xt)*apx
+                  if (
+     &                apv.gt.apery+aperh2
+     &                .or.
+     &                apv.lt.apery-aperh2
+     &                .or.
+     &                aph.gt.aperz+aperw2
+     &                .or.
+     &                aph.lt.aperz-aperw2
+     &                ) THEN
+                    iaper=0
+                  endif
+                endif
+
+                if (iaper.eq.1) then
+                  speck=
+     &              DFDTDP(Y,PSI,GAMMA,DMYCUR,BANWID,PAR,PER,POWR)/RR
+     &              *APERCORR
+                else
+                  spec=0.0d0
+                endif
+
                 IF (SPECCUT.NE.0.D0.AND.Y.GT.SPECCUT) THEN
                   speck=0.0d0
                   PAR=0.D0
@@ -300,7 +329,12 @@ C--- FILL ARRAY SPEC WITH DIPOL SPECTRUM FUNCTION
 
                 SPEC(ILIOBFR)=SPEC(ILIOBFR)+speck
 
-                speck=POWR/RHODIP(1)/RR*APERCORR
+                if (iaper.eq.1) then
+                  speck=POWR/RHODIP(1)/RR*APERCORR
+                else
+                  speck=0.0d0
+                endif
+
                 SPECPOW(ISOUR+NSOURCE*(IOBSV-1))=
      &            SPECPOW(ISOUR+NSOURCE*(IOBSV-1))+speck
 
@@ -352,11 +386,15 @@ C ans is actually reduce by 1.0 to avoid large overall phase
 
                 ENDIF !IPIN
 
-                AFREQ(1)=(0.D0,0.D0)
-                AFREQ(2)=afreq(2)+DCMPLX(0.D0,-SQRT(PER/RR/SPECNOR))*EXPOM
-     &            *APERCORR
-                AFREQ(3)=afreq(3)+DCMPLX(SQRT(PAR/RR/SPECNOR),0.D0)*EXPOM*SIGN(1.D0,PSI)
-     &            *APERCORR
+                if (iaper.eq.1) then
+                  AFREQ(1)=(0.0D0,0.0D0)
+                  AFREQ(2)=afreq(2)+DCMPLX(0.D0,-SQRT(PER/RR/SPECNOR))*EXPOM
+     &              *APERCORR
+                  AFREQ(3)=afreq(3)+DCMPLX(SQRT(PAR/RR/SPECNOR),0.D0)*EXPOM*SIGN(1.D0,PSI)
+     &              *APERCORR
+                else
+                  AFREQ=(0.0D0,0.0D0)
+                endif
 
                 IF (IWARNOB.EQ.0.AND.OBANGMN.GT.WGWINFC/GAMMA) THEN
                   WRITE(LUNGFO,*)'*** WARNING IN SPECDIPA:'

@@ -1,3 +1,4 @@
+*CMZ :          23/12/2026  12.19.49  by  Michael Scheer
 *CMZ :  4.01/07 29/10/2024  16.38.36  by  Michael Scheer
 *CMZ :  4.01/03 12/06/2023  11.29.13  by  Michael Scheer
 *CMZ :  4.00/17 04/10/2022  08.10.22  by  Michael Scheer
@@ -124,7 +125,7 @@ C--- FILL ARRAY SPEC WITH DIPOL SPECTRUM FUNCTION
 *KEND.
 
       INTEGER ISOUR,IFREQ,IOBSV,ISPLN,ITANG,I,IC,JC,IFAIL,J,JDX10,JX10,IX10
-     &  ,IWARN,IEPS,IWARNOB,iout
+     &  ,IWARN,IEPS,IWARNOB,iout,iaper
 
       DOUBLE PRECISION T,XT,YT,ZT,VXT,VYT,VZT,VXP,VYP,VZP,BS
       DOUBLE PRECISION RX,RY,RZ,RR3,RR,PSI,DFDTDP,PAR,PER,POWR,OBANG,OBANGMN
@@ -137,7 +138,7 @@ C--- FILL ARRAY SPEC WITH DIPOL SPECTRUM FUNCTION
      &  RXX,RYY,RZZ,RRN,RRR,
      &  GAMMA
 
-      REAL*8 STOK1,STOK2,STOK3,STOK4
+      REAL*8 STOK1,STOK2,STOK3,STOK4,aperh2,aperw2,apx,aph,apv
 
       COMPLEX*16 APOL,AFREQ(3),EXPOM
       COMPLEX*16 APOLH,APOLR,APOLL,APOL45
@@ -159,6 +160,9 @@ C--- FILL ARRAY SPEC WITH DIPOL SPECTRUM FUNCTION
       endif
 
       CALL date_and_time(dtday,dttime,dtzone,idatetime)
+
+      APERW2=APERWID/2.0D0
+      APERH2=APERHIG/2.0D0
 
       if (ispecdip.ne.0) then
         WRITE(6,*)
@@ -694,9 +698,32 @@ c          ENDIF !ICBRILL
 
             IF (XT.GE.XIANF.AND.XT.LE.XIEND) THEN
 
-              SPEC(ILIOBFR)=
-     &          DFDTDP(Y,PSI,GAMMA,DMYCUR,BANWID,PAR,PER,POWR)/RR
-     &          *APERCORR
+              apx=aperx-xt
+              iaper=1
+
+              if (apx.ge.0.0d0) then
+                apv=yt+(obsv(2,iobsv)-yt)/(obsv(1,iobsv)-xt)*apx
+                aph=zt+(obsv(3,iobsv)-zt)/(obsv(1,iobsv)-xt)*apx
+                if (
+     &              apv.gt.apery+aperh2
+     &              .or.
+     &              apv.lt.apery-aperh2
+     &              .or.
+     &              aph.gt.aperz+aperw2
+     &              .or.
+     &              aph.lt.aperz-aperw2
+     &              ) THEN
+                  iaper=0
+                endif
+              endif
+
+              if (iaper.eq.1) then
+                SPEC(ILIOBFR)=
+     &            DFDTDP(Y,PSI,GAMMA,DMYCUR,BANWID,PAR,PER,POWR)/RR
+     &            *APERCORR
+              else
+                SPEC(ILIOBFR)=0.0d0
+              endif
 
               IF (SPECCUT.NE.0.D0.AND.Y.GT.SPECCUT.or.iout.ne.0) THEN
                 SPEC(ILIOBFR)=0.D0
@@ -705,12 +732,17 @@ c          ENDIF !ICBRILL
                 powr=0.0d0
               ENDIF   !SPECCUT
 
-              SPECPOW(ISOUR+NSOURCE*(IOBSV-1))=POWR/RHODIP(1)/RR
-     &          *APERCORR
+              if (iaper.eq.1) then
+                SPECPOW(ISOUR+NSOURCE*(IOBSV-1))=POWR/RHODIP(1)/RR
+     &            *APERCORR
+              else
+                SPECPOW(ISOUR+NSOURCE*(IOBSV-1))=0.0d0
+              endif
 
               EXPOM=(1.D0,0.D0)
 
               IF (IPIN.NE.0) THEN
+
                 DX2=RX*RX
                 DZY2=RZ*RZ+RY*RY
                 OM=FREQ(IFREQ)/(HBAREV1*CLIGHT1)
@@ -756,55 +788,60 @@ C ans is actually reduce by 1.0 to avoid large overall phase
 
               ENDIF !IPIN
 
-              AFREQ(1)=(0.D0,0.D0)
-              AFREQ(2)=DCMPLX(0.D0,-SQRT(PER/RR/SPECNOR))*EXPOM
-     &          *APERCORR
-              AFREQ(3)=DCMPLX(SQRT(PAR/RR/SPECNOR),0.D0)*EXPOM*SIGN(1.D0,PSI)
-     &          *APERCORR
+             if (iaper.eq.1) then
+               AFREQ(1)=(0.0D0,0.0D0)
+               AFREQ(2)=DCMPLX(0.D0,-SQRT(PER/RR/SPECNOR))*EXPOM
+     &           *APERCORR
+               AFREQ(3)=DCMPLX(SQRT(PAR/RR/SPECNOR),0.D0)*EXPOM*SIGN(1.D0,PSI)
+     &           *APERCORR
+             else
+               AFREQ=(0.0D0,0.0D0)
+             endif
 
-              IF (IWARNOB.EQ.0.AND.OBANGMN.GT.WGWINFC/GAMMA) THEN
-                WRITE(LUNGFO,*)'*** WARNING IN SPECDIPA:'
-                WRITE(LUNGFO,*)'problems finding tangent point'
-                WRITE(LUNGFO,*)'source number ',ISOUR
-                WRITE(LUNGFO,*)'observ. point ',sngl(obsv(1:3,iobsv))
-                WRITE(LUNGFO,*)
-     &            'maybe low WBL0CUT or WGWINFC in namelist COLLIN causes problems'
-                WRITE(LUNGFO,*)
-     &            '... or turn option IWIGGLER off and tune parameters'
-                WRITE(LUNGFO,*)
-     &            'ISPECDIP, WBL0CUT ... by hand'
-                WRITE(LUNGFO,*)
-                WRITE(LUNGFO,*)' *** Photon flux set to zero! ***'
-                WRITE(LUNGFO,*)
-                WRITE(6,*)'*** WARNING IN SPECDIPA:'
-                WRITE(6,*)'problems finding tangent point'
-                WRITE(6,*)'observ. point ',sngl(obsv(1:3,iobsv))
-                WRITE(6,*)'source number ',ISOUR
-                WRITE(6,*)
-     &            'maybe low WBL0CUT or WGWINFC in namelist COLLIN causes problems'
-                WRITE(6,*)
-     &            '... or turn option IWIGGLER off and tune parameters'
-                WRITE(6,*)
-     &            'ISPECDIP, WBL0CUT ... by hand'
-                WRITE(6,*)
-                WRITE(6,*)' *** Photon flux set to zero! ***'
-                WRITE(6,*)
-                IWARNOB=1
-              ENDIF
+             IF (IWARNOB.EQ.0.AND.OBANGMN.GT.WGWINFC/GAMMA) THEN
+               WRITE(LUNGFO,*)'*** WARNING IN SPECDIPA:'
+               WRITE(LUNGFO,*)'problems finding tangent point'
+               WRITE(LUNGFO,*)'source number ',ISOUR
+               WRITE(LUNGFO,*)'observ. point ',sngl(obsv(1:3,iobsv))
+               WRITE(LUNGFO,*)
+     &           'maybe low WBL0CUT or WGWINFC in namelist COLLIN causes problems'
+               WRITE(LUNGFO,*)
+     &           '... or turn option IWIGGLER off and tune parameters'
+               WRITE(LUNGFO,*)
+     &           'ISPECDIP, WBL0CUT ... by hand'
+               WRITE(LUNGFO,*)
+               WRITE(LUNGFO,*)' *** Photon flux set to zero! ***'
+               WRITE(LUNGFO,*)
+               WRITE(6,*)'*** WARNING IN SPECDIPA:'
+               WRITE(6,*)'problems finding tangent point'
+               WRITE(6,*)'observ. point ',sngl(obsv(1:3,iobsv))
+               WRITE(6,*)'source number ',ISOUR
+               WRITE(6,*)
+     &           'maybe low WBL0CUT or WGWINFC in namelist COLLIN causes problems'
+               WRITE(6,*)
+     &           '... or turn option IWIGGLER off and tune parameters'
+               WRITE(6,*)
+     &           'ISPECDIP, WBL0CUT ... by hand'
+               WRITE(6,*)
+               WRITE(6,*)' *** Photon flux set to zero! ***'
+               WRITE(6,*)
+               IWARNOB=1
+             ENDIF
 
-              IF (OBANGMN.GT.WGWINFC/GAMMA) THEN
-                AFREQ(1)=(0.D0,0.D0)
-                AFREQ(2)=(0.D0,0.D0)
-                AFREQ(3)=(0.D0,0.D0)
-              ENDIF
+             IF (OBANGMN.GT.WGWINFC/GAMMA) THEN
+               AFREQ(1)=(0.D0,0.D0)
+               AFREQ(2)=(0.D0,0.D0)
+               AFREQ(3)=(0.D0,0.D0)
+             ENDIF
 
-              REAIMA(1,1,IOBFR)=DREAL(AFREQ(1))
-              REAIMA(1,2,IOBFR)=DIMAG(AFREQ(1))
-              REAIMA(2,1,IOBFR)=DREAL(AFREQ(2))
-              REAIMA(2,2,IOBFR)=DIMAG(AFREQ(2))
-              REAIMA(3,1,IOBFR)=DREAL(AFREQ(3))
-              REAIMA(3,2,IOBFR)=DIMAG(AFREQ(3))
-              IF (IPOLA.NE.0) THEN
+             REAIMA(1,1,IOBFR)=DREAL(AFREQ(1))
+             REAIMA(1,2,IOBFR)=DIMAG(AFREQ(1))
+             REAIMA(2,1,IOBFR)=DREAL(AFREQ(2))
+             REAIMA(2,2,IOBFR)=DIMAG(AFREQ(2))
+             REAIMA(3,1,IOBFR)=DREAL(AFREQ(3))
+             REAIMA(3,2,IOBFR)=DIMAG(AFREQ(3))
+
+             IF (IPOLA.NE.0) THEN
                 APOL=
      &            AFREQ(1)*CONJG(VPOLA(1))
      &            +AFREQ(2)*CONJG(VPOLA(2))

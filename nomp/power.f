@@ -1,4 +1,5 @@
-*CMZ :          07/09/2026  13.40.59  by  Michael Scheer
+*CMZ :          23/12/2026  11.48.04  by  Michael Scheer
+*CMZ :  4.03/00 07/09/2026  13.40.59  by  Michael Scheer
 *CMZ :  3.00/00 11/03/2013  15.12.11  by  Michael Scheer
 *CMZ :  2.70/05 02/01/2013  12.39.05  by  Michael Scheer
 *CMZ :  2.68/00 25/05/2012  16.46.29  by  Michael Scheer
@@ -130,10 +131,12 @@
 
             iobsv=iobsv+1
 
-              if (nrad_u(iobsv).eq.0) cycle
+            if (igenpho.ne.0) then
+              if(nrad_u(iobsv).eq.0) cycle
+            endif
 
-              SPECPOWT(IOBSV)=SPECPOWT(IOBSV)+
-     &          SPECPOW(ISOUR+NSOURCE*(IOBSV-1))
+            SPECPOWT(IOBSV)=SPECPOWT(IOBSV)+
+     &        SPECPOW(ISOUR+NSOURCE*(IOBSV-1))
 
             if (
      &          ly.ge.(NOBSVy-MOBSVy)/2+1.and.ly.le.(NOBSVy-MOBSVy)/2+MOBSVy
@@ -154,14 +157,12 @@
 
             endif
 
-            SPECPOWT(IOBSV)=SPECPOWT(iobsv)/nrad_u(iobsv)
-            SPECPOW(ISOUR+NSOURCE*(IOBSV-1))=SPECPOW(ISOUR+NSOURCE*(IOBSV-1))/nrad_u(iobsv)
-
           ENDDO   !iz
         enddo !iy
 
         if (nr.ne.0) then
-          specpowvh(isour)=specpowvh(isour)/nr
+c          specpowvh(isour)=specpowvh(isour)/nr
+          specpowvh(isour)=specpowvh(isour)
         endif
 
         SPECPOWVHT=SPECPOWVHT+SPECPOWVH(ISOUR)

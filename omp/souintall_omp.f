@@ -1,4 +1,4 @@
-*CMZ :          24/11/2026  11.55.20  by  Michael Scheer
+*CMZ :          23/12/2026  11.09.28  by  Michael Scheer
 *CMZ :  4.03/00 12/09/2026  07.12.59  by  Michael Scheer
 *CMZ :  4.01/03 01/06/2023  06.50.18  by  Michael Scheer
 *CMZ :  4.00/16 09/09/2022  17.17.34  by  Michael Scheer
@@ -856,11 +856,13 @@ c simple treatment of closed orbit, assume small angles
               endif
               call souintana_ini_omp(1,jobunch,inside)
               call souintana_omp(isour,jobunch,inside,kgenpho,photon,electron)
-              npho=npho+1
-              kpho=(npho-1)*9
-              if (jpin.eq.3) photons_u(kpho+1:kpho+9)=photon(:)
-              lele=(ielec-1)*5
-              electrons_u(lele+1:lele+5)=electron(:)
+              if (igenpho_u.ne.0) then
+                npho=npho+1
+                kpho=(npho-1)*9
+                if (jpin.eq.3) photons_u(kpho+1:kpho+9)=photon(:)
+                lele=(ielec-1)*5
+                electrons_u(lele+1:lele+5)=electron(:)
+              endif
               inside=1
               kgenpho=0
               if (ielec.eq.1) then

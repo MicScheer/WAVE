@@ -1,4 +1,4 @@
-*CMZ :          16/11/2026  15.52.08  by  Michael Scheer
+*CMZ :          23/12/2026  11.03.06  by  Michael Scheer
 *CMZ :  4.02/01 26/10/2025  10.56.06  by  Michael Scheer
 *CMZ :  4.02/00 11/03/2025  13.14.19  by  Michael Scheer
 *CMZ :  4.01/07 02/05/2024  11.53.53  by  Michael Scheer
@@ -18,7 +18,7 @@
 *CMZ :  2.66/09 29/04/2010  11.46.31  by  Michael Scheer
 *-- Author :    Michael Scheer   17/03/2010
       subroutine wpamp
-*KEEP,GPLHINT.
+*KEEP,gplhint.
 !******************************************************************************
 !
 !      Copyright 2013 Helmholtz-Zentrum Berlin (HZB)
@@ -232,7 +232,7 @@ c        if (igenpho.ne.0.and.iphase.ne.0) then
      &      '/.stage.'//trim(adjustl(cjobnum))//
      &      '/ampgenpho.pho'
 
-          if (iutil_fexist(trim(chfile)).eq.1) then
+          if (iutil_fexist(trim(chfile)).eq.1.and.igenpho.ne.0) then
 
             if (iphase.eq.0) then
 
@@ -274,7 +274,7 @@ c        if (igenpho.ne.0.and.iphase.ne.0) then
      &      '/.stage.'//trim(adjustl(cjobnum))//
      &      '/ampgenpho.elc'
 
-          if (iutil_fexist(trim(chfile)).eq.1) then
+          if (iutil_fexist(trim(chfile)).eq.1.and.igenpho.ne.0) then
 
             if (lunaeletot.eq.0) then
               open(newunit=lunaeletot,file='ampgenpho.elc')
