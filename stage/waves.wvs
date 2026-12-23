@@ -2658,7 +2658,7 @@ $MENU
         $TITLE
         Schwinger
                 $TEXT
-                        Mode [-3,-2,-1,0,1]
+                        Mode [-4,-3,-2,-1,0,1]
                 $VARIABLE
                         ISPECDIP
                 $COMMENT
@@ -2776,11 +2776,11 @@ $MENU
         $VARIABLE
                 CZ1
         $TEXT
-        Width of first apertur [m]
+        Width of first aperture [m]
         $VARIABLE
                 WID1
         $TEXT
-        Height of first apertur [m]
+        Height of first aperture [m]
         $VARIABLE
                 HIG1
         $TEXT
@@ -2796,18 +2796,40 @@ $MENU
         $VARIABLE
                 CZ2
         $TEXT
-        Width of second apertur [m]
+        Width of second aperture [m]
         $VARIABLE
                 WID2
         $TEXT
-        Height of second apertur [m]
+        Height of second aperture [m]
         $VARIABLE
                 HIG2
+        $TEXT
+        X of blocking aperture [m]
+        $VARIABLE
+                APERX
+        $TEXT
+        Y of blocking aperture [m]
+        $VARIABLE
+                APERY
+        $TEXT
+        Z of blocking aperture [m]
+        $VARIABLE
+                APERZ
+        $TEXT
+        Width of blocking aperture [m]
+        $VARIABLE
+                APERWID
+        $TEXT
+        Height of blocking aperture [m]
+        $VARIABLE
+                APERHIG
 $HELP
 When WAVE scans the trajectory for sources it checkes, if the radiation
 cone passes a collimator defined by to rectangular apertures. Default
 values of 9999. tell WAVE to use resonable defaults. In most cases the
-collimeter is not used for spectrum calculations
+collimeter is not used for spectrum calculations.
+
+The blocking aperture defined by APERX etc. discards radiation outside aperture.
 $ENDHELP
 *************************************************************************
 $MENU
