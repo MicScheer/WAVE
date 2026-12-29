@@ -2387,7 +2387,7 @@ $MENU
         	NMAPZ
 *************************************************************************
 $MENU
-        SPEC
+        SPECMENU
         WAVE
         $TITLE
         Spectrum calculations
@@ -2400,11 +2400,11 @@ $MENU
 $MENUVETO
 	ISPEC
 	0
-	SPEC
+	SPECMENU
 *************************************************************************
 $SELECT
         SPECMODES
-        SPEC
+        SPECMENU
         $TITLE
         Main modes
         $TEXT
@@ -2603,7 +2603,7 @@ $ENDHELP
 *************************************************************************
 $MENU
         INTSPEC
-        SPEC
+        SPECMENU
         $TITLE
         Integration parameters (expert mode)
                 $TEXT
@@ -2929,7 +2929,7 @@ $MENU
 *************************************************************************
 $MENU
         PINHOLE
-        SPEC
+        SPECMENU
         $TITLE
         Pinhole definition
                 $TEXT
@@ -3070,7 +3070,7 @@ $MENUVETO
 *************************************************************************
 $MENU
         FREQ
-        SPEC
+        SPECMENU
         $TITLE
         Spectral range
         $TEXT
@@ -3168,8 +3168,8 @@ $INVERSVETO
 	OBS1Z	
 *************************************************************************
 $MENU
-        SPEC
-        SPEC
+        SPECMENU
+        SPECMENU
         $TITLE
         Spectrum calculations
                 $TEXT
@@ -3179,7 +3179,7 @@ $MENU
 *************************************************************************
 $MENU
         BPOW
-        SPEC
+        SPECMENU
         $TITLE
         Power on beamline walls
                 $TEXT
@@ -3218,6 +3218,12 @@ for you.
 If the threashold is negative, the corresponding parts of the
 trajectory are ignored.For more details refer to name $SPECN in wave.in.
 $ENDHELP
+
+$CALC
+IUNDULATOR
+/
+ITWO
+UNDUFM
 
 $CALC
 IONE
@@ -3292,7 +3298,7 @@ $ENDHELP
 *************************************************************************
 $MENU
         EMIT
-        SPEC
+        SPECMENU
         $TITLE
         Beam emittance and energy-spread
         $TEXT
@@ -3443,13 +3449,13 @@ $MENUVETO
 *************************************************************************
 *$MENU
 *        SPECCONT
-*        SPEC
+*        SPECMENU
 *        $TITLE
 *        Spectrum calculations (continuation)
 *************************************************************************
 $MENU
         SPECWRITE
-        SPEC
+        SPECMENU
         $TITLE
         Write spectrum calculations to ASCII-files
         $TEXT
@@ -3499,7 +3505,7 @@ FILESTO
 *************************************************************************
 $MENU
         SPECWRITEF
-        SPEC
+        SPECMENU
         $TITLE
         Write spectrum calculations with emittance to ASCII-files
         $TEXT
@@ -3549,7 +3555,7 @@ FILESTOF
 *************************************************************************
 $MENU
         SPECPOW
-        SPEC
+        SPECMENU
         $TITLE
         Write power calculations to ASCII-files
         $TEXT
@@ -3587,7 +3593,7 @@ FILEPOW
 *************************************************************************
 $MENU
         RAYPHASE
-        SPEC
+        SPECMENU
         $TITLE
         Interfaces to RAY and PHASE
         $TEXT
@@ -3723,7 +3729,7 @@ $VETO
 *************************************************************************
 $MENU
         FILTER
-        SPEC
+        SPECMENU
         $TITLE
         Filter options and radiation dose calculation
         $TEXT
@@ -3850,30 +3856,30 @@ $VETO
         IPOLA
         0
         VPOLA(3)
-$MENUALLVETO
+$xMENUALLVETO
         IFILTER
         0
-        SPEC
-$MENUALLVETO
+        SPECMENU
+$xMENUALLVETO
         IWFILSP0
         0
-        SPEC
-$MENUALLVETO
+        SPECMENU
+$xMENUALLVETO
         IWFILSPF
         0
-        SPEC
-$MENUALLVETO
+        SPECMENU
+$xMENUALLVETO
         IWFILSTO
         0
-        SPEC
-$MENUALLVETO
+        SPECMENU
+$xMENUALLVETO
         IWFLSTOF
         0
-        SPEC
-$MENUALLVETO
+        SPECMENU
+$xMENUALLVETO
         IWFILPOW
         0
-        SPEC
+        SPECMENU
 *************************************************************************
 $MENU
         TAPER
@@ -4059,7 +4065,7 @@ $MENU
 *************************************************************************
 $MENU
         PHASE
-        SPEC
+        SPECMENU
         $TITLE
         Field amplitude propagation and photon generation
         $TEXT
@@ -4155,7 +4161,7 @@ PHASE
 *************************************************************************
 $MENU
         WIGNER
-        SPEC
+        SPECMENU
         $TITLE
         Wigner Distributions of Propageted Fields
         $TEXT

@@ -96,7 +96,7 @@ global Wdirs, Wfiles, Wfile, Wcode, Wrun \
 ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
 ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
 ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-,WflowExp, WfhigExp, WnfrqExp \
+,WflowExp, WfhigExp, WnfrqExp, Wkamp \
 ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
 ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
 ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, \
@@ -615,7 +615,7 @@ Nwavein,kWaveinRead, KWAVES,MMitem,Nmitem,Kmitem,Imenu,Ipmenu,\
 Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
 VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
 I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, ClearCanvas,DictVars, \
-Warnings
+Warnings, DictMaps
 # +PATCH,//WAVES/PYTHON
 # +KEEP,statusglobal,T=PYTHON.
 global Istatus, WarningText, ErrorText, Gdebug, Platform, System, Uname
@@ -2500,7 +2500,7 @@ def debug(kmenu=None,kitem=None):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
   pass
 #  print("\n\n debug::kmenu,kitem",kmenu,kitem,SMitem[kmenu])
 #  print("\n\n debug::kmenu,kitem",kmenu,kitem)
@@ -18086,7 +18086,7 @@ def zone(nx=1, ny=1, kzone=1, isame='', projection='2d', visible=False):
 
     #endif nx == Nxzone and ny == Nyzone and kzone == Kzone
 
-    if kzone < Kzone: print(Fig.axes)
+    #if kzone < Kzone: print(Fig.axes)
     #      Quit()
   #endif isame == '' and Isame == 0 and IsameGlobal.get() == 0
 
@@ -28280,7 +28280,7 @@ def mhb_to_pylist(fmh = 'WAVE.mhb', Debug = 0):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -28308,6 +28308,7 @@ def mhb_to_pylist(fmh = 'WAVE.mhb', Debug = 0):
   Wiefo = 0
   Wipin = 0
   Wigph = 0
+  Wkamp = 0
 
   #reakpoint()
 
@@ -28729,7 +28730,7 @@ def mhb_to_pylist(fmh = 'WAVE.mhb', Debug = 0):
     elif kind == 3:
 
       name = "n"+str(idh)
-#      if idh == 30: breakpoint()
+#      if idh == 30: #reakpoint()
 
       headnt = [Nntup,name]
 
@@ -28916,7 +28917,7 @@ def nbx(xmin=1., xmax=-1, plopt='line'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -29364,7 +29365,7 @@ def nby(xmin=1., xmax=-1., plopt='line'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -29405,7 +29406,7 @@ def nbys(xmin=1., xmax=-1., plopt='default'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -29450,7 +29451,7 @@ def nbz(xmin=1., xmax=-1., plopt='line'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -29490,7 +29491,7 @@ def nbzs(xmin=1., xmax=-1., plopt='default'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -29535,7 +29536,7 @@ def nbxs(xmin=1., xmax=-1., plopt='default'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -29580,7 +29581,7 @@ def nz(xmin=1., xmax=-1., plopt='line',unitz='auto'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -29636,7 +29637,7 @@ def nzs(xmin=1., xmax=-1., plopt='default'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -29705,7 +29706,7 @@ def nzp(xmin=1., xmax=-1., plopt='line'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -29745,7 +29746,7 @@ def nzps(xmin=1., xmax=-1., plopt='default'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -29790,7 +29791,7 @@ def nyp(xmin=1., xmax=-1., plopt='line'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -29830,7 +29831,7 @@ def nyps(xmin=1., xmax=-1., plopt='default'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -29875,7 +29876,7 @@ def ntrack(xmin=1., xmax=-1., plopt='line'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -29933,7 +29934,7 @@ def ntracks(xmin=1., xmax=-1., plopt='default'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -29980,7 +29981,7 @@ def ny(xmin=1., xmax=-1., plopt='line', unity='auto'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -30035,7 +30036,7 @@ def nys(xmin=1., xmax=-1., plopt='default'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -30178,7 +30179,7 @@ def wave_title(gtit='Run_and_Code', fontsize=-9):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -30238,7 +30239,7 @@ def wave_input_parameters():
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -30309,6 +30310,8 @@ def wave_input_parameters():
 
 
 
+  #reakpoint()
+
   if nexist('n222'):
 
     idn = GetIndexN('n222')
@@ -30369,6 +30372,7 @@ def wave_input_parameters():
     Wibri = nt.ibri[0]
     Wbeta = nt.ibet[0]
     Wigph = nt.igph[0]
+    Wkamp = nt.kamp[0]
 
   #endif nexist('n222')
 
@@ -30448,7 +30452,7 @@ def hcfluxden(key='fd', plopt='!', Tit='!', xTit='!', yTit='!', clipe='!'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -31075,7 +31079,7 @@ def esel(sel=-1.):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -31195,7 +31199,7 @@ def nspec(key='f', select='', plopt='surf', idh='Hspec'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -31215,7 +31219,7 @@ def previousphotonenergy():
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -31237,7 +31241,7 @@ def nextphotonenergy():
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -31322,7 +31326,7 @@ def hflux(key='f', plopt='2d', Tit='!', xTit='!', yTit='!', clipe='!'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -31963,7 +31967,7 @@ def create_hpin(overwrite=True):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -32070,7 +32074,7 @@ def create_hspec(overwrite=True):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -32151,7 +32155,7 @@ def ndistpinh(key='f', select='', plopt='2d', idh='HpinH'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -33620,7 +33624,7 @@ def ndistpinv(key='f', select='', plopt='2d', idh='HpinV'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -35052,7 +35056,7 @@ def ndistphaseh(key='f', select='', plopt='2d', idh='HpinPhH'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -35362,7 +35366,7 @@ def ndistphasev(key='f', select='', plopt='2d', idh='HpinPhV'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -35670,7 +35674,7 @@ def ndistpin(key='f', select='', plopt='!', idh='Hpin',tbox=''):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -37035,7 +37039,7 @@ def ndistphase(key='f', select='', plopt='3d', idh='HpinPh'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -37351,7 +37355,7 @@ def ndistwigner(key='WzzZ', select='', plopt='boxes',wfile='wigner.wav'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -37911,7 +37915,7 @@ def ndistwignere(key='WzzZ', select='', plopt='boxes',wfile='wigner.wef'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -38454,7 +38458,7 @@ def ndistelec(key='ZY', select=''):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -38617,7 +38621,7 @@ def ndistphotons(key='zys0', select=''):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -39061,7 +39065,7 @@ def hbeampow(key='WALL1'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -39185,7 +39189,7 @@ def ndistpowh(key='pow', select='', plopt='2d', idh='HpinH'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -39278,7 +39282,7 @@ def ndistpowvint(key='power', select='', plopt='2d', idh='HpinH'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -39428,7 +39432,7 @@ def ndistpowv(key='pow', select='', plopt='2d', idh='HpinV'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -39516,7 +39520,7 @@ def ndistpow(key='pow', select='', plopt='3d', idh='Hpin'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -39699,7 +39703,19 @@ def ndistpow(key='pow', select='', plopt='3d', idh='Hpin'):
 #enddef ndistpow()
 
 def nbeam(key="fdfdf", select="!", plopt="!", Tit="!", xTit="!", yTit="!", zTit="!"):
+
   global LastPlot, Wibun,Wnbun,Wneib
+
+  if not nexist("n30"):
+    print("*** Error in nbeam(...): Nothing to plot ***")
+    return
+  else:
+    n30 = nget("n30")
+    if len(n30) == 0:
+      print("*** Error in nbeam(...): Nothing to plot ***")
+      return
+    #endif
+  #endif
 
   try:
     if select == 'wplmenu':
@@ -39710,9 +39726,10 @@ def nbeam(key="fdfdf", select="!", plopt="!", Tit="!", xTit="!", yTit="!", zTit=
   key = key.lower()
 
   if Kecho:
-      print("nbeam(key='" + key + "', select='" + select + "', plopt='" \
-      + plopt + "', Tit='" + Tit + "', xTit='" + xTit + "', yTit='" + yTit\
-      + "', zTit='" + zTit + "')")
+    print("nbeam(key='" + key + "', select='" + select + "', plopt='" \
+    + plopt + "', Tit='" + Tit + "', xTit='" + xTit + "', yTit='" + yTit\
+    + "', zTit='" + zTit + "')")
+  #endif
 
   weights=''; legend=''
   n30 = getn('n30')
@@ -40221,6 +40238,7 @@ def nbeam(key="fdfdf", select="!", plopt="!", Tit="!", xTit="!", yTit="!", zTit=
       if Tit == '!': Tit = "Incoh. S" + str(idiststo-5) + "\nat x={:.3g}m ".format(x) + TeXforegammaeq + str(eg) + sun
     else:
       if Tit == '!': Tit = "Incoh. S" + str(idiststo-5) + "\nat x={:.3g}m".format(x) + " for " + select
+    #endif
     xTit = "z [mm]"
     yTit = "y [mm]"
     if zTit == "!":
@@ -40228,6 +40246,7 @@ def nbeam(key="fdfdf", select="!", plopt="!", Tit="!", xTit="!", yTit="!", zTit=
         zTit = TeX_Ngamma + '/s/' + str(bw) + ' %BW/mm$^{2}$/' + str(int(Wcurr*1000.+0.5)) + "mA"
       else:
         zTit = TeX_Ngamma + '/s/' + str(bw) + ' %BW/mm$^{2}$'
+      #endif
     stok = "s" + str(idiststo-5)
     nplot('n30','zobs:yobs',select,stok,select,
           scalex=scalex,scaley=scaley,scalez=1.e-6)
@@ -40264,7 +40283,7 @@ def tobs1():
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -40347,7 +40366,7 @@ def tpinhole():
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -40503,13 +40522,13 @@ def taper(nModules=30, X0=-1.5, dX=3., E0=17., dErel=1.68079045E-04, K0= 2.14164
     fout.close()
 
 #enddef taper()
-def WaveOverview():
+def WaveOverviewGenPho():
 
   global Wdirs, Wfiles, Wfile, Wcode, Wrun \
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -40519,6 +40538,93 @@ def WaveOverview():
 
 
   global TdateOv, TrunOv, Fig, Markersize, LogY, Kpdf, Kdump, Figman
+
+  if not nexist("namppho"):
+    print("*** Error in WaveOverviewGenPho: Nothing to plot ***")
+    return
+  #endif
+
+  namppho = nget("namppho")
+  nampele = nget("nampele")
+
+  idebug = 0
+
+  KdumpOld = Kdump
+  Kdump = False
+  KpdfOld = Kpdf
+  Kpdf = False
+
+  Figo = plt.gcf()
+
+  echo = getecho()
+  if echo: print("\n Begin of WaveOverviewGenPho()\n")
+
+  Ioverview = 1
+  Icallfromoverview=1
+
+  window('WAVE Overview',Figgeom2)
+
+  optecho(0)
+  kstat = getstat()
+  optstat(False)
+
+  zone(3,2)
+
+  nbybz()
+  if Wkamp: text(0.81,0.9,'one period')
+
+  nextzone()
+  ntrack()
+  if Wkamp:
+    s = 'one period'
+    ax = plt.gca()
+    props = dict(facecolor='white')
+    ax.text2D(0.78,0.92,s,transform=ax.transAxes, bbox=props, fontsize=Axislabelsize)
+  #endif
+
+  nextzone()
+  nproj1(nampele,"e",idh="hBeamE")
+  hplot("hBeamE","","Beam Electrons","E [GeV]")
+
+  nextzone()
+  x = namppho.x.max()
+  fdtit = TeX_Ngamma + '/s/' + str(Wbw) + ' %BW/mm$^{2}$/' + str(int(Wcurr*1000.+0.5)) + "mA"
+  nproj1(namppho,"egam:g*s0",idh="hFluxPhot")
+  hplot("hFluxPhot","", \
+  "Mean Flux-density of \n Photons (x = " + str(x) + " m)","$E_{\\gamma}$ [eV]",fdtit)
+
+  nextzone()
+  npl(namppho,"(z-tz*x)*1000:(y-ty*x)*1000","abs(egam-" + str(Wesel) + ")<1.0e-10","s0*g",plopt='inter')
+  txyz("Photons in Source Plane \n ($E_{\\gamma}$ = " + str(Wesel) + "eV)","z [mm]","y [mm]",fdtit)
+
+  nextzone()
+  nprof(namppho,"(z-tz*x)*1000:s0*g")
+  npl(namppho,"(y-ty*x)*1000:s0*g",plopt='PS',color='b')
+  txyz("Mean Flux-density \n in Source Plane","z (red), y (blue) [mm]",fdtit)
+
+#enddef WaveOverviewGenPho()
+
+def WaveOverview():
+
+  global Wdirs, Wfiles, Wfile, Wcode, Wrun \
+  ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
+  ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
+  ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
+  ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
+  ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
+  ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
+  ,Wesel,Wener,Wfd,Wiesel, Vfd, IsameCanvas, TextIn, LastPlot,Lastwin \
+  ,FiggeoEph, Ioverview,WclipE, Icallfromoverview,Kpreload
+  global IzCut,IyCut
+
+
+  global TdateOv, TrunOv, Fig, Markersize, LogY, Kpdf, Kdump, Figman
+
+  if Wigph:
+    WaveOverviewGenPho()
+    return
+  #endif
 
   idebug = 0
 
@@ -40549,7 +40655,10 @@ def WaveOverview():
     print("Wibun:",Wibun)
     print("Wispe:",Wispe)
     print("Wipin:",Wipin)
+    print("Wigph:",Wigph)
   #endif
+
+  #reakpoint()
 
   if Wibun == 0:
 
@@ -40862,6 +40971,8 @@ def WaveOverview():
   if echo: print("\n End of WaveOverview()\n")
 
 #def WaveOverview()
+
+ov = WaveOverview
 def WfileOpen():
 #+seq,mshimportsind.
 # +PATCH,//WAVES/PYTHON
@@ -41252,7 +41363,7 @@ def _showMenuWave(menu):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -41644,7 +41755,7 @@ def Mmenu_gray(fgcol='gray'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -44198,9 +44309,6 @@ except:
   print("*** Bad file WAVE.mhb, leaving waveplot.py ***\n")
 #  Wexit("*** Bad file WAVE.mhb, leaving waveplot.py ***\n")
 #endtry
-
-global Wigph
-Wigph = 0
 
 if Wigph:
   try:

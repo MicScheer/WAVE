@@ -1097,7 +1097,7 @@ global Wdirs, Wfiles, Wfile, Wcode, Wrun \
 ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
 ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
 ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-,WflowExp, WfhigExp, WnfrqExp \
+,WflowExp, WfhigExp, WnfrqExp, Wkamp \
 ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
 ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
 ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, \
@@ -1616,7 +1616,7 @@ Nwavein,kWaveinRead, KWAVES,MMitem,Nmitem,Kmitem,Imenu,Ipmenu,\
 Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
 VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
 I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, ClearCanvas,DictVars, \
-Warnings
+Warnings, DictMaps
 # +PATCH,//WAVES/PYTHON
 # +KEEP,statusglobal,T=PYTHON.
 global Istatus, WarningText, ErrorText, Gdebug, Platform, System, Uname
@@ -1652,7 +1652,7 @@ def debug(kmenu=None,kitem=None):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
   pass
 #  print("\n\n debug::kmenu,kitem",kmenu,kitem,SMitem[kmenu])
 #  print("\n\n debug::kmenu,kitem",kmenu,kitem)
@@ -1697,7 +1697,7 @@ def mhb_to_pylist(fmh = 'WAVE.mhb', Debug = 0):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -1725,6 +1725,7 @@ def mhb_to_pylist(fmh = 'WAVE.mhb', Debug = 0):
   Wiefo = 0
   Wipin = 0
   Wigph = 0
+  Wkamp = 0
 
   #reakpoint()
 
@@ -2146,7 +2147,7 @@ def mhb_to_pylist(fmh = 'WAVE.mhb', Debug = 0):
     elif kind == 3:
 
       name = "n"+str(idh)
-#      if idh == 30: breakpoint()
+#      if idh == 30: #reakpoint()
 
       headnt = [Nntup,name]
 
@@ -2333,7 +2334,7 @@ def nbx(xmin=1., xmax=-1, plopt='line'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -2781,7 +2782,7 @@ def nby(xmin=1., xmax=-1., plopt='line'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -2822,7 +2823,7 @@ def nbys(xmin=1., xmax=-1., plopt='default'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -2867,7 +2868,7 @@ def nbz(xmin=1., xmax=-1., plopt='line'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -2907,7 +2908,7 @@ def nbzs(xmin=1., xmax=-1., plopt='default'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -2952,7 +2953,7 @@ def nbxs(xmin=1., xmax=-1., plopt='default'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -2997,7 +2998,7 @@ def nz(xmin=1., xmax=-1., plopt='line',unitz='auto'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -3053,7 +3054,7 @@ def nzs(xmin=1., xmax=-1., plopt='default'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -3122,7 +3123,7 @@ def nzp(xmin=1., xmax=-1., plopt='line'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -3162,7 +3163,7 @@ def nzps(xmin=1., xmax=-1., plopt='default'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -3207,7 +3208,7 @@ def nyp(xmin=1., xmax=-1., plopt='line'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -3247,7 +3248,7 @@ def nyps(xmin=1., xmax=-1., plopt='default'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -3292,7 +3293,7 @@ def ntrack(xmin=1., xmax=-1., plopt='line'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -3350,7 +3351,7 @@ def ntracks(xmin=1., xmax=-1., plopt='default'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -3397,7 +3398,7 @@ def ny(xmin=1., xmax=-1., plopt='line', unity='auto'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -3452,7 +3453,7 @@ def nys(xmin=1., xmax=-1., plopt='default'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -3595,7 +3596,7 @@ def wave_title(gtit='Run_and_Code', fontsize=-9):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -3655,7 +3656,7 @@ def wave_input_parameters():
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -3726,6 +3727,8 @@ def wave_input_parameters():
 
 
 
+  #reakpoint()
+
   if nexist('n222'):
 
     idn = GetIndexN('n222')
@@ -3786,6 +3789,7 @@ def wave_input_parameters():
     Wibri = nt.ibri[0]
     Wbeta = nt.ibet[0]
     Wigph = nt.igph[0]
+    Wkamp = nt.kamp[0]
 
   #endif nexist('n222')
 
@@ -3865,7 +3869,7 @@ def hcfluxden(key='fd', plopt='!', Tit='!', xTit='!', yTit='!', clipe='!'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -4492,7 +4496,7 @@ def esel(sel=-1.):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -4612,7 +4616,7 @@ def nspec(key='f', select='', plopt='surf', idh='Hspec'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -4632,7 +4636,7 @@ def previousphotonenergy():
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -4654,7 +4658,7 @@ def nextphotonenergy():
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -4739,7 +4743,7 @@ def hflux(key='f', plopt='2d', Tit='!', xTit='!', yTit='!', clipe='!'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -5380,7 +5384,7 @@ def create_hpin(overwrite=True):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -5487,7 +5491,7 @@ def create_hspec(overwrite=True):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -5568,7 +5572,7 @@ def ndistpinh(key='f', select='', plopt='2d', idh='HpinH'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -7037,7 +7041,7 @@ def ndistpinv(key='f', select='', plopt='2d', idh='HpinV'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -8469,7 +8473,7 @@ def ndistphaseh(key='f', select='', plopt='2d', idh='HpinPhH'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -8779,7 +8783,7 @@ def ndistphasev(key='f', select='', plopt='2d', idh='HpinPhV'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -9087,7 +9091,7 @@ def ndistpin(key='f', select='', plopt='!', idh='Hpin',tbox=''):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -10452,7 +10456,7 @@ def ndistphase(key='f', select='', plopt='3d', idh='HpinPh'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -10768,7 +10772,7 @@ def ndistwigner(key='WzzZ', select='', plopt='boxes',wfile='wigner.wav'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -11328,7 +11332,7 @@ def ndistwignere(key='WzzZ', select='', plopt='boxes',wfile='wigner.wef'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -11871,7 +11875,7 @@ def ndistelec(key='ZY', select=''):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -12034,7 +12038,7 @@ def ndistphotons(key='zys0', select=''):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -12478,7 +12482,7 @@ def hbeampow(key='WALL1'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -12602,7 +12606,7 @@ def ndistpowh(key='pow', select='', plopt='2d', idh='HpinH'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -12695,7 +12699,7 @@ def ndistpowvint(key='power', select='', plopt='2d', idh='HpinH'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -12845,7 +12849,7 @@ def ndistpowv(key='pow', select='', plopt='2d', idh='HpinV'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -12933,7 +12937,7 @@ def ndistpow(key='pow', select='', plopt='3d', idh='Hpin'):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -13116,7 +13120,19 @@ def ndistpow(key='pow', select='', plopt='3d', idh='Hpin'):
 #enddef ndistpow()
 
 def nbeam(key="fdfdf", select="!", plopt="!", Tit="!", xTit="!", yTit="!", zTit="!"):
+
   global LastPlot, Wibun,Wnbun,Wneib
+
+  if not nexist("n30"):
+    print("*** Error in nbeam(...): Nothing to plot ***")
+    return
+  else:
+    n30 = nget("n30")
+    if len(n30) == 0:
+      print("*** Error in nbeam(...): Nothing to plot ***")
+      return
+    #endif
+  #endif
 
   try:
     if select == 'wplmenu':
@@ -13127,9 +13143,10 @@ def nbeam(key="fdfdf", select="!", plopt="!", Tit="!", xTit="!", yTit="!", zTit=
   key = key.lower()
 
   if Kecho:
-      print("nbeam(key='" + key + "', select='" + select + "', plopt='" \
-      + plopt + "', Tit='" + Tit + "', xTit='" + xTit + "', yTit='" + yTit\
-      + "', zTit='" + zTit + "')")
+    print("nbeam(key='" + key + "', select='" + select + "', plopt='" \
+    + plopt + "', Tit='" + Tit + "', xTit='" + xTit + "', yTit='" + yTit\
+    + "', zTit='" + zTit + "')")
+  #endif
 
   weights=''; legend=''
   n30 = getn('n30')
@@ -13638,6 +13655,7 @@ def nbeam(key="fdfdf", select="!", plopt="!", Tit="!", xTit="!", yTit="!", zTit=
       if Tit == '!': Tit = "Incoh. S" + str(idiststo-5) + "\nat x={:.3g}m ".format(x) + TeXforegammaeq + str(eg) + sun
     else:
       if Tit == '!': Tit = "Incoh. S" + str(idiststo-5) + "\nat x={:.3g}m".format(x) + " for " + select
+    #endif
     xTit = "z [mm]"
     yTit = "y [mm]"
     if zTit == "!":
@@ -13645,6 +13663,7 @@ def nbeam(key="fdfdf", select="!", plopt="!", Tit="!", xTit="!", yTit="!", zTit=
         zTit = TeX_Ngamma + '/s/' + str(bw) + ' %BW/mm$^{2}$/' + str(int(Wcurr*1000.+0.5)) + "mA"
       else:
         zTit = TeX_Ngamma + '/s/' + str(bw) + ' %BW/mm$^{2}$'
+      #endif
     stok = "s" + str(idiststo-5)
     nplot('n30','zobs:yobs',select,stok,select,
           scalex=scalex,scaley=scaley,scalez=1.e-6)
@@ -13681,7 +13700,7 @@ def tobs1():
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -13764,7 +13783,7 @@ def tpinhole():
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -14014,7 +14033,7 @@ def readwavein():
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 
   DictVars = {}
 
@@ -14039,6 +14058,7 @@ def readwavein():
   iiwaves = 0
   iewaves = 0
 
+  #reakpoint()
   #Debug = 1
   for line in Fwin:
 
@@ -14086,14 +14106,15 @@ def readwavein():
           hline[4] = 'e'
           if iiwaves == 1: iewaves = 1
           else: iiwaves = 0
+        #endif
 
       else:
 
-        varlin = pure.split('!',1)
+        varlin = pure.split('!')
 
         if len(varlin) > 1: hline[7] = varlin[1]
 
-        words = varlin[0].split('=')
+        words = varlin[0].split('=',1)
         varnam = words[0].strip()
         varnam = varnam.upper()
 
@@ -14198,7 +14219,7 @@ def debug(kmenu=None,kitem=None):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
   pass
 #  print("\n\n debug::kmenu,kitem",kmenu,kitem,SMitem[kmenu])
 #  print("\n\n debug::kmenu,kitem",kmenu,kitem)
@@ -14232,7 +14253,7 @@ def pmenu_update(kmenu):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
   Imenu = kmenu
   if kmenu == -1:
     pass
@@ -14260,7 +14281,7 @@ def MenuKeyPress(event,kmenu):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
   print("*** MenuKeyPress:",event,kmenu)
 
 def SelectButton(kselect,kmenu):
@@ -14275,7 +14296,7 @@ def SelectButton(kselect,kmenu):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 
 
   #print("SelectButton: ",kselect," ",kmenu)
@@ -14348,7 +14369,7 @@ def MenuEnter(ev,kmenu):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
   if kmenu < 0: return
 
   Nsitem = -1
@@ -14369,7 +14390,7 @@ def ToggleVar(kmenu,kitem,kvar):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 
 
   Debug = 0
@@ -14435,6 +14456,7 @@ def ToggleVar(kmenu,kitem,kvar):
 
   elif typ == 'TOGGLE':
 
+    Variables[kvar][1] = str(Variables[kvar][1])
     Variables[kvar][3] = Variables[kvar][1]
 
     if Variables[kvar][1] == '0':
@@ -14529,7 +14551,7 @@ def ToggleVar(kmenu,kitem,kvar):
           #endif istat:
         #endif iveto:
 
-        widg.configure(relief=reli)
+        widg.configure(fg=fgcol,bg=bgcol,relief=reli)
       elif typ == 'TOGGLE':
 
         ivar = SMitem[kmenu][i][2]
@@ -14558,6 +14580,9 @@ def ToggleVar(kmenu,kitem,kvar):
         #endif Debug > 1:
 
         widg.configure(relief=reli, \
+        bg = bgcol, \
+        activebackground = bgcol,\
+        highlightbackground = bgcol \
         )
 
       else:
@@ -14587,7 +14612,7 @@ def DestroyMenu():
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 
   Pmenu[Imenu].destroy()
   SMitem[Imenu] = []
@@ -14617,7 +14642,7 @@ def pmenu(kmenu):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
   global \
   T_color,Eb_color,F_color,Veto_color,Passiv_color,Bg_color,B_color,\
   Select_color,Select_color,Select_color,Deselect_color, \
@@ -14627,8 +14652,12 @@ def pmenu(kmenu):
 
   Imenu = kmenu
 
+  #print(MenuVeto[45])
   Calculate()
+  #print(MenuVeto[45])
   CheckVetos()
+  #Quit(MenuVeto[45])
+
   #reakpoint()
 
   #if Imenu == 39: Debug=2
@@ -14647,11 +14676,15 @@ def pmenu(kmenu):
   iexist = 0
 
   if Pmenu[Imenu] != None:
+
     if Pmenu[Imenu].winfo_exists():
       iexist = 1
     #endif Pmenu[Imenu].winfo_exists()
+
   #endif Pmenu[Imenu] != None
+
   if iexist == 0:
+
     #reakpoint()
     Pmenu[Imenu] = Toplevel()
     Pmenu[Imenu].attributes('-topmost', 1)
@@ -14679,7 +14712,7 @@ def pmenu(kmenu):
 
     Pmenu[Imenu].geometry(wp)
 
-    Pmenu[Imenu].configure()
+    Pmenu[Imenu].configure(bg = Bg_color)
     Pmenu[Imenu].title(Mtit)
   else:
     if Ifocus == -1: Pmenu[Imenu].focus_set()
@@ -14756,7 +14789,8 @@ def pmenu(kmenu):
           #endif Variables[ivar][5] != 0
 
           SFrame.append(None)
-          SFrame[Nsitem] = Frame(Pmenu[Imenu], relief=RIDGE, bd=ReliefBd,)
+          SFrame[Nsitem] = Frame(Pmenu[Imenu], relief=RIDGE, bd=ReliefBd,
+                                 bg = B_color)
           slab=StringVar()
           slab.set(Wmenu[Imenu][item])
 
@@ -14765,6 +14799,7 @@ def pmenu(kmenu):
               slab.set(Wmenu[Imenu][item] + '\n' + Wmenu[Imenu][item+4])
           #endif item < nitem - 3
           slabel = Label(SFrame[Nsitem],text=slab.get(),
+                         fg=vcolor, bg=Eb_color,
                          font = MyWavesFont)
           SComment[Imenu][Nsitem]=slabel
 
@@ -14808,11 +14843,13 @@ def pmenu(kmenu):
           #endif Variables[ivar][5] != 0
 
           SFrame.append(None)
-          SFrame[Nsitem] = Frame(Pmenu[Imenu], relief=RIDGE, bd=ReliefBd)
+          SFrame[Nsitem] = Frame(Pmenu[Imenu], relief=RIDGE, bd=ReliefBd,
+                                 bg = B_color)
           slab=StringVar()
           slab.set("Index of current item")
 
           slabel = Label(SFrame[Nsitem],text=slab.get(),
+                         fg=vcolor, bg=Eb_color,
                          font = MyWavesFont)
           SComment[Imenu][Nsitem]=slabel
 
@@ -14883,12 +14920,13 @@ def pmenu(kmenu):
             #endif Variables[ivar][5] != 0
 
             SFrame.append(None)
-            SFrame[Nsitem] = Frame(Pmenu[Imenu],relief=RIDGE,bd=ReliefBd)
+            SFrame[Nsitem] = Frame(Pmenu[Imenu],relief=RIDGE,bd=ReliefBd,bg=B_color)
             slab=StringVar()
             #slab.set(Wmenu[Imenu][item])
             slab.set(varnam)
 
             slabel = Label(SFrame[Nsitem],text=slab.get(),
+                           fg=vcolor, bg=Eb_color,
                            font = MyWavesFont)
             SComment[Imenu][Nsitem]=slabel
 
@@ -14927,7 +14965,8 @@ def pmenu(kmenu):
           #endif Variables[ivar][5] != 0
 
           SFrame.append(None)
-          SFrame[Nsitem] = Frame(Pmenu[Imenu], relief=RIDGE, bd=ReliefBd)
+          SFrame[Nsitem] = Frame(Pmenu[Imenu], relief=RIDGE, bd=ReliefBd,
+                                 bg = B_color)
           slab=StringVar()
           slab.set(Wmenu[Imenu][item])
 
@@ -14937,6 +14976,7 @@ def pmenu(kmenu):
           #endif item < nitem - 4
 
           slabel = Label(SFrame[Nsitem],text=slab.get(),
+                         fg=vcolor, bg=Eb_color,
                          font = MyWavesFont)
           SComment[Imenu][Nsitem]=slabel
 
@@ -14993,16 +15033,20 @@ def pmenu(kmenu):
             #endif item < nitem - 4:
 
             SMitem[Imenu][Nsitem+1][0] = Button(Pmenu[Imenu],text=sbut.get(),\
+            fg=F_color, \
+            activeforeground = Bg_color, \
+            highlightcolor = Bg_color, \
             font = MyWavesFont, \
             command=\
             lambda kmenu=Imenu,kitem=item,kvar=ivar: ToggleVar(kmenu,kitem,kvar))
-            if Variables[ivar][1] == '0':
-              SMitem[Imenu][Nsitem+1][0].config(relief=RAISED,\
-              bd=ReliefButBd)
+            if str(Variables[ivar][1]) == '0':
+              SMitem[Imenu][Nsitem+1][0].config(relief=RAISED, bg=B_color,\
+              bd=ReliefBd)
             else:
-              SMitem[Imenu][Nsitem+1][0].config(relief=SUNKEN,\
-              bd=ReliefButBd)
+              SMitem[Imenu][Nsitem+1][0].config(relief=SUNKEN, bg='red',\
+              bd=ReliefBd)
             #endif Variables[ivar][1] == '0':
+
             SFrame.append(SMitem[Imenu][Nsitem+1][0])
             SFrame[Nsitem].pack(fill='x', padx=PadX, pady=PadY)
 
@@ -15023,13 +15067,13 @@ def pmenu(kmenu):
             vbgcol = Deselect_color
             reli = RAISED
 
-            if MappingVeto[imap] != 0: #veto
+            if int(MappingVeto[imap]) != 0: #veto
               fgcol = vfgcol
               bgcol = vbgcol
               afgcol = vfgcol
               abgcol = vbgcol
               vstate = 'disable'
-            elif Mapping[imap][2] != 0: # Mapping/Bonding status is active
+            elif int(Mapping[imap][2]) != 0: # Mapping/Bonding status is active
               bgcol = Select_color
               vstate = 'normal'
               reli = SUNKEN
@@ -15050,10 +15094,12 @@ def pmenu(kmenu):
                 sbut.set(Wmenu[Imenu][item] + '\n' + Wmenu[Imenu][item+5])
             #endif item < nitem - 4:
 
-            #print('MAPPING, BONDING: ',Pmenu[Imenu])
             SMitem[Imenu][Nsitem+1][0] = Button(Pmenu[Imenu],text=sbut.get(),\
+            bg=bgcol,fg=fgcol, \
+            activeforeground = hlcol, activebackground = bgcol,\
+            highlightcolor = hlcol, highlightbackground = bgcol,\
             font = MyWavesFont, \
-            relief=reli,bd=ReliefButBd, \
+            relief=reli,\
             command=\
             lambda kmenu=Imenu,kitem=item,kvar=ivar: ToggleVar(kmenu,kitem,kvar))
             SMitem[Imenu][Nsitem+1][0].bind("<Return>", \
@@ -15080,7 +15126,7 @@ def pmenu(kmenu):
 
           ivar = Wmenu[Imenu][itemn]
 
-          if Variables[ivar][5] != 0:
+          if int(Variables[ivar][5]) != 0:
             vcolor = Veto_color
             vstate = 'disable'
           else:
@@ -15093,7 +15139,7 @@ def pmenu(kmenu):
 
           ivar = Wmenu[Imenu][itemn]
 
-          if Variables[ivar][5] != 0:
+          if int(Variables[ivar][5]) != 0:
             vcolor = Veto_color
             vstate = 'disable'
           else:
@@ -15113,11 +15159,11 @@ def pmenu(kmenu):
           #print("fg",F_color,Veto_color,Passiv_color)
           vcolor = F_color
 
-          if MappingVeto[imap] != 0:
+          if int(MappingVeto[imap]) != 0:
             vcolor = Veto_color
             vstate = 'disable'
             reli = FLAT
-          elif Mapping[imap][2] != 0:
+          elif int(Mapping[imap][2]) != 0:
             reli = SUNKEN
             vcolor = F_color
             vstate = 'normal'
@@ -15139,11 +15185,12 @@ def pmenu(kmenu):
             sbut.set(Wmenu[Imenu][item] + '\n' + Wmenu[Imenu][item+5])
         #endif item < nitem - 4
 
-        #print(Imenu,sbut.get())
-        #print(Pmenu[Imenu])
         SMitem[Imenu][Nsitem+1][0] = Button(Pmenu[Imenu],text=sbut.get(),\
-        font = MyWavesFont, fg=vcolor, relief=reli, \
+        bg=B_color,fg=F_color, \
+        activeforeground = Bg_color, activebackground = B_color,\
+        highlightcolor = Bg_color, highlightbackground = B_color, \
         bd=ReliefButBd, \
+        font = MyWavesFont, \
         command=\
         lambda kselect=iselect, kmenu = Imenu: SelectButton(kselect,kmenu))
         SMitem[Imenu][Nsitem+1][0].bind("<Return>", \
@@ -15185,6 +15232,11 @@ def pmenu(kmenu):
     elif Wmenu[Imenu][item] == 'MENU' or Wmenu[Imenu][item] == 'SELECT':
 
 
+      #print(Imenu,item)
+      #print(Wmenu[Imenu])
+
+      if item == 24: pass #reakpoint()
+
       if SMexist[Imenu] == 0:
         SMitem[Imenu].append([0,'',-1,0])
         SComment[Imenu].append(0)
@@ -15221,7 +15273,7 @@ def pmenu(kmenu):
         #endif mena[0] == Wmenu[idaughter][1]:
       #endfor ia in len(Nmenuactive)
 
-      if MenuVeto[idaughter][2] != 0:
+      if int(MenuVeto[idaughter][2]) != 0:
         afgcol = vfgcol
         abgcol = vbgcol
         fgcol = vfgcol
@@ -15236,7 +15288,9 @@ def pmenu(kmenu):
       #if idaughter == 4: print("pmenu:",Imenu,Nsitem, MenuVeto[idaughter][2])
       SMitem[Imenu][Nsitem+1][0] = \
       Button(Pmenu[Imenu],text=Wmenu[idaughter][3], \
-      fg=fgcol, \
+      bg=bgcol, fg=fgcol, \
+      activeforeground = afgcol, activebackground = abgcol,\
+      highlightcolor = hlcol, highlightbackground = hlbcol,\
       font = MyWavesFont, \
       command=\
       lambda kmenu=idaughter: pmenu(kmenu))
@@ -15256,15 +15310,17 @@ def pmenu(kmenu):
 
   nsframe = Nsitem
 
-  BottomFrame = Frame(Pmenu[Imenu], bd=ReliefBd)
+  BottomFrame = Frame(Pmenu[Imenu], bd=ReliefBd, bg=Bg_color)
   SFrame.append([BottomFrame,'BottomFrame',-1])
 
   ihbutton = None
   if Help[Imenu][0] > 0:
 
     HButton = Button(BottomFrame,text='HELP', name='bHelpButton',command=\
-    lambda kmenu=Imenu: HelpText(kmenu),
-      font = MyWavesFont)
+    lambda kmenu=Imenu: HelpText(kmenu), bg=B_color,fg=F_color,\
+      activeforeground = Bg_color, activebackground = B_color,\
+      font = MyWavesFont, \
+      highlightcolor = Bg_color, highlightbackground = B_color)
     HButton.bind("<Return>", lambda event, kmenu=Imenu: HelpText(kmenu))
     HButton.pack(side=LEFT,fill='x', padx=PadX, pady=PadY)
     SMitem[Imenu][0]+= 1
@@ -15279,7 +15335,9 @@ def pmenu(kmenu):
     #endif SMexist[Imenu] == 0
 
   #endif Help[Imenu)[0] > 0:
-  OKButton = Button(BottomFrame,text='OK', name='bOkButton',\
+  OKButton = Button(BottomFrame,text='OK', name='bOkButton',bg='green',fg=F_color,\
+  activeforeground = Bg_color, activebackground = 'red',\
+  highlightcolor = Bg_color, highlightbackground = 'green',\
   font = MyWavesFont, \
   command=DestroyMenu)
 
@@ -15366,19 +15424,22 @@ def setup_input(event):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 
   Debug = 0
+
   if kWaveinRead == 0:
     readwavein()
     readwvs()
     Ipmenu = 0
     Imenu = 0
     kWaveinRead = 1
+  #endif
 
   pmenu(0)
 
 #---------------------------------------- end setup_wavein()
+#enddef setup_input(event)
 #!/usr/bin/env python
 
 # +PATCH,//WAVES/PYTHON
@@ -15396,7 +15457,7 @@ def Print_Array(iarr):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 
   arr = Arrays[iarr]
 
@@ -15438,7 +15499,7 @@ def Check_Array(iarr):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 
   kstat = 0
 
@@ -15633,7 +15694,7 @@ def AddMenu(nam,moth,tit,items):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 
   menu = []
 
@@ -15672,7 +15733,7 @@ def AddMenu(nam,moth,tit,items):
 
     #print(menu)
     Wmenu.append(menu)
-    MenuVeto.append([-1,'0',0,0,'class'])
+    MenuVeto.append([-1,0,0,0,'class'])
     MenuAllVeto.append([0])
 
     Nmenu = NmenuOld
@@ -15730,7 +15791,7 @@ def setspecvar():
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 
   for m in range(Nmap+1):
     M = Mapping[m]
@@ -15754,7 +15815,7 @@ def create_variable(varnam,vartype):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 
   ivar = -1
 
@@ -15810,7 +15871,7 @@ def GetVarNum(var):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 
   ivar = -1
 
@@ -15893,11 +15954,12 @@ def readwvs():
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 
 
   Debug = 0
   Arrays = []
+  DictMaps = {}
 
   try:
     Fwvs = open(FWVS,'r')
@@ -15907,7 +15969,6 @@ def readwvs():
 
   nline = 0
   for line in Fwvs:
-
 
     if line == '$EOF': break
 
@@ -16247,6 +16308,8 @@ def readwvs():
 
       elif words[0].upper() == '$MENU' or words[0].upper() == '$SELECT':
 
+        #reakpoint()
+
 #        if Nmenu == 0 or Nmenu == 36: debug(Nmenu,Nmenu)
         menu = [] #BreakSelect
 
@@ -16288,7 +16351,10 @@ def readwvs():
           menu[1] = name
           menu[4] = key
           Wmenu.append(menu)
-          MenuVeto.append([-1,'0',0,0,'class'])
+          MenuVeto.append([-1,0,0,0,'class'])
+
+          #if Nmenu >= 44: B reakpoint()
+
           MenuAllVeto.append([0])
 
           Nmenu = NmenuOld
@@ -16345,10 +16411,14 @@ def readwvs():
           MenuVeto[Nveto][Nmenu][3] = 1
 
         name = Getline(Fwvs)
+
         vetoval = Getline(Fwvs)
         goal = Getline(Fwvs)
-        if Debug > 0: print(Nmenuveto," ",name," ",goal)
+        if Debug > 0: print(Nmenuveto,vetoval,goal)
         #Break MENUVETO
+
+        #if name == 'ISPEC': B reakpoint("readwvs")
+
         ifound = -1
         i = 0
         while i <= Nmap and ifound == -1:
@@ -16861,6 +16931,7 @@ def readwvs():
 
         elif key == '$MAPPING' or key == '$BONDING':
 
+          #reakpoint()
           Nmap+= 1
 
           Mapping.append([6,['name',-1],1,'type',1,-1])
@@ -16870,13 +16941,18 @@ def readwvs():
             Mapping[Nmap][3]='MAPPING'
           else:
             Mapping[Nmap][3]='BONDING'
+          #endif
 
           name = Getline(Fwvs) # mapping name
+
           #Check, if Mapping is also a normal variable{
           isvar = GetVarNum(name)
           #}Check, if Mapping is also a normal variable
 
           if isvar < 0:
+
+            #if name == 'UNDUFM': #reakpoint()
+
             Nvar += 1 # Mapping is also a variable
             ivar = -Nvar
             Variables.append(['name',-1,'type', -1,-1,0, -1,-1])
@@ -16888,7 +16964,11 @@ def readwvs():
             Variables[Nvar][2] = 'I'
             Variables[Nvar][3] = smap2
             Variables[Nvar][4] = smap2
+
           #endif isvar < 0:
+
+          #rint(name,Nmap,isvar)
+          DictMaps[name] = [Nmap,ivar]
 
           Mapping[Nmap][1]=[name,ivar]
           ment = getlineI(Fwvs)
@@ -17335,6 +17415,7 @@ def readwvs():
   Fwvs.close()
 
   setspecvar()
+  CheckMapping()
 
   Fmap = open("waves_mappings.lis","w")
   i = 0
@@ -17347,11 +17428,7 @@ def readwvs():
   sysprint("--- waves.wvs read ---")
   #exit("waves.wvs gelesen!")
 
-#  for m in range(Nmenu):
-#    print(m)
-#    print(Wmenu[m][1])
-#  #endfor
-#end of readwvs --------------------------------------------------
+
 #enddef readwvs()
 def checkskip():
   global Wavein
@@ -17401,7 +17478,7 @@ def Icheck_Array_Var(ivar):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
   karr = -1
   for iarr in range(len(Arrays)):
     arr = Arrays[iarr]
@@ -17424,7 +17501,7 @@ def debug(kmenu=None,kitem=None):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
   pass
 #  print("\n\n debug::kmenu,kitem",kmenu,kitem,SMitem[kmenu])
 #  print("\n\n debug::kmenu,kitem",kmenu,kitem)
@@ -17443,7 +17520,7 @@ def writewavein(caller='default'):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 
   NL = "\n"
   Debug = 0
@@ -17581,7 +17658,7 @@ def writewavein(caller='default'):
 
     while iline < Nwavein:
 
-      #if iline >= 3088: breakpoint()
+      #if iline >= 3088: #reakpoint()
 
       win = Wavein[iline]
 #      if iline > 3130:
@@ -17879,7 +17956,7 @@ def runwave(ev=''):
   ,Webea ,Wcurr ,Wipin ,Wcir ,Wpiny ,Wpinx ,Wpinz ,Wpinw ,Wpinh ,Wpinr \
   ,Wmpiz ,Wmpiy ,Wmpir ,Wmpip ,Wicbr ,Wselx ,Wsely ,Wselz ,Wphax \
   ,Wsigz ,Wsigy ,Wsgzp ,Wsgyp ,Wespr ,Wif2p ,Wnfrq ,Wflow ,Wfhig \
-  ,WflowExp, WfhigExp, WnfrqExp \
+  ,WflowExp, WfhigExp, WnfrqExp, Wkamp \
   ,Wispe ,Wispm ,Widip ,Wnlpo ,Wbw ,Wibun ,Wnbun ,Wneib ,Wiamp \
   ,Wielo ,Wifol ,Wiefo ,Wirun ,Widat ,Witim ,Wvers ,Wisto, Wbeta, Wibri, Wigph, Koverview \
   ,Wnoby ,Wnobz ,Wwal1 ,Wwal2 ,Wxabs ,Wzab1 ,Wzab2, KCode, Kebeam, Kcurr \
@@ -17898,7 +17975,7 @@ def runwave(ev=''):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 #+seq,waveplotinc.
 
   #global Myfont, Wmaster
@@ -18025,7 +18102,7 @@ def waveplot(ev):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 
   if not WAVECom:
 
@@ -18070,7 +18147,7 @@ def HelpText(kmenu):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 
   MSG = Toplevel()
 
@@ -18225,11 +18302,25 @@ WGmain = 0
 # +PATCH,//WAVES/PYTHON
 # +KEEP,wgui,T=PYTHON.
 
+def Breakpoint(caller=''):
+  print("Breakpoint:",caller)
+#  breakpoint()
+#enddef
+
 def debugcalc():
   print("\n*** ISPEC: ",Variables[119])
   print("\n*** ISTOKES: ",Variables[582])
   print("\n*** IBRILL: ",Variables[583])
 #enddef
+
+def GetMapNum(var):
+
+  try: imap = DictMaps[var]
+  except: imap = [-1,-1]
+
+  return imap
+
+#enddef GetMapNum(var)
 
 def Calculate():
   global \
@@ -18243,7 +18334,7 @@ def Calculate():
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 
 
   #debugcalc()
@@ -18351,9 +18442,15 @@ def Calculate():
       #endif
 
       res = res + 0j
+
     else:
+
       print("*** Error in calc: Operation ",op," is undefined. ***")
       Wexit('')
+
+    #endif
+
+    #reakpoint()
 
     if Calc[i][6] == 'VARIABLE':
 
@@ -18372,8 +18469,39 @@ def Calculate():
       var[3] = var[1]
       var[1] = res
 
+      mbmap, mvar = GetMapNum(var[0])
+
+      if mbmap >=0 and ivar == -mvar:
+        MB = Mapping[mbmap]
+        if MB[3] == 'MAPPING':
+          iset = int(MB[2])
+          if res != 0 and iset == 0:
+            Variables[ivar][2] = 1
+            MB[4] = 1
+            MB[2] = 1
+            nvar = MB[5]
+            lvar = 5
+            for i in range(nvar):
+              lvar += 1
+              vn = MB[lvar]
+              lvar += 1
+              iv = MB[lvar]
+              lvar += 1
+              va = MB[lvar]
+              Variables[iv][1] = va
+            #endfor
+          #endif
+        #endif
+
+      #endif ismap[0] >= 0
+
+
+#    elif Calc[i][6] == 'MAPPING':
+#
+#        Quit("Holla Mapping")
+
     else:
-      print("\n*** Error in Calculate(Calc[i][6]) is not a variable, but",Calc[i][6])
+      print("\n*** Error in Calculate(...): Target is ",Calc[i][6])
       print("*** THIS IS NOT YET IMPLEMENTED")
       print("Check calcution",i," for variables:")
       print(Variables[calc[0]])
@@ -18396,8 +18524,11 @@ def CheckVetos():
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
   i=0
+
+  #print("Check 1:",MenuVeto[45])
+
   while i<=Nveto:
 
     veto = Veto[i][0]
@@ -18414,11 +18545,13 @@ def CheckVetos():
         else:
           cval = val
           cvet = Variables[veto][1]
+        #endif
 
         if cvet == cval:
           Variables[goal][5] = 1
         else:
           Variables[goal][5] = 0
+        #endif
 
         if Specvar[goal][0] >= 0:
           MappingVeto[Specvar[goal][0]] = Variables[goal][5]
@@ -18452,6 +18585,7 @@ def CheckVetos():
     i+= 1
   #endwhile i<Nveto:
 
+  #print("Check 2:",MenuVeto[45])
   i=0
   while i<=Ninvveto:
 
@@ -18503,12 +18637,15 @@ def CheckVetos():
 
     i+= 1
   #endwhile i<Ninvveto:
+  #print("Check 3:",MenuVeto[45])
 
   i=0
   while i <= Nmenu: #MenuVeto
 
-    menu = Wmenu[i] #Bau
+    menu = Wmenu[i]
     menuv = MenuVeto[i]
+
+    #if menuv[0] == 120: #reakpoint()
 
     MenuVeto[i][2] = 0
     k = menuv[0]
@@ -18543,10 +18680,15 @@ def CheckVetos():
     #endif k >= 0:
 
     i += 1
+
   #endwhile i <= Nmenu:
+  #print("Check 4:",MenuVeto[45])
+  #pass #reakpoint()
 
   i=0
   while i <= Nmenu: #MenuAllVeto
+
+    if i == 45: pass #reakpoint()
 
     menuv = MenuAllVeto[i]
 
@@ -18582,22 +18724,35 @@ def CheckVetos():
         Wexit('')
       #endif typ == 'VARIABLE':
 
+      if i == 45:
+        pass
+        #print("Check 4a:",ia,vval,val)
+
       if vval != val:
         iset = 0
+        pass #reakpoint()
         break
       #endif vval != val:
 
       ia+= 1
     #endwhile ia <= menuv[0]:
 
-    if MenuVeto[i][2] != 0 or iset == 1:
+    if i == 45:
+      #print("Check 4b:",MenuVeto[45])
+      pass #reakpoint()
+
+    if int(MenuVeto[i][2]) != 0 or iset == 1:
       MenuVeto[i][2] = 1
-      if MenuVeto[i][0] == -1:
+      if int(MenuVeto[i][0]) == -1:
         MenuVeto[i][0] = -2
     #endif MenuVeto[i]eto[i][2] != 0 or iset == 1:
 
+    if i == 45:
+      pass
+      #print("Check 4c:",MenuVeto[45])
     i += 1
   #endwhile i <= Nmenu:
+  #print("Check 5:",MenuVeto[45])
 
 def debugmapping():
   global Variables
@@ -18617,9 +18772,11 @@ def CheckMapping(kmap=-1):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 
   for mm in range(Nmap+1):
+
+    #reakpoint()
 
     if kmap == -1: m = mm
     else: m = kmap
@@ -18634,9 +18791,10 @@ def CheckMapping(kmap=-1):
       ivar = M[idx+2]
       var = Variables[ivar]
       soll = str(M[idx+3])
-      #print("\nCheckMapping:",i,vnam,ivar,soll,var)
+      #print("CheckMapping:",i,vnam,ivar,soll,var)
       if soll != var[1]:
         iset = 0
+        #reakpoint()
         break
     #for i in range(nvar+1)
 
@@ -18673,7 +18831,6 @@ def CheckMapping(kmap=-1):
 
   #for mm in range(Nmap+1)
   #debugmapping()
-  pass
 
 #def CheckMapping()
 
@@ -18689,13 +18846,14 @@ def CheckAll(kmenu,kitem,kvar):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
 
 # Checks triggers, i.e. itrig set, and sets variables of mappings/bondings.
 # Then Calculate(), CheckVetos(), CheckButtons() are called.
 # If itrig is set, corresponding menu is triggered.
 
 
+  #reakpoint()
   itemt = kitem + 1
   if kitem+2 >= len(Wmenu[kmenu]): return
 
@@ -18827,7 +18985,7 @@ def GetFocusWidget(kmenu):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
   widget = None
   if kmenu >= 0 and kmenu < len(Pmenu):
     widget = Pmenu[kmenu].focus_get()
@@ -18845,7 +19003,7 @@ def CheckButtons():
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
   global \
   T_color,Eb_color,F_color,Veto_color,Passiv_color,Bg_color,B_color,\
   Select_color,Select_color,Select_color,Deselect_color, \
@@ -18868,7 +19026,14 @@ def CheckButtons():
 
     if SMitem[M][i][1] == 'MENU' or SMitem[M][i][1] == 'SELECT':
 
-      pass
+      if SMitem[M][i][3]:
+        SMitem[M][i][0].configure(fg= Fgcol, bg=Select_color)
+      elif SMitem[M][i][2]:
+        SMitem[M][i][0].configure(fg= Vfgcol, bg=Vbgcol)
+      else:
+#        print("CheckButton: ",i," ",SMitem[M][i])
+        SMitem[M][i][0].configure(fg= Fgcol, bg=B_color)
+      #endif SMitem[M][i][3]
 
     elif SMitem[M][i][1] == 'VARIABLE':
 
@@ -18884,6 +19049,11 @@ def CheckButtons():
         selcol = 'white'
       #endif Variables[ivar][5]
 
+      if Variables[ivar][1]:
+        SMitem[M][i][0].configure(fg=vcolor,state=vstate,bg=selcol)
+      else:
+        SMitem[M][i][0].configure(fg=vcolor,state=vstate,bg=selcol)
+      #endif Variables[ivar][1]
     elif SMitem[M][i][1] == 'TOGGLE':
 
       ivar = SMitem[M][i][2]
@@ -18897,10 +19067,10 @@ def CheckButtons():
         vstate = NORMAL
         selcol = Select_color
 
-      if int(Variables[ivar][1]) == 1:
-        SMitem[M][i][0].configure(state=vstate,relief=SUNKEN)
+      if Variables[ivar][1]:
+        SMitem[M][i][0].configure(fg=vcolor,state=vstate,bg=selcol,relief=SUNKEN)
       else:
-        SMitem[M][i][0].configure(state=vstate,relief=RAISED)
+        SMitem[M][i][0].configure(fg=vcolor,state=vstate,bg=selcol,relief=RAISED)
       #endif
     elif SMitem[M][i][1] == 'MAPPING' or SMitem[M][i][1] == 'BONDING':
 
@@ -18930,7 +19100,7 @@ def CheckButtons():
         vstate = 'normal'
       #if MappingVeto[imap] != 0:
 
-      SMitem[M][i][0].configure(relief=reli)
+      SMitem[M][i][0].configure(bg=bgcol,fg=fgcol, relief=reli)
     #endif SMitem[M][i][1] == 'MENU':
 
     i+= 1
@@ -19002,7 +19172,7 @@ def FocusIn(event,kmenu,kitem,kvar):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
   global \
   T_color,Eb_color,F_color,Veto_color,Passiv_color,Bg_color,B_color,\
   Select_color,Select_color,Select_color,Deselect_color, \
@@ -19038,10 +19208,13 @@ def FocusIn(event,kmenu,kitem,kvar):
     #endif kitem + 1 <= l
   #endif kmenu >= 0
 
+  if ivar == 0: ew.configure(fg=Afgcol)
   if kvar == -11:
+    ew.configure(fg=Afgcol)
     event.widget.focus()
     return
   elif kvar == -12:
+    ew.configure(fg=Afgcol,bg=Hlbcol)
     event.widget.focus()
     return
   #endif kvar == -12
@@ -19143,7 +19316,7 @@ def noFocusInArray(event,kmenu,kitem,kvar):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
   global \
   T_color,Eb_color,F_color,Veto_color,Passiv_color,Bg_color,B_color,\
   Select_color,Select_color,Select_color,Deselect_color, \
@@ -19167,7 +19340,7 @@ def FocusOut(event,kmenu,kitem,kvar):
   Kmitemold, Iback, Istak, Tcolor, Vetocolor, SFrame, SComment, SMitem, \
   VarToWaveIn, PosX, PosY, WinPos, Nsitem,Pmenu,PadX,PadY,SMexist, \
   I,ZONE,ZNULL,Ical,Lmitem,FIOitem,PMenuGeo, Nfocus, MyWavesFont,Ifocus, \
-  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings
+  ScreenW,ScreeH,WinX,WinY,CanW,CanH,ClearCanvas,DictVars,Warnings,DictMaps
   global \
   T_color,Eb_color,F_color,Veto_color,Passiv_color,Bg_color,B_color,\
   Select_color,Select_color,Select_color,Deselect_color, \
@@ -19181,8 +19354,10 @@ def FocusOut(event,kmenu,kitem,kvar):
 
 
   if kvar == -12:
+    ew.configure(fg=Fgcol,bg='green')
     return
   elif kvar == -11:
+    ew.configure(fg=F_color)
     return
   #endif kvar == -12
 
@@ -19346,7 +19521,7 @@ def FocusOut(event,kmenu,kitem,kvar):
           #endif istat:
         #endif iveto:
 
-        widg.configure(relief=reli)
+        widg.configure(fg=fgcol,bg=bgcol,relief=reli)
       elif typ == 'TOGGLE':
 
         ivar = SMitem[kmenu][i][2]
@@ -19375,6 +19550,9 @@ def FocusOut(event,kmenu,kitem,kvar):
         #endif Debug > 1:
 
         widg.configure(relief=reli, \
+        bg = bgcol, \
+        activebackground = bgcol,\
+        highlightbackground = bgcol \
         )
 
       else:
@@ -19432,6 +19610,27 @@ Hlbcol = 'red'
 Vfgcol = 'gray'
 Vbgcol = 'blue'
 
+T_color = 'white'
+Eb_color = 'blue'
+F_color = 'white'
+Veto_color = 'black'
+Passiv_color = 'gray'
+Bg_color = 'yellow'
+B_color = 'blue'
+Select_color = 'magenta'
+Select_color = 'cyan'
+
+Select_color = 'red'
+Deselect_color = 'blue'
+
+Fgcol = 'white'
+Bgcol = 'blue'
+Afgcol = 'yellow'
+Abgcol = 'blue'
+Hlcol = 'yellow'
+Hlbcol = 'red'
+Vfgcol = 'cyan'
+Vbgcol = 'blue'
 
 Nsitem = -1
 Nfocus = 0
@@ -19452,6 +19651,8 @@ wgeo = '+' + str(posx) + '+' + str(posy)
 
 readwavein()
 readwvs()
+
+#reakpoint()
 
 kWaveinRead += 1
 
